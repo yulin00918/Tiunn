@@ -994,7 +994,7 @@ function pChk(act,seat2,day){let h=pFnv(act+'|'+seat2+'|'+day+'|yjtg-pass-v1'),s
 function pYmd(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 function passVerify(act,seat2,chk){for(let k=0;k<7;k++){const d=new Date();d.setDate(d.getDate()-k);const y=pYmd(d);if(pChk(act,seat2,y)===chk)return y}return 0}
 function passTask(c,act){let t=c.tasks.find(x=>x.pass===act);if(!t){t={id:uid(),name:PASS_ACTS[act],stars:1,energy:1,pass:act};c.tasks.push(t)}return t}
-function passEntry(){modal(`<h2>🎫 通關碼打卡</h2><p class="small muted" style="line-height:1.7;margin:4px 0 10px">學生完成鈺見台語的活動會得著通關碼（例：<b>TS07-K3M2</b>）。<br>一擺會使貼濟濟組，用空格抑換行隔開。七工內的通關碼攏有效，仝一組碼袂當重複使用。<br>系統會自動建立對應的任務（教師管理內底會使改星星數）。</p><textarea id="pcIn" rows="6" style="width:100%;box-sizing:border-box;font-size:18px;font-family:Consolas,'Courier New',monospace;padding:10px;border-radius:12px;border:2px solid #cfd8d5" placeholder="TS07-K3M2&#10;HY12-8PQA"></textarea>`,passApply,'送出打卡');setTimeout(()=>{const x=$('#pcIn');x&&x.focus()},60)}
+function passEntry(){modal(`<h2>🎫 通關碼打卡</h2><p class="small muted" style="line-height:1.7;margin:4px 0 10px">學生完成鈺見台語的活動會得著通關碼（例：<b>TS07-K3M2</b>）。<br>一擺會使貼濟濟組，用空格抑換行隔開；嘛會使對表單回覆試算表<b>規片複製貼過來</b>（系統干焦抓通關碼）。<br>⚠️ 試算表愛先用「班級」篩選，干焦貼這班的資料。七工內的通關碼攏有效，仝一組碼袂當重複使用。<br>系統會自動建立對應的任務（教師管理內底會使改星星數）。</p><textarea id="pcIn" rows="6" style="width:100%;box-sizing:border-box;font-size:18px;font-family:Consolas,'Courier New',monospace;padding:10px;border-radius:12px;border:2px solid #cfd8d5" placeholder="TS07-K3M2&#10;HY12-8PQA"></textarea>`,passApply,'送出打卡');setTimeout(()=>{const x=$('#pcIn');x&&x.focus()},60)}
 function passProcess(c,toks){
  c.passUsed=c.passUsed||{};const cut=pYmd(new Date(Date.now()-14*864e5));Object.keys(c.passUsed).forEach(k=>{if(c.passUsed[k]<cut)delete c.passUsed[k]});
  const ok={},bad=[],dup=[],noSeat=[],seen=new Set();
@@ -1008,7 +1008,7 @@ function passProcess(c,toks){
   while(rest.length){const ids=new Set(),next=[];rest.forEach(x=>ids.has(x.id)?next.push(x):ids.add(x.id));sel.task=t.id;sel.seats=new Set(ids);doCheck();rest=next}
   list.forEach(x=>{c.passUsed[x.code]=x.day;done.push({...x,task:t})});lines.push(`<li>${esc(t.name)}：${list.map(x=>x.seat).sort((a,b)=>a-b).join('、')} 號（${list.length} 組）</li>`)});
  save();render();return{done,lines,bad,dup,noSeat}}
-function passApply(){const c=cls(),raw=(($('#pcIn')||{}).value||'').toUpperCase();const toks=raw.split(/[\s,，、;；]+/).filter(Boolean);if(!toks.length)return;
+function passApply(){const c=cls(),raw=(($('#pcIn')||{}).value||'').toUpperCase();let toks=raw.match(/[A-Z]{2}\d{2}-?[2-9A-HJ-NP-Z]{4}(?![0-9A-Z])/g)||[];if(!toks.length)toks=raw.split(/[\s,，、;；]+/).filter(Boolean);if(!toks.length)return;
  const r=passProcess(c,toks),okN=r.done.length;
  let h=`<h2>🎫 通關碼打卡結果</h2><p style="margin:6px 0">✅ 成功 <b>${okN}</b> 組</p>`+(r.lines.length?`<ul style="margin:4px 0 10px;line-height:1.8">${r.lines.join('')}</ul>`:'');
  if(r.dup.length)h+=`<p class="small" style="margin:6px 0">♻️ 已經用過：${r.dup.map(esc).join('、')}</p>`;

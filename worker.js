@@ -19,6 +19,7 @@ export default {
 
     if (!isHtmlPage(response)) return out;
     const addChart = shouldAddChart(request, response);
+    const addExtend = isReadingPage(request);
 
     return new HTMLRewriter()
       .on("body", {
@@ -31,11 +32,20 @@ export default {
           el.append('<script src="/pass-code.js"></script>', { html: true });
           // 學台語的頁面：加上拼音對照表
           if (addChart) el.append('<script src="/pinyin-chart.js"></script>', { html: true });
+          // 課文點讀頁：右下角「延伸練習」→ 生活會話館仝一課
+          if (addExtend) el.append('<script src="/extend-link.js"></script>', { html: true });
         }
       })
       .transform(out);
   }
 };
+
+function isReadingPage(request) {
+  let path;
+  try { path = decodeURIComponent(new URL(request.url).pathname); } catch (e) { return false; }
+  if (CHART_SKIP.some((k) => path.includes(k))) return false;
+  return path.includes('點讀');
+}
 
 function isHtmlPage(response) {
   return response.status === 200 && (response.headers.get("content-type") || "").includes("text/html");

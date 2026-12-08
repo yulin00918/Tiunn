@@ -30,7 +30,9 @@
     PK: { name: '排句仔・入門', icon: '🧱' },
     PL: { name: '排句仔・進階', icon: '🧱' },
     HK: { name: '生活會話館', icon: '💬' },
-    HM: { name: '生活會話館・全對', icon: '💬' }
+    HM: { name: '生活會話館・全對', icon: '💬' },
+    SY: { name: '俗語寶庫・猜意思', icon: '📜' },
+    SZ: { name: '俗語寶庫・全對', icon: '📜' }
   };
   var ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   var SEAT_KEY = 'yjtg-pass-seat', TRACK_KEY = 'yjtg-pass-track-v1', GOT_KEY = 'yjtg-pass-got-v1';

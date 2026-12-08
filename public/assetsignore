@@ -1,0 +1,464 @@
+# 鈺見台語｜毋免部署到網站的資料夾佮檔案（備份、工作檔）
+# Workers 免費版一擺部署上限 20,000 个檔案；下面這寡，網站的頁面攏無用著。
+clean-build/
+_dudok-pack/
+_b3pack/
+_pinyin-pack/
+康軒點讀_生字修復檢查/
+# uploads：干焦 uploads/audio/ 有頁面咧用（羅馬字組合練習），其他是上傳的工作檔
+/uploads/001P006 手機仔01(00_18).mp3
+/uploads/001P006 手機仔02(00_20).mp3
+/uploads/001P006 註解-01閃爍(00_01).mp3
+/uploads/001P006 註解-02莫(00_01).mp3
+/uploads/001P006 註解-03盤撋(00_01).mp3
+/uploads/001P006 註解-la-jí-ooh(00_01).mp3
+/uploads/001P007 手機仔03(00_20).mp3
+/uploads/001P007 手機仔04(00_18).mp3
+/uploads/001P007 註解-04愛人仔(00_03).mp3
+/uploads/001P007 註解-05哪會(00_01).mp3
+/uploads/001P007 註解-06攬牢牢(00_01).mp3
+/uploads/001P007 註解-07著賊偷(00_01).mp3
+/uploads/001P007 註解-08崁(00_01).mp3
+/uploads/001P007 註解-09囥(00_01).mp3
+/uploads/001P008 手機仔05(00_17).mp3
+/uploads/001P008 手機仔06(00_22).mp3
+/uploads/001P009 手機仔07(00_17).mp3
+/uploads/001P009 手機仔08(00_24).mp3
+/uploads/001P009 註解-10緣投(00_01).mp3
+/uploads/001P009 註解-11電頭鬃(00_01).mp3
+/uploads/003P042註解-01跋倒(00_01)-b4288a86.mp3
+/uploads/003P042註解-01跋倒(00_01).mp3
+/uploads/003P042註解-02早起時(00_01).mp3
+/uploads/003P042註解-03青葉(00_03).mp3
+/uploads/003P042阿媽的目屎-01(00_11).mp3
+/uploads/003P042阿媽的目屎-02(00_11).mp3
+/uploads/003P043註解-04足百(00_01).mp3
+/uploads/003P043註解-05輾(00_01).mp3
+/uploads/003P043註解-06培墓(00_03).mp3
+/uploads/003P043註解-07墓牌(00_03).mp3
+/uploads/003P043阿媽的目屎-03(00_16).mp3
+/uploads/003P043阿媽的目屎-04(00_16).mp3
+/uploads/01 國中台語文七上第１冊【課本】【內頁】成書印製檔.zip.001
+/uploads/01 國中台語文七上第１冊【課本】【內頁】成書印製檔.zip.002
+/uploads/01 國中台語文七上第１冊【課本】【內頁】成書印製檔.zip.003
+/uploads/01 國中台語文七上第１冊【課本】【內頁】成書印製檔.zip.004
+/uploads/01 國中台語文七上第１冊【課本】【內頁】成書印製檔.zip.005
+/uploads/01_真平第一冊_B1_6課/
+/uploads/02_真平第二冊_B2_6課/
+/uploads/03_真平第三冊_B3_4課/
+/uploads/04_真平第四冊_B4_4課/
+/uploads/1-2b182b02.mp3
+/uploads/1.mp3
+/uploads/1213.mp3
+/uploads/1214.mp3
+/uploads/1215.mp3
+/uploads/1216.mp3
+/uploads/1217.mp3
+/uploads/1218.mp3
+/uploads/1219.mp3
+/uploads/1292.mp3
+/uploads/1293.mp3
+/uploads/1294.mp3
+/uploads/1295.mp3
+/uploads/1296.mp3
+/uploads/1297.mp3
+/uploads/1299.mp3
+/uploads/1300.mp3
+/uploads/1301.mp3
+/uploads/1302.mp3
+/uploads/1303.mp3
+/uploads/1304.mp3
+/uploads/1305.mp3
+/uploads/1306.mp3
+/uploads/1307.mp3
+/uploads/1308.mp3
+/uploads/1309.mp3
+/uploads/1310.mp3
+/uploads/1311.mp3
+/uploads/1312.mp3
+/uploads/1376.mp3
+/uploads/1377.mp3
+/uploads/1378.mp3
+/uploads/1379.mp3
+/uploads/1380.mp3
+/uploads/1381.mp3
+/uploads/1382.mp3
+/uploads/1383.mp3
+/uploads/1384.mp3
+/uploads/1385.mp3
+/uploads/1386.mp3
+/uploads/1387.mp3
+/uploads/1388.mp3
+/uploads/1389.mp3
+/uploads/1390.mp3
+/uploads/1391.mp3
+/uploads/1392.mp3
+/uploads/1393.mp3
+/uploads/1394.mp3
+/uploads/1395.mp3
+/uploads/1396.mp3
+/uploads/1397.mp3
+/uploads/1398.mp3
+/uploads/1399.mp3
+/uploads/1400.mp3
+/uploads/1401.mp3
+/uploads/1402.mp3
+/uploads/1403.mp3
+/uploads/1404.mp3
+/uploads/1405.mp3
+/uploads/1406.mp3
+/uploads/1407.mp3
+/uploads/1408.mp3
+/uploads/1409.mp3
+/uploads/1410.mp3
+/uploads/1411.mp3
+/uploads/161-ea21e6ce.mp3
+/uploads/161.mp3
+/uploads/162-7d718da7.mp3
+/uploads/162.mp3
+/uploads/163-56632041.mp3
+/uploads/163.mp3
+/uploads/1634.mp3
+/uploads/1635.mp3
+/uploads/1636.mp3
+/uploads/1638.mp3
+/uploads/1639.mp3
+/uploads/164-9650f225.mp3
+/uploads/164.mp3
+/uploads/1640.mp3
+/uploads/1641.mp3
+/uploads/1642.mp3
+/uploads/1644.mp3
+/uploads/1645.mp3
+/uploads/1646.mp3
+/uploads/1647.mp3
+/uploads/1648.mp3
+/uploads/1649.mp3
+/uploads/165-2193b393.mp3
+/uploads/165.mp3
+/uploads/1650.mp3
+/uploads/1651.mp3
+/uploads/1652.mp3
+/uploads/1654.mp3
+/uploads/1655.mp3
+/uploads/1656.mp3
+/uploads/1657.mp3
+/uploads/1658.mp3
+/uploads/1659.mp3
+/uploads/166.mp3
+/uploads/1660.mp3
+/uploads/1661.mp3
+/uploads/167.mp3
+/uploads/168.mp3
+/uploads/169.mp3
+/uploads/170.mp3
+/uploads/171.mp3
+/uploads/172.mp3
+/uploads/173.mp3
+/uploads/174.mp3
+/uploads/175.mp3
+/uploads/176-745d4f31.mp3
+/uploads/176.mp3
+/uploads/177-87d0b386.mp3
+/uploads/177.mp3
+/uploads/178-500fe7fd.mp3
+/uploads/178.mp3
+/uploads/179-f457293e.mp3
+/uploads/179.mp3
+/uploads/180.mp3
+/uploads/181.mp3
+/uploads/182.mp3
+/uploads/183.mp3
+/uploads/1834.mp3
+/uploads/1835.mp3
+/uploads/1836.mp3
+/uploads/1837.mp3
+/uploads/1838.mp3
+/uploads/184.mp3
+/uploads/185.mp3
+/uploads/186.mp3
+/uploads/187.mp3
+/uploads/188.mp3
+/uploads/190-c33f92c4.mp3
+/uploads/190.mp3
+/uploads/191-04eaf1b7.mp3
+/uploads/191.mp3
+/uploads/192-cc24c6c6.mp3
+/uploads/192.mp3
+/uploads/194.mp3
+/uploads/195.mp3
+/uploads/196.mp3
+/uploads/197.mp3
+/uploads/198.mp3
+/uploads/199.mp3
+/uploads/2/
+/uploads/2-c459bb29.mp3
+/uploads/2.mp3
+/uploads/200.mp3
+/uploads/201.mp3
+/uploads/202-aa82ad82.mp3
+/uploads/202.mp3
+/uploads/204-661e9889.mp3
+/uploads/204.mp3
+/uploads/205-6c4ff336.mp3
+/uploads/205.mp3
+/uploads/206-86744fa8.mp3
+/uploads/206.mp3
+/uploads/207-9ccd3e9b.mp3
+/uploads/207.mp3
+/uploads/208-2e0508f0.mp3
+/uploads/208.mp3
+/uploads/20色T恤_加台羅_300dpi/
+/uploads/2audio/
+/uploads/3/
+/uploads/38-7c00dc61.mp3
+/uploads/38.mp3
+/uploads/39.mp3
+/uploads/3audio/
+/uploads/3e619898-3871-4f84-89cb-f160e71c8caf.png
+/uploads/4/
+/uploads/40.mp3
+/uploads/41.mp3
+/uploads/42.mp3
+/uploads/43.mp3
+/uploads/46.mp3
+/uploads/48.mp3
+/uploads/50.mp3
+/uploads/50蔬果_最新版台羅_大字版/
+/uploads/50蔬果_重新裁切_完整不變形/
+/uploads/51.mp3
+/uploads/52.mp3
+/uploads/53.mp3
+/uploads/54.mp3
+/uploads/55.mp3
+/uploads/557-0e06ef8a.mp3
+/uploads/557.mp3
+/uploads/558-c5872e41.mp3
+/uploads/558.mp3
+/uploads/559-1dd884a1.mp3
+/uploads/559.mp3
+/uploads/56.mp3
+/uploads/560.mp3
+/uploads/561.mp3
+/uploads/562.mp3
+/uploads/563.mp3
+/uploads/564.mp3
+/uploads/565.mp3
+/uploads/566.mp3
+/uploads/569.mp3
+/uploads/57-a9f214a8.mp3
+/uploads/57.mp3
+/uploads/570.mp3
+/uploads/571.mp3
+/uploads/572.mp3
+/uploads/574.mp3
+/uploads/575.mp3
+/uploads/576.mp3
+/uploads/577.mp3
+/uploads/578.mp3
+/uploads/579.mp3
+/uploads/58-cda5b6f4.mp3
+/uploads/58.mp3
+/uploads/580.mp3
+/uploads/581.mp3
+/uploads/582.mp3
+/uploads/583.mp3
+/uploads/584.mp3
+/uploads/585.mp3
+/uploads/586.mp3
+/uploads/587.mp3
+/uploads/588.mp3
+/uploads/589.mp3
+/uploads/771.mp3
+/uploads/772.mp3
+/uploads/773.mp3
+/uploads/774.mp3
+/uploads/775.mp3
+/uploads/776.mp3
+/uploads/777.mp3
+/uploads/778.mp3
+/uploads/779.mp3
+/uploads/780.mp3
+/uploads/781.mp3
+/uploads/783.mp3
+/uploads/784.mp3
+/uploads/785.mp3
+/uploads/786.mp3
+/uploads/787.mp3
+/uploads/788.mp3
+/uploads/789.mp3
+/uploads/791.mp3
+/uploads/792.mp3
+/uploads/793.mp3
+/uploads/794.mp3
+/uploads/795.mp3
+/uploads/796.mp3
+/uploads/797.mp3
+/uploads/799.mp3
+/uploads/800.mp3
+/uploads/802.mp3
+/uploads/804.mp3
+/uploads/805.mp3
+/uploads/806.mp3
+/uploads/807.mp3
+/uploads/808.mp3
+/uploads/809.mp3
+/uploads/810.mp3
+/uploads/811.mp3
+/uploads/812.mp3
+/uploads/813.mp3
+/uploads/814.mp3
+/uploads/815.mp3
+/uploads/A_康軒B2_Claude更新用_無音檔/
+/uploads/B1L1_講咱的話/
+/uploads/B1L2_鬥陣/
+/uploads/B1L3_真珠奶茶/
+/uploads/B1L4_你有載具無/
+/uploads/B1_康軒B2_音檔素材/
+/uploads/B1素養活動_臺灣台語常用詞辭典紹介/
+/uploads/B1自學_過年的批/
+/uploads/B2_康軒B2_音檔素材/
+/uploads/B3L1.z01
+/uploads/B3L1_compressed.pdf
+/uploads/B3_教典補充音檔_42支/
+/uploads/ChatGPT Image 2026年8月14日 上午12_12_24.png
+/uploads/ChatGPT Image 2026年8月14日 上午12_12_27.png
+/uploads/ChatGPT Image 2026年8月14日 上午12_12_31.png
+/uploads/ChatGPT Image 2026年8月14日 上午12_12_34.png
+/uploads/ChatGPT Image 2026年8月14日 上午12_12_36.png
+/uploads/ChatGPT Image 2026年8月22日 上午11_22_56-38b89d0b.png
+/uploads/ChatGPT Image 2026年8月22日 上午11_22_56.png
+/uploads/ChatGPT Image 2026年8月3日 上午12_53_04.png
+/uploads/ChatGPT Image 2026年9月8日 下午01_50_07.png
+/uploads/ChatGPT Image 2026年9月8日 下午06_59_06.png
+/uploads/L1/
+/uploads/\[CH01\] 手機仔課文.pptx
+/uploads/\[CH02\] 來去屏東海生館蹛一暝/
+/uploads/\[CH03\] 阿媽的目屎/
+/uploads/\[CH04\] 未食五日節粽/
+/uploads/\[CH04\] 未食五日節粽.pptx
+/uploads/\[CH04\] 炕窯課文.pptx
+/uploads/b.mp3
+/uploads/bingo_generator_teacher_tool_v2.html
+/uploads/color_tshirts_20/
+/uploads/colors.docx
+/uploads/course_overview/
+/uploads/g-cc138bdf.mp3
+/uploads/g.mp3
+/uploads/h.mp3
+/uploads/images.jfif
+/uploads/index(2).html
+/uploads/index-05d23774.html
+/uploads/index-6302c2cc.html
+/uploads/index-8225899e.html
+/uploads/index-bef8df1d.html
+/uploads/index.html
+/uploads/ium4_31_files/
+/uploads/j.mp3
+/uploads/k.mp3
+/uploads/kautian.xlsx
+/uploads/kh.mp3
+/uploads/l.mp3
+/uploads/m.mp3
+/uploads/n.mp3
+/uploads/ng.mp3
+/uploads/p.mp3
+/uploads/peh-430fdd99.jpg
+/uploads/peh.jpg
+/uploads/ph.mp3
+/uploads/s.mp3
+/uploads/shared/
+/uploads/t.mp3
+/uploads/th.mp3
+/uploads/ts.mp3
+/uploads/tsh.mp3
+/uploads/veggies.docx
+/uploads/veggies2.docx
+/uploads/yuda/
+/uploads/互動教室_V3.0_正式版介面整理/
+/uploads/互動教室_V4.0.1_台語Unicode相容強化/
+/uploads/互動教室_V4.0_介面重整版/
+/uploads/台語挑戰區_進階綜合挑戰_單檔網頁版V1 (1).html
+/uploads/台語組句任務_V2.4_基本鬥句智慧抽詞版 (2).html
+/uploads/台語網站_形音義整合_V2.2/
+/uploads/台語網站_形音義整合_V2.29_咱來讀生份字修復版/
+/uploads/台語網站_形音義整合_V2.30_四模式介面恢復版/
+/uploads/台語網站_形音義整合_V2.3_音檔校正版/
+/uploads/台語網站_形音義整合_V2.5_可持續擴充題庫版/
+/uploads/台語網頁_V5.1_康軒B2課文生字音檔補齊/
+/uploads/台語網頁_語境挑戰_全專案版/
+/uploads/台語網頁_語境挑戰_全專案版_康軒素養補齊/
+/uploads/台語網頁_語境挑戰_全專案版_框架修正版/
+/uploads/台語網頁_語境挑戰_全專案版_框架修正版 (1)/
+/uploads/台語蔬果大挑戰_10回合選單版/
+/uploads/台語蔬果大挑戰_全新頁面測試版/
+/uploads/台語蔬果大挑戰_第1回合_1比1圖框版/
+/uploads/台語蔬果大挑戰_第1回合_修正版/
+/uploads/台語蔬果大挑戰_第1回合插畫版/
+/uploads/台語蔬果大挑戰_第1回合正式測試版/
+/uploads/台語蔬果大挑戰_網站專案/
+/uploads/台語課程總覽 (1)/
+/uploads/咱來讀生份字_育達B1-B3_正式封版/
+/uploads/圖片1.png
+/uploads/圖片10.png
+/uploads/圖片14.png
+/uploads/圖片15.png
+/uploads/圖片16.png
+/uploads/圖片17.png
+/uploads/圖片18.png
+/uploads/圖片27.png
+/uploads/圖片28.png
+/uploads/圖片29.png
+/uploads/圖片3.png
+/uploads/圖片30.png
+/uploads/圖片53.png
+/uploads/圖片54.png
+/uploads/圖片6.png
+/uploads/圖片8-059f33c1.png
+/uploads/圖片8.png
+/uploads/圖片9-38cfe518.png
+/uploads/圖片9.png
+/uploads/宗龍的台語課 - 羅馬字組合練習_files/
+/uploads/康軒B2_67補充詞_教育部詞義核對.csv
+/uploads/康軒B2_教育部正式詞目音檔_17詞補充包/
+/uploads/康軒B2_精選補充詞_教典音檔_66支/
+/uploads/康軒B2_缺漏音檔補充包_A/
+/uploads/康軒B2_缺漏音檔補充包_B/
+/uploads/康軒B3_31詞_出版社原音正式裁切版 (1)/
+/uploads/康軒B3_Claude整合用_音檔包_A/
+/uploads/康軒B3_Claude整合用_音檔包_B/
+/uploads/康軒B3_Claude整合用_頁面包/
+/uploads/康軒_B1_缺漏詞條音檔_9支/
+/uploads/康軒第一冊_語境挑戰_完整四課/
+/uploads/康軒點讀_六課生字修復版 (1)/
+/uploads/抽獎活動.html
+/uploads/教學百寶箱.dc-d3be8965.html
+/uploads/教學百寶箱.dc.html
+/uploads/教師百寶箱_課堂抽選_V5_多人抽選版 (1).html
+/uploads/燒銀紙佮放炮仔點讀.dc.html
+/uploads/真平B1_第一冊詞庫更新包/
+/uploads/真平B2_95詞_去重正式整併包/
+/uploads/真平B2_第二冊詞庫更新包_詞義補齊版/
+/uploads/真平第一冊_第一課_趣味的誤會_課文挑戰/
+/uploads/第一課生份字測驗/
+/uploads/聽聲辨拼音_V0.8_Lv1-Lv2連續闖關版/
+/uploads/聽聲辨拼音_V1.2_Lv1-Lv6連續闖關版/
+/uploads/育達_B2_B3_缺漏詞條音檔_37支/
+/uploads/育達版_白糖粿_自學點讀/
+/uploads/育達版_第三課_四秀仔錢_自學點讀/
+/uploads/育達版_第三課_四秀仔錢_自學點讀_修正版/
+/uploads/育達版_第二冊_第一課_踢銅管仔_自學點讀/
+/uploads/育達版_第二冊_第三課_阿媽的目屎_自學點讀/
+/uploads/育達版_第二冊_第二課_爸仔囝_自學點讀/
+/uploads/育達版_第二課_來去屏東海生館蹛一暝_自學點讀/
+/uploads/育達版_第四課_燒銀紙佮放炮仔_自學點讀/
+/uploads/育達第三冊_L2-L4_點讀整合包/
+/uploads/華台雙語翻課_免iframe_靜態穩定版.dc.html
+/uploads/蔬果-684d664b.docx
+/uploads/蔬果.docx
+/uploads/語境填空_框架整合版_最新版/
+/uploads/踢銅管仔點讀.dc.html
+/uploads/顏色.docx
+/uploads/首頁 V2_視覺強化版.dc.html
+/uploads/首頁_1.html
+.assetsignore

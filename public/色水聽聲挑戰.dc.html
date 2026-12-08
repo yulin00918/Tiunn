@@ -95,7 +95,7 @@
     </sc-if>
 
     <div style="width:100%;max-width:760px;margin:16px auto 0;background:#FFF3D8;border:1px solid #F4DDA7;border-radius:14px;padding:14px 16px;font-size:13px;color:#755832;line-height:1.8;">
-      <strong>💡 玩法</strong>：每題會先唸一擺，聽無清楚就閣按「🔊 閣聽一擺」。佇四張圖內底揀出你聽著的物件，揀毋著會使閣揀；一擺就揀著才算分。
+      <strong>💡 玩法</strong>：每題會先唸一擺，聽無清楚就閣按「🔊 閣聽一擺」。佇四張圖內底揀出你聽著的物件，揀毋著會閣唸一擺予你聽，錯兩擺就公布答案；一擺就揀著才算分。
     </div>
   </div>
 </div>
@@ -153,7 +153,7 @@ class Component extends DCLogic {
     const s = this.state, q = s.Q[s.i];
     if (s.solved || s.wrong.includes(o.word)) return;
     if (o.word === q.x.word) this.setState({ solved: true, score: s.score + (s.firstTry ? 1 : 0) });
-    else this.setState({ wrong: [...s.wrong, o.word], firstTry: false });
+    else { const w = [...s.wrong, o.word]; /* 統一回饋：錯一擺重播、錯兩擺揭曉答案 */ this.setState(w.length >= 2 ? { wrong: w, firstTry: false, solved: true } : { wrong: w, firstTry: false }); setTimeout(() => this.autoPlay(), 350); }
   }
   next() {
     const s = this.state;
@@ -189,7 +189,7 @@ class Component extends DCLogic {
       playBtnStyle: `border:0;border-radius:999px;padding:16px 34px;min-height:60px;font-weight:900;font-size:19px;background:${s.missing ? '#E4E5DD' : 'linear-gradient(110deg,#F4C65D,#E8B03E)'};color:${s.missing ? '#66766D' : '#4A3A0E'};cursor:pointer;font-family:inherit;box-shadow:0 8px 18px rgba(232,176,62,.30);${s.playing ? 'animation:ls-pulse .8s infinite;' : ''}`,
       opts,
       showFeedback: s.solved,
-      feedbackTitle: s.firstTry ? '✅ 一擺就揀著，讚！' : '✅ 揀著矣！',
+      feedbackTitle: s.firstTry ? '✅ 一擺就揀著，讚！' : (s.wrong.length >= 2 ? '💡 答案是這个，閣聽一擺記起來！' : '✅ 揀著矣！'),
       answerWord: q ? q.x.word : '', answerRoman: q ? q.x.roman : '', answerZh: q ? q.x.zh : '',
       next: () => this.next(),
       nextLabel: s.i + 1 >= s.Q.length ? '看結果 →' : '下一題 →',

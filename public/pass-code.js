@@ -36,7 +36,9 @@
     CA: { name: '詞彙寶盒・初級', icon: '🌱' },
     CB: { name: '詞彙寶盒・中級', icon: '🌿' },
     CC: { name: '詞彙寶盒・高級', icon: '🌳' },
-    CZ: { name: '詞彙寶盒・全對', icon: '📦' }
+    CZ: { name: '詞彙寶盒・全對', icon: '📦' },
+    JA: { name: '句型工作坊・闖關', icon: '🧩' },
+    JZ: { name: '句型工作坊・全對', icon: '🧩' }
   };
   var ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   var SEAT_KEY = 'yjtg-pass-seat', TRACK_KEY = 'yjtg-pass-track-v1', GOT_KEY = 'yjtg-pass-got-v1';

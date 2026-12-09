@@ -90,6 +90,9 @@ button,input{font-family:inherit}button{cursor:pointer}
 footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:#8A9692;line-height:1.7;text-align:center}
 .toast{position:fixed;left:50%;bottom:22px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;transition:.25s;z-index:50}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.weekWrap{display:grid;grid-template-columns:1fr min(330px,34vw);gap:20px;align-items:center}
+.wkArt img{display:block;width:100%;height:auto;border-radius:22px;border:3px solid #fff;box-shadow:0 10px 24px rgba(160,110,40,.16);transform:rotate(1.5deg)}
+@media(max-width:700px){.weekWrap{grid-template-columns:1fr}.wkArt{order:-1}.wkArt img{transform:none}}
 </style>
 </head>
 <body>
@@ -101,7 +104,7 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:
 
 <main class="wrap">
 <section class="screen active" id="home">
- <div class="week" id="week"></div>
+ <div class="weekWrap"><div class="week" id="week"></div><div class="wkArt"><img src="images/hero/sio-gi-po-khoo.webp" alt="阿公阿媽佇三合院講俗語予孫仔聽" width="900" height="675"></div></div>
 
  <div class="secTitle">📜 寶庫內底揣俗語</div>
  <div class="tags" id="tags"></div>

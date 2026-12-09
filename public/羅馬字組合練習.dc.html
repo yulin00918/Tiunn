@@ -26,6 +26,10 @@
 <style>
   button:focus-visible,a:focus-visible{outline:3px solid #F4C65D;outline-offset:2px;}
   @keyframes pulse { 0%{opacity:1;} 50%{opacity:0.5;} 100%{opacity:1;} }
+  /* 立體按鍵：揤落去會沉落 */
+  .k3d{transition:transform .08s ease, box-shadow .08s ease, background .15s ease;}
+  @media(hover:hover){ .k3d:hover:not(:disabled){filter:brightness(1.03);transform:translateY(-1px);} }
+  .k3d:active:not(:disabled){transform:translateY(3px) !important;box-shadow:0 1px 0 #D6C4A8, inset 0 2px 4px rgba(0,0,0,.12) !important;}
 </style>
 </helmet>
 <div class="rc-wrap" style="font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;background:transparent;color:#263B37;padding:20px 14px 40px;">
@@ -45,7 +49,7 @@
       <h2 style="font-size:0.95rem;margin:0 0 10px;text-align:center;letter-spacing:0.15em;color:#278777;">聲母</h2>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
         <sc-for list="{{siannButtons}}" as="btn" hint-placeholder-count="18">
-          <button style="{{btn.style}}" onClick="{{btn.onClick}}">
+          <button class="k3d" style="{{btn.style}}" onClick="{{btn.onClick}}">
             {{btn.label}}
             <sc-if value="{{btn.hasAudio}}">
               <span style="position:absolute;top:-6px;right:-6px;font-size:0.65rem;background:#fff;border:1px solid #E7DCC9;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer;z-index:2;" onClick="{{btn.playAudio}}">🔊</span>
@@ -61,7 +65,7 @@
         <sc-for list="{{unGroups}}" as="grp" hint-placeholder-count="14">
           <div style="grid-column:1 / -1;font-size:0.7rem;color:#66766D;margin-top:6px;margin-bottom:-2px;">{{grp.label}}</div>
           <sc-for list="{{grp.items}}" as="btn" hint-placeholder-count="6">
-            <button style="{{btn.style}}" onClick="{{btn.onClick}}">
+            <button class="k3d" style="{{btn.style}}" onClick="{{btn.onClick}}">
               {{btn.label}}
               <sc-if value="{{btn.hasAudio}}">
                 <span style="position:absolute;top:-6px;right:-6px;font-size:0.65rem;background:#fff;border:1px solid #E7DCC9;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer;z-index:2;" onClick="{{btn.playAudio}}">🔊</span>
@@ -76,7 +80,7 @@
       <h2 style="font-size:0.95rem;margin:0 0 10px;text-align:center;letter-spacing:0.15em;color:#C96E2F;">聲調</h2>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
         <sc-for list="{{tiauButtons}}" as="btn" hint-placeholder-count="8">
-          <button style="{{btn.style}}" onClick="{{btn.onClick}}" disabled="{{btn.disabled}}">{{btn.label}}</button>
+          <button class="k3d" style="{{btn.style}}" onClick="{{btn.onClick}}" disabled="{{btn.disabled}}">{{btn.label}}</button>
         </sc-for>
       </div>
     </div>
@@ -89,9 +93,9 @@
       <div style="font-size:0.8rem;color:#66766D;">{{previewParts}}</div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <button style="font-family:inherit;font-size:0.95rem;padding:10px 20px;border-radius:999px;border:none;cursor:pointer;font-weight:600;background:#ECEEE6;color:#456C65;" onClick="{{clearAll}}">清除</button>
-      <button style="font-family:inherit;font-size:0.95rem;padding:10px 20px;border-radius:999px;border:none;cursor:pointer;font-weight:600;background:#E0F2EC;color:#254E47;" onClick="{{goBack}}">返回</button>
-      <button style="{{submitStyle}}" onClick="{{submit}}" disabled="{{submitDisabled}}">送出</button>
+      <button style="font-family:inherit;font-size:0.95rem;padding:10px 20px;border-radius:999px;border:1.5px solid #D3D8CB;cursor:pointer;font-weight:800;background:linear-gradient(180deg,#F5F6F0,#E6E9DF);color:#456C65;box-shadow:0 4px 0 #C4CBBB;margin-bottom:4px;" class="k3d" onClick="{{clearAll}}">清除</button>
+      <button style="font-family:inherit;font-size:0.95rem;padding:10px 20px;border-radius:999px;border:1.5px solid #B9DCD1;cursor:pointer;font-weight:800;background:linear-gradient(180deg,#EEF8F4,#D6EEE6);color:#254E47;box-shadow:0 4px 0 #9FCBBE;margin-bottom:4px;" class="k3d" onClick="{{goBack}}">返回</button>
+      <button class="k3d" style="{{submitStyle}}" onClick="{{submit}}" disabled="{{submitDisabled}}">送出</button>
     </div>
   </div>
 
@@ -233,7 +237,7 @@ class Component extends DCLogic {
   renderVals() {
     const { siann, un, tiau, result } = this.state;
 
-    const siannButtons = [{ label: '（無聲母）', style: `grid-column:1 / -1;font-size:0.8rem;position:relative;font-family:inherit;padding:8px 4px;border-radius:8px;border:1.5px solid #E7DCC9;background:${siann===''?'#278777':'#fff'};color:${siann===''?'#fff':'#263B37'};cursor:pointer;`, onClick: () => this.select('siann',''), hasAudio: false, playAudio: null }]
+    const siannButtons = [{ label: '（無聲母）', style: `grid-column:1 / -1;font-size:0.85rem;font-weight:800;position:relative;font-family:inherit;padding:8px 4px;border-radius:12px;border:1.5px solid ${siann===''?'#1B5E53':'#E2D3BC'};background:${siann===''?'#278777':'linear-gradient(180deg,#FFFFFF,#FFF6E8)'};color:${siann===''?'#fff':'#263B37'};box-shadow:${siann===''?'0 1px 0 #1B5E53, inset 0 2px 4px rgba(0,0,0,.18)':'0 4px 0 #E2D3BC, 0 6px 10px rgba(38,78,71,.08)'};transform:${siann===''?'translateY(3px)':'none'};margin-bottom:4px;cursor:pointer;`, onClick: () => this.select('siann',''), hasAudio: false, playAudio: null }]
       .concat(SIANN_LIST.map(s => {
         const selected = siann === s;
         const customUrl = CUSTOM_SIANN_AUDIO[s];
@@ -242,7 +246,7 @@ class Component extends DCLogic {
         const hasAudio = !!(customUrl || moeUrl || ex);
         return {
           label: s,
-          style: `position:relative;font-family:inherit;font-size:0.95rem;padding:8px 4px;border-radius:8px;border:1.5px solid #E7DCC9;background:${selected?'#278777':'#fff'};color:${selected?'#fff':'#263B37'};cursor:pointer;`,
+          style: `position:relative;font-family:inherit;font-size:0.95rem;font-weight:800;padding:8px 4px;border-radius:12px;border:1.5px solid ${selected?'#1B5E53':'#E2D3BC'};background:${selected?'#278777':'linear-gradient(180deg,#FFFFFF,#FFF6E8)'};color:${selected?'#fff':'#263B37'};box-shadow:${selected?'0 1px 0 #1B5E53, inset 0 2px 4px rgba(0,0,0,.18)':'0 4px 0 #E2D3BC, 0 6px 10px rgba(38,78,71,.08)'};transform:${selected?'translateY(3px)':'none'};margin-bottom:4px;cursor:pointer;`,
           onClick: () => this.select('siann', s),
           hasAudio,
           playAudio: (e) => { e.stopPropagation(); if (customUrl) playUrl(customUrl); else if (moeUrl) playUrl(moeUrl); else if (ex) playFile(ex[0]); },
@@ -257,7 +261,7 @@ class Component extends DCLogic {
         const customUrl = CUSTOM_UN_AUDIO[u];
         return {
           label: u,
-          style: `position:relative;font-family:inherit;font-size:0.95rem;padding:8px 4px;border-radius:8px;border:1.5px solid #E7DCC9;background:${selected?'#254E47':'#fff'};color:${selected?'#fff':'#263B37'};cursor:pointer;`,
+          style: `position:relative;font-family:inherit;font-size:0.95rem;font-weight:800;padding:8px 4px;border-radius:12px;border:1.5px solid ${selected?'#14302B':'#E2D3BC'};background:${selected?'#254E47':'linear-gradient(180deg,#FFFFFF,#FFF6E8)'};color:${selected?'#fff':'#263B37'};box-shadow:${selected?'0 1px 0 #14302B, inset 0 2px 4px rgba(0,0,0,.18)':'0 4px 0 #E2D3BC, 0 6px 10px rgba(38,78,71,.08)'};transform:${selected?'translateY(3px)':'none'};margin-bottom:4px;cursor:pointer;`,
           onClick: () => this.select('un', u),
           hasAudio: !!(customUrl || ex),
           playAudio: (customUrl || ex) ? (e) => { e.stopPropagation(); if (customUrl) playUrl(customUrl); else playFile(ex[0]); } : null,
@@ -271,7 +275,7 @@ class Component extends DCLogic {
       return {
         label: String(t),
         disabled,
-        style: `font-family:inherit;font-size:0.95rem;padding:8px 4px;border-radius:8px;border:1.5px solid #E7DCC9;background:${selected?'#E88B4A':'#fff'};color:${selected?'#fff':'#263B37'};cursor:${disabled?'not-allowed':'pointer'};opacity:${disabled?0.35:1};`,
+        style: `position:relative;font-family:inherit;font-size:0.95rem;font-weight:800;padding:8px 4px;border-radius:12px;border:1.5px solid ${selected?'#B5602D':'#E2D3BC'};background:${selected?'#E88B4A':'linear-gradient(180deg,#FFFFFF,#FFF6E8)'};color:${selected?'#fff':'#263B37'};box-shadow:${selected?'0 1px 0 #B5602D, inset 0 2px 4px rgba(0,0,0,.18)':'0 4px 0 #E2D3BC, 0 6px 10px rgba(38,78,71,.08)'};transform:${selected?'translateY(3px)':'none'};margin-bottom:4px;cursor:${disabled?'not-allowed':'pointer'};opacity:${disabled?0.35:1};`,
         onClick: disabled ? null : () => this.select('tiau', t),
       };
     });
@@ -289,7 +293,7 @@ class Component extends DCLogic {
 
     return {
       siannButtons, unGroups, tiauButtons, previewSyll, previewParts, submitDisabled,
-      submitStyle: `font-family:inherit;font-size:0.95rem;padding:10px 20px;border-radius:999px;border:none;font-weight:700;background:linear-gradient(110deg,#E88B4A,#DA753B);color:#fff;cursor:${submitDisabled?'not-allowed':'pointer'};opacity:${submitDisabled?0.4:1};`,
+      submitStyle: `font-family:inherit;font-size:0.95rem;padding:10px 20px;border-radius:999px;border:1.5px solid #C96A32;font-weight:800;background:linear-gradient(180deg,#F09A5C,#DA753B);color:#fff;box-shadow:0 4px 0 #B5602D, 0 6px 10px rgba(181,96,45,.2);margin-bottom:4px;cursor:${submitDisabled?'not-allowed':'pointer'};opacity:${submitDisabled?0.4:1};`,
       clearAll: () => this.clearAll(),
       goBack: () => this.goBack(),
       submit: () => this.submit(),

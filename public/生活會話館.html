@@ -36,8 +36,6 @@ button{font-family:inherit;cursor:pointer}
 .h1tl{color:var(--teal);font-weight:800;font-size:15px;letter-spacing:.04em;margin-top:2px}
 .sub{color:var(--mute);line-height:1.75;margin:10px 0 0}
 .hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
-.heroArt{font-size:64px;line-height:1;background:#FFF4DF;border:2px dashed #F2CF8E;border-radius:26px;padding:18px 20px;transform:rotate(-3deg)}
-@media(max-width:560px){.hero{grid-template-columns:1fr}.heroArt{display:none}}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700}
 .step b{color:var(--orange2)}
@@ -188,6 +186,9 @@ button{font-family:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;transition:.25s;z-index:50;max-width:90vw}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:#8A9692;line-height:1.7;text-align:center}
+.heroArt{width:min(330px,34vw);transform:none;padding:0;border:0;background:none}
+.heroArt img{display:block;width:100%;height:auto;border-radius:22px;border:3px solid #fff;box-shadow:0 10px 24px rgba(38,78,71,.16);transform:rotate(1.5deg)}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.heroArt{width:100%;order:-1}.heroArt img{transform:none}}
 </style>
 </head>
 <body>
@@ -214,7 +215,7 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:
      <span class="step"><b>④</b> 聽力闖關領通關碼</span>
     </div>
    </div>
-   <div class="heroArt">📱💬</div>
+   <div class="heroArt"><img src="images/hero/sing-uah-kuan.webp" alt="兩个國中生佮狗仔坐佇廟口邊仔開講" width="900" height="675"></div>
   </div>
  </div>
  <div class="tabs" id="tabs"><button data-v="lesson" class="on">📚 依課文</button><button data-v="tag">🏷️ 依主題</button></div>

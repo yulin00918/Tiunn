@@ -436,9 +436,9 @@ class Component extends DCLogic {
     const cd = store.classes[store.currentClassId];
     const raw = [
       { id: 'roster', label: '📇 學生名單', enabled: true, drawer: 'shared' },
-      { id: 'lottery', label: '🎯 課堂抽選', enabled: true, drawer: 'pick' },
-      { id: 'wheel', label: '🎡 自由抽籤轉盤', enabled: true, drawer: 'pick' },
-      { id: 'cardDraw', label: '♠ 翻卡抽籤', enabled: true, drawer: 'pick' },
+      { id: 'lottery', label: '🎯 課堂抽選（抽人）', enabled: true, drawer: 'pick' },
+      { id: 'wheel', label: '🎡 自由抽籤轉盤（抽活動）', enabled: true, drawer: 'pick' },
+      { id: 'cardDraw', label: '♠ 翻卡抽籤（抽題目・獎勵）', enabled: true, drawer: 'pick' },
       { id: 'grouping', label: '🎲 隨機分組小幫手', enabled: true, drawer: 'group' },
       { id: 'seating', label: '🪑 分組座位圖產生器', enabled: true, drawer: 'group' },
       { id: 'groupTask', label: '🧩 組內分工', enabled: true, drawer: 'group' },
@@ -456,7 +456,7 @@ class Component extends DCLogic {
     });
 
     const drawerMeta = [
-      { key: 'pick', label: '抽人・抽籤', hint: '抽選、轉盤與翻卡', icon: '🎯', iconBg: '#FFE8D6' },
+      { key: 'pick', label: '抽人・抽籤', hint: '抽人・抽活動・抽題目', icon: '🎯', iconBg: '#FFE8D6' },
       { key: 'group', label: '分組・座位', hint: '分組、座位圖與組內分工', icon: '🪑', iconBg: '#E0F2EC' },
       { key: 'pace', label: '節奏・計分', hint: '倒數計時與小組競賽', icon: '⏳', iconBg: '#E0F2EC' },
       { key: 'play', label: '課堂遊戲', hint: '賓果與遊戲化活動', icon: '🎲', iconBg: '#FFF3D8' }

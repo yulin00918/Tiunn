@@ -987,7 +987,7 @@ function miniWorld(c){const k=c.theme,th=T[k],st=ts(c,k),nx=nextInfo(c,k);
  <div class="bar"><i style="width:${nx.pct}%"></i></div>
  <p class="small" style="margin:8px 0 0">${nx.done?SI('trophy')+' 12 項內容全部解鎖！':`下一個：<b>${preview(k,nx.m)}</b><br><span class="muted">還差 ${EN(th)} ${nx.left}（約全班 ${(nx.left/Math.max(1,c.students.length)).toFixed(1)} 次任務）</span>`}</p></div>`}
 /* ================= 通關碼打卡（鈺見台語活動） ================= */
-const PASS_ACTS={TL:'🎵 台羅練功房',TA:'🎧 聽聲辨拼音 Lv.3',TB:'🎧 聽聲辨拼音 Lv.6',TS:'🎧 聽聲辨拼音 Lv.9',DK:'🧩 台語組句任務',HY:'🕵️ 形音義挑戰',TZ:'⭐ 台語挑戰區',TM:'🎵 台羅練功房・20 個',TN:'🎵 台羅練功房・30 個',DL:'🧩 台語組句任務・10 句',HZ:'🕵️ 形音義挑戰・90%',KX:'🔎 課文解碼站・100%',SE:'🎼 台語聲調大挑戰・第一關',LH:'🥋 聽聲練功坊・90%',PL:'🧱 排句仔・進階',ZA:'⭐ 台語挑戰區・完成 1 个',ZB:'⭐ 台語挑戰區・完成 3 个',ZC:'⭐ 台語挑戰區・完成 6 个',ZD:'🚀 台語挑戰區・進階',ZE:'🔥 台語挑戰區・BOSS',KW:'🔎 課文解碼站',SD:'🎼 台語聲調大挑戰・第二關',LG:'🥋 聽聲練功坊',PK:'🧱 排句仔・入門',HK:'💬 生活會話館',HM:'💬 生活會話館・全對',SY:'📜 俗語寶庫・猜意思',SZ:'📜 俗語寶庫・全對',CA:'🌱 詞彙寶盒・初級',CB:'🌿 詞彙寶盒・中級',CC:'🌳 詞彙寶盒・高級',CZ:'📦 詞彙寶盒・全對'};
+const PASS_ACTS={TL:'🎵 台羅練功房',TA:'🎧 聽聲辨拼音 Lv.3',TB:'🎧 聽聲辨拼音 Lv.6',TS:'🎧 聽聲辨拼音 Lv.9',DK:'🧩 台語組句任務',HY:'🕵️ 形音義挑戰',TZ:'⭐ 台語挑戰區',TM:'🎵 台羅練功房・20 個',TN:'🎵 台羅練功房・30 個',DL:'🧩 台語組句任務・10 句',HZ:'🕵️ 形音義挑戰・90%',KX:'🔎 課文解碼站・100%',SE:'🎼 台語聲調大挑戰・第一關',LH:'🥋 聽聲練功坊・90%',PL:'🧱 排句仔・進階',ZA:'⭐ 台語挑戰區・完成 1 个',ZB:'⭐ 台語挑戰區・完成 3 个',ZC:'⭐ 台語挑戰區・完成 6 个',ZD:'🚀 台語挑戰區・進階',ZE:'🔥 台語挑戰區・BOSS',KW:'🔎 課文解碼站',SD:'🎼 台語聲調大挑戰・第二關',LG:'🥋 聽聲練功坊',PK:'🧱 排句仔・入門',HK:'💬 生活會話館',HM:'💬 生活會話館・全對',SY:'📜 俗語寶庫・猜意思',SZ:'📜 俗語寶庫・全對',CA:'🌱 詞彙寶盒・初級',CB:'🌿 詞彙寶盒・中級',CC:'🌳 詞彙寶盒・高級',CZ:'📦 詞彙寶盒・全對',JA:'🧩 句型工作坊・闖關',JZ:'🧩 句型工作坊・全對'};
 const PABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 function pFnv(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
 function pChk(act,seat2,day){let h=pFnv(act+'|'+seat2+'|'+day+'|yjtg-pass-v1'),s='';for(let i=0;i<4;i++){s+=PABC[h%32];h=Math.floor(h/32)}return s}
@@ -1117,7 +1117,30 @@ function render(){const c=cls();const bi=document.getElementById('brandic');if(b
  $('#clsSel').innerHTML=`<button class="ghost cbtn" onclick="toggleCsel(event)" aria-haspopup="listbox" aria-label="切換班級">${TI(T[c.theme])}<b>${esc(c.name)}</b><span class="cv">${SI('next')}</span></button><div class="cmenu" role="listbox" hidden>${S.classes.map(x=>`<button class="cit ${x.id===c.id?'on':''}" role="option" onclick="pickCls('${x.id}')">${TI(T[x.theme])}<span><b>${esc(x.name)}</b><small>${T[x.theme].name}</small></span>${x.id===c.id?SI('check','ok2'):''}</button>`).join('')}</div>`;
  $('#nav').innerHTML=[['check','check','任務打卡'],['world','world','養成世界'],['reward','gift','獎勵兌換'],['manage','gear','教師管理']].map(([p,ic,n])=>`<button class="${page===p?'on':''}" onclick="go('${p}')">${SI(ic)} ${n}</button>`).join('');
  $('#main').innerHTML=page==='check'?pgCheck(c):page==='world'?pgWorld(c):page==='reward'?pgReward(c):pgManage(c);bindSim();bindArrange()}
-load();S.classes.forEach(c=>proc(c));save();render();
+
+/* 課堂抽選「✅ 答對 +1」收件匣（教學百寶箱 → 這台電腦的 localStorage） */
+const PICK_IN='classGrowParkInbox';
+function pickNorm(n){return String(n||'').replace(/[\s班]/g,'')}
+function pickInbox(){let box;try{box=JSON.parse(localStorage.getItem(PICK_IN)||'[]')}catch(e){box=[]}
+ if(!Array.isArray(box)||!box.length||!$('#modal')||!$('#modal').hidden)return;
+ const groups={};box.forEach(x=>{(groups[x.cls||'']=groups[x.cls||'']||[]).push(x)});
+ const names=Object.keys(groups);
+ const opt=g=>S.classes.map(c=>`<option value="${c.id}" ${pickNorm(c.name)===pickNorm(g)?'selected':''}>${esc(c.name)}</option>`).join('');
+ modal(`<h2>🎯 課堂抽選：答對 +1</h2><p class="small muted" style="line-height:1.7;margin:4px 0 10px">教學百寶箱的「課堂抽選」有學生答對，揀欲加去佗一班（每人 ⭐+1，班級能量 +1）。</p>`+
+  names.map((g,i)=>{const L=groups[g],seats=L.map(x=>x.seat).sort((a,b)=>a-b);return `<div class="row" style="margin:8px 0;align-items:center;gap:8px;flex-wrap:wrap"><b style="min-width:84px">${esc(g||'未命名班級')}</b><span class="small">${seats.join('、')} 號（${L.length} 筆）</span><span style="flex:1"></span>→ <select id="pkC${i}">${opt(g)}</select></div>`}).join('')+
+  `<p class="small muted" style="margin-top:10px">按「取消」會先留咧，下擺開樂園才閣問。<button class="ghost" id="pkDrop" style="margin-left:6px">🗑 這批毋加，清掉</button></p>`,
+ ()=>{const keep=S.cur,lines=[],miss=[];
+  names.forEach((g,i)=>{const cid=($('#pkC'+i)||{}).value,c=S.classes.find(x=>x.id===cid);if(!c)return;
+   S.cur=c.id;let t=c.tasks.find(x=>x.pick==='QA');if(!t){t={id:uid(),name:'🎯 課堂抽選・答對',stars:1,energy:1,pick:'QA'};c.tasks.push(t)}
+   let rest=[];groups[g].forEach(x=>{const st=c.students.find(y=>Number(y.seat)===Number(x.seat));st?rest.push(st.id):miss.push(x.seat)});
+   const n=rest.length;while(rest.length){const ids=new Set(),next=[];rest.forEach(id=>ids.has(id)?next.push(id):ids.add(id));sel.task=t.id;sel.seats=new Set(ids);doCheck();rest=next}
+   if(n)lines.push(`${esc(c.name)} ${n} 筆`)});
+  S.cur=keep;localStorage.removeItem(PICK_IN);save();render();
+  toast('🎯 答對 +1 入帳：'+(lines.join('、')||'無')+(miss.length?`（座號 ${miss.join('、')} 揣無）`:''))},'加入');
+ const d=$('#pkDrop');if(d)d.onclick=()=>{localStorage.removeItem(PICK_IN);$('#modal').hidden=true;toast('已經清掉矣')}}
+window.addEventListener('focus',()=>setTimeout(pickInbox,300));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(pickInbox,300)});
+load();S.classes.forEach(c=>proc(c));save();render();setTimeout(pickInbox,600);
 </script>
 </body>
 </html>

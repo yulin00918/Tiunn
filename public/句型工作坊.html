@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>句型工作坊｜鈺見台語</title>
+<meta name="author" content="張鈺聆">
+<meta name="copyright" content="© 張鈺聆">
+<script src="./author-credit.js"></script>
+<script src="./fonts/taigi-ext.js"></script>
+<!-- 網站介面、功能與教學整合設計／製作：張鈺聆　Copyright © 張鈺聆.
+     句型工作坊 V1（2026-12）：常用句型 22 个（6 類）、易混分辨卡 6 組、填空闖關。
+     句型分類、說明、分辨卡：本站自編。
+     例句、台羅、華語、音檔：教育部《臺灣台語常用詞辭典》（CC BY-ND 3.0 TW），原文照錄，未改作。
+     音檔包：audio/ku-hing/*.bin（位置記佇 DATA.S 內底），減少網站檔案數。
+     通關碼：JA 闖關 8 題以上、JZ 全對。 -->
+<style>
+:root{--green:#254E47;--green2:#316E62;--cream:#FAF8F2;--orange:#E88B4A;--orange2:#DA753B;--amber:#F4C65D;--teal:#55A99C;--ink:#263B37;--line:#E4E5DD;--mute:#6B7A76}
+*{box-sizing:border-box}html{background:var(--cream)}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(circle at 6% 6%,rgba(244,198,93,.22),transparent 26%),radial-gradient(circle at 96% 16%,rgba(85,169,156,.16),transparent 28%),var(--cream)}
+button{font-family:inherit;cursor:pointer}
+.tl{font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
+.siteHead{background:linear-gradient(110deg,#254E47,#316E62 78%,#37877B);color:#fff;border-bottom:4px solid var(--amber)}
+.siteHeadIn{max-width:1000px;margin:auto;min-height:64px;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.homeBtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.siteTitle{flex:1;text-align:center;font-size:clamp(18px,3.4vw,21px);font-weight:900;letter-spacing:.06em}
+.siteTitle small{display:block;margin-top:3px;font-size:12.5px;font-weight:700;letter-spacing:0;color:#E7F2E9}
+.siteSpacer{flex:0 0 auto;width:92px}@media(max-width:520px){.siteSpacer{display:none}}
+.wrap{max-width:1000px;margin:auto;padding:18px 14px 40px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:linear-gradient(180deg,#fff,#FFFCF4);border:1px solid #E8E6D9;border-radius:24px;padding:22px;box-shadow:0 12px 30px rgba(38,78,71,.09)}
+.kicker{display:inline-block;background:#E0F2EC;color:#236B60;border:1px solid #B9DED1;padding:6px 13px;border-radius:999px;font-weight:900;font-size:13px}
+.h1{font-size:clamp(30px,6vw,46px);font-weight:900;color:var(--green);letter-spacing:.06em;margin:10px 0 0}
+.sub{color:var(--mute);line-height:1.75;margin:8px 0 0}
+/* 首頁小圖：疊積木的句仔 */
+.blocks{display:flex;flex-direction:column;gap:10px;align-items:center;padding:6px 10px}
+.row{display:flex;gap:6px}
+.bk{min-width:52px;height:52px;padding:0 10px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:24px;font-weight:900;background:#fff;border:2px solid #E2D3BC;box-shadow:0 5px 0 #E2D3BC;color:var(--green)}
+.bk.k{background:var(--orange);border-color:#B5602D;box-shadow:0 5px 0 #B5602D;color:#fff;transform:rotate(-4deg)}
+.bk.t{background:var(--teal);border-color:#2F7C70;box-shadow:0 5px 0 #2F7C70;color:#fff;transform:rotate(3deg)}
+.bk.q{background:var(--amber);border-color:#C99A2E;box-shadow:0 5px 0 #C99A2E;color:#5A4210}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.blocks{order:-1}.bk{min-width:44px;height:44px;font-size:20px}}
+/* 分頁 */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+.tab{border:2px solid #EAE7DA;background:linear-gradient(180deg,#fff,#FFF8EC);border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 5px 0 #E2D3BC;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.tab b{display:block;font-size:clamp(16px,3vw,20px);color:var(--green)}
+.tab span{font-size:12.5px;color:var(--mute);font-weight:700}
+.tab.on{border-color:#1B3B35;background:var(--green);box-shadow:0 2px 0 #14302B;transform:translateY(3px)}
+.tab.on b,.tab.on span{color:#fff}
+.tab:active{transform:translateY(4px);box-shadow:0 1px 0 #D6C4A8}
+.pane{display:none}.pane.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px}
+.chip{border:1.5px solid #CDE6DE;background:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;color:var(--green2)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.catHead{margin:22px 4px 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.catHead b{font-size:20px;color:var(--green)}
+.catHead span{font-size:13.5px;color:var(--mute);font-weight:700}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.pc{background:#fff;border:1.5px solid #EDEAE0;border-radius:20px;padding:16px;box-shadow:0 6px 16px rgba(38,78,71,.05)}
+.fm{display:inline-block;font-size:21px;font-weight:900;color:#fff;background:var(--green);border-radius:12px;padding:6px 12px;box-shadow:0 4px 0 #14302B;margin-bottom:6px}
+.pc .lo{font-size:14px;color:var(--teal);font-weight:700;margin-top:4px}
+.pc .zh{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:800;color:#8A5A23;background:#FFF3E2;border-radius:999px;padding:3px 10px}
+.pc .nt{font-size:14.5px;line-height:1.7;margin-top:8px}
+.ex{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-top:1px dashed #EAE2CF}
+.ex:first-of-type{margin-top:8px}
+.ex .t{flex:1;min-width:0}
+.exHj{font-size:17px;font-weight:800;line-height:1.55}
+mark{background:linear-gradient(transparent 55%,#FBE3A6 55%);color:inherit;padding:0 1px}
+.exLo{font-size:13.5px;color:var(--green2);line-height:1.5}
+.exHoa{font-size:13px;color:var(--mute);line-height:1.5}
+.pl{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1.5px solid #B9DCD1;background:linear-gradient(180deg,#EEF8F4,#D6EEE6);color:var(--green);font-size:13px;box-shadow:0 3px 0 #9FCBBE}
+.pl.on{background:var(--orange);border-color:#B5602D;color:#fff;box-shadow:0 3px 0 #B5602D}
+.pl:active{transform:translateY(2px);box-shadow:0 1px 0 #9FCBBE}
+/* 分辨卡 */
+.cc{background:linear-gradient(180deg,#fff,#FFFCF4);border:1.5px solid #EDE6D2;border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(38,78,71,.06)}
+.ccHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ccHead b{flex:1;font-size:19px;color:var(--green)}
+.cols{display:grid;gap:10px}
+.col{border-radius:16px;padding:12px;background:#fff;border:1.5px solid #EEE8D8;text-align:center}
+.col .big{font-size:40px;font-weight:900;line-height:1.1}
+.col .m{font-size:15px;font-weight:900;margin-top:4px}
+.col .r{font-size:13.5px;color:var(--mute);font-weight:700;margin-top:4px;line-height:1.5}
+.col .e{margin-top:8px;padding-top:8px;border-top:1px dashed #EAE2CF;font-size:15px;font-weight:800;line-height:1.5}
+.col .e button{margin-top:6px}
+.c0{color:#2B7A6E}.c1{color:#C2642B}.c2{color:#6A4FA0}.c3{color:#3A68A8}
+/* 按鈕 */
+.tbtn{border:1.5px solid transparent;border-radius:999px;padding:11px 17px;font-weight:900;font-size:15px;min-height:44px;transition:transform .08s,box-shadow .08s}
+.tbtn.main{background:linear-gradient(180deg,#F09A5C,#DA753B);border-color:#C96A32;color:#fff;box-shadow:0 4px 0 #B5602D}
+.tbtn.alt{background:linear-gradient(180deg,#316E62,#254E47);border-color:#1B3B35;color:#fff;box-shadow:0 4px 0 #14302B}
+.tbtn.soft{background:linear-gradient(180deg,#fff,#FFF6E8);border-color:#E4D8BF;color:#8A5A23;box-shadow:0 4px 0 #E2D3BC}
+.tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.note{font-size:13px;color:var(--mute);line-height:1.7;margin-top:22px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px dashed #D9D6C6}
+/* 闖關揀組 */
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.set{text-align:left;border:2px solid #EAE7DA;background:linear-gradient(180deg,#fff,#FFF8EC);border-radius:20px;padding:14px;box-shadow:0 5px 0 #E2D3BC;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.set:active{transform:translateY(4px);box-shadow:0 1px 0 #E2D3BC}
+.set b{display:block;font-size:18px;color:var(--green)}
+.set .os{font-size:22px;font-weight:900;color:var(--orange2);letter-spacing:.12em;margin-top:6px}
+.set span{display:block;font-size:12.5px;color:var(--mute);font-weight:700;margin-top:4px}
+.set.mix{border-color:#F3D9A2;background:linear-gradient(180deg,#FFF9EA,#FFF1D3);box-shadow:0 5px 0 #EBCB86}
+/* 闖關 */
+.qz{display:none}.qz.on{display:block}
+.qTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:#E2E6E0}.dots i.ok{background:var(--teal)}.dots i.ng{background:#E26D5A}.dots i.now{outline:3px solid var(--amber)}
+.qCard{background:linear-gradient(180deg,#fff,#FFFCF4);border:1px solid #E8E6D9;border-radius:24px;padding:22px;box-shadow:0 12px 30px rgba(38,78,71,.09);text-align:center}
+.qAsk{font-size:15px;font-weight:800;color:var(--mute)}
+.qHj{font-size:clamp(26px,6vw,40px);font-weight:900;color:var(--green);margin-top:12px;line-height:1.5}
+.gap{display:inline-block;min-width:1.5em;border-bottom:4px solid var(--orange);color:var(--orange2);margin:0 2px}
+.qZh{font-size:17px;color:var(--mute);font-weight:700;margin-top:8px}
+.opts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.opt{min-width:92px;height:92px;font-size:44px;font-weight:900;border-radius:22px;border:2px solid #E2D3BC;background:linear-gradient(180deg,#fff,#FFF6E8);color:var(--green);box-shadow:0 6px 0 #E2D3BC,0 8px 14px rgba(38,78,71,.08);transition:transform .08s,box-shadow .08s}
+.opt:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #E2D3BC}
+.opt.ok{background:var(--teal);border-color:#2F7C70;color:#fff;box-shadow:0 2px 0 #2F7C70;transform:translateY(4px)}
+.opt.ng{background:#E26D5A;border-color:#B84D3C;color:#fff;box-shadow:0 2px 0 #B84D3C;transform:translateY(4px)}
+.opt:disabled{cursor:default}
+@media(max-width:480px){.opts{gap:9px}.opt{min-width:64px;height:72px;font-size:34px;border-radius:18px}}
+.fb{display:none;margin-top:18px;border-radius:16px;padding:14px;text-align:left}.fb.on{display:block}.fb.ok{background:#E6F5F0}.fb.ng{background:#FFF3EC}
+.rule{margin-top:8px;font-size:14.5px;font-weight:800;color:#8A5A23}
+.res{text-align:center}
+.score{font-size:62px;font-weight:900;color:var(--orange2)}
+.stars{font-size:32px;letter-spacing:6px}
+.main{display:block}.main.off{display:none}
+.toast{position:fixed;left:50%;bottom:22px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;transition:.25s;z-index:80}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{max-width:1000px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:#8A9692;line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+<header class="siteHead"><div class="siteHeadIn">
+ <a class="homeBtn" href="index.html">🏠 回首頁</a>
+ <div class="siteTitle">句型工作坊<small>常用句型・分辨卡・填空闖關</small></div>
+ <span class="siteSpacer"></span>
+</div></header>
+
+<main class="wrap">
+<div class="main" id="mainView">
+ <div class="hero">
+  <div>
+   <span class="kicker">🧩 台語常用句型 <span id="nPat"></span> 个</span>
+   <div class="h1">句型工作坊</div>
+   <p class="sub">台語的句仔親像疊積木：換一塊「關鍵字」，意思就無仝。先看句型卡學規則，閣用分辨卡比較較會搞混的字，最後填空闖關領通關碼。</p>
+  </div>
+  <div class="blocks" aria-hidden="true">
+   <div class="row"><span class="bk">我</span><span class="bk k">共</span><span class="bk">你</span><span class="bk">講</span></div>
+   <div class="row"><span class="bk">伊</span><span class="bk t">咧</span><span class="bk">讀</span><span class="bk">冊</span></div>
+   <div class="row"><span class="bk">你</span><span class="bk q">敢</span><span class="bk">知</span><span class="bk">？</span></div>
+  </div>
+ </div>
+
+ <div class="tabs" id="tabs">
+  <button class="tab on" data-p="pat"><b>📚 句型卡</b><span>照用途分 6 類</span></button>
+  <button class="tab" data-p="cmp"><b>🔍 分辨卡</b><span>較會搞混的字</span></button>
+  <button class="tab" data-p="play"><b>🎯 填空闖關</b><span>10 題領通關碼</span></button>
+ </div>
+
+ <section class="pane on" id="p-pat">
+  <div class="chips" id="cats"></div>
+  <div id="pats"></div>
+ </section>
+
+ <section class="pane" id="p-cmp">
+  <p class="sub">台語有幾若个字，翻做華語攏差不多，毋過用法無仝。逐組比較了，揤「🎯 練這組」直接去闖關。</p>
+  <div id="cards" style="margin-top:12px"></div>
+ </section>
+
+ <section class="pane" id="p-play">
+  <p class="sub">揀一組來練。題目會共句仔內底的關鍵字挖空，看華語意思，揀出啱的台語字。答了會使聽規句的發音。</p>
+  <div class="sets" id="sets"></div>
+ </section>
+
+ <div class="note">👩‍🏫 <b>老師使用小撇步</b>：句型卡會使投影全班做伙唸；分辨卡適合用來講解「毋／袂／無／莫」這款易混字；學生平板做「填空闖關」，10 題答對 8 題以上有通關碼 JA，全對加 JZ。<br>🔊 例句音檔頭一擺揤的時陣需要一兩秒載入。</div>
+</div>
+
+<section class="qz" id="quiz">
+ <div class="bar"><button class="tbtn soft" id="qBack">← 轉去工作坊</button></div>
+ <div class="qTop"><b id="qTitle" style="color:var(--green)"></b><div class="dots" id="dots"></div></div>
+ <div class="qCard" id="qCard"></div>
+</section>
+<section class="qz" id="result">
+ <div class="qCard res">
+  <span class="kicker" id="rTitle"></span>
+  <div class="score" id="rScore"></div>
+  <div class="stars" id="rStars"></div>
+  <p class="sub" id="rMsg"></p>
+  <div class="bar" style="justify-content:center">
+   <button class="tbtn alt" id="rRetry">🔁 閣挑戰一擺</button>
+   <button class="tbtn main" id="rBack">🧩 轉去工作坊</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ 例句、台羅、華語與音檔：教育部《<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">臺灣台語常用詞辭典</a>》，依 <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-ND 3.0 TW</a> 授權原文照錄。句型分類、說明與分辨卡：本站自編。<br>
+ 網站介面、功能與教學整合設計／製作：張鈺聆
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"S":{"我毋捌出國過。":{"lo":"Guá m̄ bat tshut-kok--kuè.","zh":"我不曾出過國。","r":["k01.bin",0,16527]},"伊毋捌字。":{"lo":"I m̄ bat-jī.","zh":"他不識字。","r":["k01.bin",16527,13810]},"行路邊較安全。":{"lo":"Kiânn lōo-pinn khah an-tsuân.","zh":"走路旁比較安全。","r":["k01.bin",30337,21960]},"阿媽咧飼孫仔。":{"lo":"A-má teh tshī sun-á.","zh":"奶奶在餵孫子。","r":["k01.bin",52297,19244]},"睏眠若飽足人就有精神。":{"lo":"Khùn-bîn nā pá-tsiok lâng tō ū tsing-sîn.","zh":"睡眠若充足人就有精神。","r":["k01.bin",71541,32618]},"你毋是伊的對手。":{"lo":"Lí m̄ sī i ê tuì-tshiú.","zh":"你不是他的對手。","r":["k01.bin",104159,19244]},"你莫管我！":{"lo":"Lí mài kuán--guá!","zh":"你不要管我！","r":["k01.bin",123403,13810]},"今仔日伊閣來矣。":{"lo":"Kin-á-ji̍t i koh lâi--ah.","zh":"今天他又來了。","r":["k01.bin",137213,19244]},"伊講明仔載欲閣來。":{"lo":"I kóng bîn-á-tsài beh koh lâi.","zh":"他說明天要再來。","r":["k01.bin",156457,24468]},"若有緣就會相拄。":{"lo":"Nā ū-iân tō ē sio-tú.","zh":"若有緣就會相遇。","r":["k01.bin",180925,31155]},"遮的果子予你食。":{"lo":"Tsia-ê kué-tsí hōo lí tsia̍h.","zh":"這些水果給你吃。","r":["k01.bin",212080,26349]},"佇路邊排擔。":{"lo":"Tī lōo-pinn pâi-tànn.","zh":"在路邊擺攤。","r":["k01.bin",238429,24468]},"無機會通見面。":{"lo":"Bô ki-huē thang kìnn-bīn.","zh":"沒機會見面。","r":["k01.bin",262897,27603]},"去予火燒著。":{"lo":"Khì hōo hué sio--tio̍h.","zh":"被火燙到。","r":["k01.bin",290500,20707]},"伊親喙講的，袂假啦！":{"lo":"I tshin-tshuì kóng--ê, bē ké--lah!","zh":"他親口說的，不會假啦！","r":["k01.bin",311207,32409]},"伊險去予車挵著。":{"lo":"I hiám khì hōo tshia lòng--tio̍h.","zh":"他差一點被車撞到。","r":["k01.bin",343616,25304]},"我隨後就到。":{"lo":"Guá suî-āu tō kàu.","zh":"我之後就到。","r":["k01.bin",368920,22378]},"伊袂講大聲話。":{"lo":"I bē kóng tuā-siann-uē.","zh":"他不會講大話。","r":["k01.bin",391298,29484]},"我先共話講明。":{"lo":"Guá sing kā uē kóng-bîng.","zh":"我先把話講明。","r":["k01.bin",420782,26349]},"你恬恬莫講話。":{"lo":"Lí tiām-tiām mài kóng-uē.","zh":"你安靜不要說話。","r":["k01.bin",447131,30947]},"有兩點愛注意。":{"lo":"Ū nn̄g tiám ài tsù-ì.","zh":"有兩點要注意。","r":["k01.bin",478078,25304]},"點一下伊就知。":{"lo":"Tiám--tsi̍t-ē i tō tsai.","zh":"提示一下他就知道了。","r":["k01.bin",503382,21751]},"教會禮拜日上無閒。":{"lo":"Kàu-huē lé-pài-ji̍t siōng bô-îng.","zh":"教會禮拜天最忙碌。","r":["k01.bin",525133,28439]},"你當時欲轉來？":{"lo":"Lí tang-sî beh tńg--lâi?","zh":"你何時要回來？","r":["k01.bin",553572,19244]},"病醫了有較好。":{"lo":"Pēnn i liáu ū khah hó.","zh":"病醫後有比較好。","r":["k01.bin",572816,19244]},"我欲去買雞卵。":{"lo":"Guá beh khì bé ke-nn̄g.","zh":"我要去買雞蛋。","r":["k01.bin",592060,19244]},"逐家攏莫去。":{"lo":"Ta̍k-ke lóng mài khì.","zh":"大家都不要去。","r":["k01.bin",611304,19244]},"仙講都毋聽。":{"lo":"Sian kóng to m̄ thiann.","zh":"怎麼說都不肯聽。","r":["k01.bin",630548,21960]},"我啥物攏毋驚。":{"lo":"Guá siánn-mih lóng m̄ kiann.","zh":"我什麼都不怕。","r":["k01.bin",652508,24468]},"你莫驚人。":{"lo":"Lí mài kiann--lâng.","zh":"你不要嚇人。","r":["k01.bin",676976,16527]},"傷濟，我做袂去。":{"lo":"Siunn tsē, guá tsò bē khì.","zh":"太多了，我做不完。","r":["k01.bin",693503,24468]},"予伊食去。":{"lo":"Hōo i tsia̍h--khì.","zh":"被他吃掉。","r":["k01.bin",717971,13810]},"先生咧叫你。":{"lo":"Sian-sinn teh kiò--lí.","zh":"老師在叫你。","r":["k01.bin",731781,19244]},"你叫啥物名？":{"lo":"Lí kiò siánn-mih miâ?","zh":"你叫什麼名字？","r":["k01.bin",751025,16527]},"戲園五點才會使入場。":{"lo":"Hì-hn̂g gōo tiám tsiah ē-sái ji̍p-tiûnn.","zh":"戲院五點才能進場。","r":["k01.bin",767552,29902]},"出入愛細膩。":{"lo":"Tshut-ji̍p ài sè-jī.","zh":"出入要小心。","r":["k01.bin",797454,19244]},"你偌久無來矣？":{"lo":"Lí guā-kú bô lâi--ah?","zh":"你多久沒來了？","r":["k01.bin",816698,21960]},"歇睏時仔伊上愛去𬦰山。":{"lo":"Hioh-khùn-sî-á i siōng ài khì peh-suann.","zh":"假日時他最喜歡去爬山。","r":["k01.bin",838658,35335]},"我佇臺灣出世的。":{"lo":"Guá tī Tâi-uân tshut-sì--ê.","zh":"我在臺灣出生的。","r":["k01.bin",873993,19244]},"你幾點欲出門？":{"lo":"Lí kuí tiám beh tshut-mn̂g?","zh":"你幾點要出門？","r":["k01.bin",893237,19244]},"伊上愛出風頭。":{"lo":"I siōng ài tshut-hong-thâu.","zh":"他最喜歡出風頭。","r":["k02.bin",0,19244]},"物件無位通下。":{"lo":"Mi̍h-kiānn bô uī thang hē.","zh":"東西沒地方放。","r":["k02.bin",19244,21960]},"你實在予我真失望。":{"lo":"Lí si̍t-tsāi hōo guá tsin sit-bōng.","zh":"你實在讓我很失望。","r":["k02.bin",41204,21960]},"昨昏下晝比今仔日較生冷。":{"lo":"Tsa-hng ē-tàu pí kin-á-ji̍t khah tshenn-líng.","zh":"昨天下午比今天還寒冷。","r":["k02.bin",63164,27185]},"外口較光。":{"lo":"Guā-kháu khah kng.","zh":"外面比較亮。","r":["k02.bin",90349,16527]},"這馬我才知影伊是騙我的。":{"lo":"Tsit-má guá tsiah tsai-iánn i sī phiàn--guá--ê.","zh":"現在我才知道他是騙我的。","r":["k02.bin",106876,29902]},"我共你講。":{"lo":"Guá kā lí kóng.","zh":"我跟你說。","r":["k02.bin",136778,11302]},"共伊鬥做。":{"lo":"Kā i tàu tsò.","zh":"幫忙他做。","r":["k02.bin",148080,13810]},"逐家合力共門挵開。":{"lo":"Ta̍k-ke ha̍p-li̍k kā mn̂g lòng--khui.","zh":"大家協力把門撞開。","r":["k02.bin",161890,21960]},"這个皮包仔傷細跤，無合用。":{"lo":"Tsit ê phuê-pau-á siunn sè kha, bô ha̍h-īng.","zh":"這個皮包太小了，不合用。","r":["k02.bin",183850,29902]},"共彼兩塊桌仔合倚來。":{"lo":"Kā hit nn̄g tè toh-á ha̍p uá--lâi.","zh":"把那兩張桌子靠在一起。","r":["k02.bin",213752,24468]},"伊向時咧教冊。":{"lo":"I hiàng-sî teh kà-tsheh.","zh":"他從前在教書。","r":["k02.bin",238220,19244]},"伊久久才來一擺。":{"lo":"I kú-kú tsiah lâi tsi̍t pái.","zh":"他相隔很久才來一次。","r":["k02.bin",257464,19244]},"功課寫好矣。":{"lo":"Kong-khò siá-hó--ah.","zh":"功課寫完了。","r":["k02.bin",276708,16527]},"伊有咧洗碗啦！":{"lo":"I ū teh sé uánn--lah!","zh":"他確實在洗碗啦！","r":["k02.bin",293235,16527]},"早年伊捌出國。":{"lo":"Tsá-nî i bat tshut-kok.","zh":"往年他曾出國去。","r":["k02.bin",309762,16527]},"我無食早起。":{"lo":"Guá bô tsia̍h tsá-khí.","zh":"我沒吃早餐。","r":["k02.bin",326289,16527]},"早起頓愛食，才有體力。":{"lo":"Tsá-khí-tǹg ài tsia̍h, tsiah ū thé-la̍t.","zh":"早餐要吃，才會有體力。","r":["k02.bin",342816,24468]},"你講的話敢有影？":{"lo":"Lí kóng ê uē kám ū-iánn?","zh":"你說的是真的嗎？","r":["k02.bin",367284,19244]},"做人毋通傷自我。":{"lo":"Tsò-lâng m̄-thang siunn tsū-ngóo.","zh":"做人不可以太過自我。","r":["k02.bin",386528,21960]},"這毋是啥物大代誌。":{"lo":"Tse m̄ sī siánn-mih tuā tāi-tsì.","zh":"這不是什麼大事情。","r":["k02.bin",408488,21960]},"學生共老師行禮。":{"lo":"Ha̍k-sing kā lāu-su kiânn-lé.","zh":"學生向老師行禮。","r":["k02.bin",430448,21960]},"你的位佇遮。":{"lo":"Lí ê uī tī tsia.","zh":"你的位子在這裡。","r":["k02.bin",452408,16527]},"你欲提佗一个？":{"lo":"Lí beh the̍h tó tsi̍t ê?","zh":"你要拿哪一個？","r":["k02.bin",468935,19244]},"你欲去佗？":{"lo":"Lí beh khì toh?","zh":"你要去哪？","r":["k02.bin",488179,11302]},"你蹛佇佗位？":{"lo":"Lí tuà tī tó-uī?","zh":"你住在哪裡？","r":["k02.bin",499481,16527]},"物件囥佇桌頂。":{"lo":"Mi̍h-kiānn khǹg tī toh-tíng.","zh":"東西放在桌上。","r":["k02.bin",516008,19244]},"七點才坐桌，這陣去傷早。":{"lo":"Tshit tiám tsiah tsē-toh, tsit-tsūn khì siunn tsá.","zh":"七點才入座，現在去太早了。","r":["k02.bin",535252,29902]},"有也好，無也好。":{"lo":"Ū iā hó, bô iā hó.","zh":"有也好，沒有也好。","r":["k02.bin",565154,21960]},"下早仔去較袂熱。":{"lo":"E-tsái-á khì khah bē jua̍h.","zh":"早上去比較不會熱。","r":["k02.bin",587114,19244]},"閣寫一改":{"lo":"koh siá tsi̍t kái","zh":"再寫一次","r":["k02.bin",606358,13810]},"我食飽矣。":{"lo":"Guá tsia̍h-pá--ah.","zh":"我吃飽了。","r":["k02.bin",620168,13810]},"阮毋知啦！":{"lo":"Guán m̄ tsai--lah!","zh":"我不知道啦！","r":["k02.bin",633978,13810]},"請你莫見怪。":{"lo":"Tshiánn lí mài kiàn-kuài.","zh":"請你不要見怪。","r":["k02.bin",647788,16527]},"做人愛知見笑。":{"lo":"Tsò-lâng ài tsai kiàn-siàu.","zh":"做人要知道羞恥。","r":["k02.bin",664315,21960]},"時間到矣。":{"lo":"Sî-kan kàu--ah.","zh":"時間到了。","r":["k02.bin",686275,16527]},"到今你才知！":{"lo":"Kàu-tann lí tsiah tsai!","zh":"你現在才知道啊！","r":["k02.bin",702802,13810]},"到時你就知。":{"lo":"Kàu-sî lí tō tsai.","zh":"到時候你就知道。","r":["k02.bin",716612,16527]},"這味藥仔較好。":{"lo":"Tsit bī io̍h-á khah hó.","zh":"這帖藥比較好。","r":["k02.bin",733139,16527]},"你莫怪伊。":{"lo":"Lí mài kuài--i.","zh":"你別責怪他。","r":["k02.bin",749666,13810]},"阮佇門口相拄。":{"lo":"Guán tī mn̂g-kháu sio-tú.","zh":"我們在門口相遇。","r":["k03.bin",0,19244]},"財產放予囝孫。":{"lo":"Tsâi-sán pàng hōo kiánn-sun.","zh":"財產留給子孫。","r":["k03.bin",19244,21960]},"你愛緊去治病，才袂過人。":{"lo":"Lí ài kín khì tī-pēnn, tsiah bē kuè--lâng.","zh":"你要快去治療，才不會傳染給別人。","r":["k03.bin",41204,27185]},"這間金仔店是阮遮上大間的。":{"lo":"Tsit king kim-á-tiàm sī guán tsia siōng tuā king--ê.","zh":"這家銀樓是我們這最大間的。","r":["k03.bin",68389,29902]},"我保你無代誌。":{"lo":"Guá pó lí bô tāi-tsì.","zh":"我保證你沒事。","r":["k03.bin",98291,16527]},"伊咧讀冊。":{"lo":"I teh tha̍k-tsheh.","zh":"他在唸書。","r":["k03.bin",114818,11302]},"請問你敢會曉講客話？":{"lo":"Tshiánn-mn̄g lí kám ē-hiáu kóng Kheh-uē?","zh":"請問你會說客家話嗎？","r":["k03.bin",126120,27185]},"伊後尾才來。":{"lo":"I āu-bué tsiah lâi.","zh":"他後來才到。","r":["k03.bin",153305,16527]},"伊徛佇後尾。":{"lo":"I khiā tī āu-bué.","zh":"他站在後面。","r":["k03.bin",169832,13810]},"這條路近是近，毋過傷歹行。":{"lo":"Tsit tiâu lōo kīn sī kīn, m̄-koh siunn pháinn kiânn.","zh":"這條路近是近，但是太難走。","r":["k03.bin",183642,37843]},"你是按怎無來？":{"lo":"Lí sī-án-tsuánn bô lâi?","zh":"你為什麼沒有來？","r":["k03.bin",221485,19244]},"昨暗伊無轉來睏。":{"lo":"Tsa-àm i bô tńg-lâi khùn.","zh":"昨晚他沒有回來睡。","r":["k03.bin",240729,21960]},"彼是某人講予我聽的。":{"lo":"He sī bóo-lâng kóng hōo guá thiann--ê.","zh":"那是那個人講給我聽的。","r":["k03.bin",262689,24468]},"畫甲真活！":{"lo":"Uē kah tsin ua̍h!","zh":"畫得很生動！","r":["k03.bin",287157,13810]},"兄弟仔愛相好。":{"lo":"Hiann-tī-á ài siong-hó.","zh":"兄弟要彼此親愛。","r":["k03.bin",300967,16527]},"你愛相信我。":{"lo":"Lí ài siong-sìn--guá.","zh":"你要相信我。","r":["k03.bin",317494,16527]},"伊食上濟。":{"lo":"I tsia̍h siōng tsē.","zh":"他吃最多。","r":["k03.bin",334021,16527]},"我下擺毋敢矣！":{"lo":"Guá ē-pái m̄ kánn--ah!","zh":"我下次不敢了！","r":["k03.bin",350548,19244]},"彼間店早就倒矣。":{"lo":"Hit king tiàm tsá tō tó--ah.","zh":"那家店早就倒了。","r":["k03.bin",369792,19244]},"我共伊借冊。":{"lo":"Guá kā i tsioh tsheh.","zh":"我向他借書。","r":["k03.bin",389036,13810]},"伊坐佇我的倒面。":{"lo":"I tsē tī guá ê tò-bīn.","zh":"他坐在我左邊。","r":["k03.bin",402846,19244]},"你哪毋去食飯？":{"lo":"Lí ná m̄ khì tsia̍h-pn̄g?","zh":"你為什麼不去吃飯？","r":["k03.bin",422090,19244]},"恁欲去佗位？":{"lo":"Lín beh khì tó-uī?","zh":"你們要去哪裡？","r":["k03.bin",441334,16527]},"我今仔才入門爾爾。":{"lo":"Guá tann-á tsiah ji̍p-mn̂g niā-niā.","zh":"我才剛剛進門而已。","r":["k03.bin",457861,21960]},"這字傷草。":{"lo":"Tsit jī siunn tshó.","zh":"這個字太潦草了。","r":["k03.bin",479821,16527]},"看起來伊猶毋知。":{"lo":"Khuànn--khí-lâi i iáu m̄ tsai.","zh":"看起來他還不知道。","r":["k03.bin",496348,21960]},"起落車愛細膩。":{"lo":"Khí-lo̍h tshia ài sè-jī.","zh":"上下車要小心謹慎。","r":["k03.bin",518308,21960]},"我共你鬥洗碗。":{"lo":"Guá kā lí tàu sé uánn.","zh":"我幫忙你洗碗。","r":["k03.bin",540268,21960]},"我若有時間就去共恁鬥無閒。":{"lo":"Guá nā ū sî-kan tō khì kā lín tàu-bô-îng.","zh":"我如果有時間就去幫你們的忙。","r":["k03.bin",562228,29902]},"你緊來共我鬥跤手。":{"lo":"Lí kín lâi kā guá tàu-kha-tshiú.","zh":"你快來幫我。","r":["k03.bin",592130,21960]},"錢予賊仔偷提去矣！":{"lo":"Tsînn hōo tsha̍t-á thau-the̍h--khì--ah!","zh":"錢被小偷偷走了！","r":["k03.bin",614090,24468]},"莫走來走去啦！":{"lo":"Mài tsáu lâi tsáu khì--lah!","zh":"別跑來跑去！","r":["k03.bin",638558,16527]},"你敢有食中晝頓？":{"lo":"Lí kám ū tsia̍h tiong-tàu-tǹg?","zh":"你有沒有吃午餐？","r":["k03.bin",655085,19244]},"掠直行較近。":{"lo":"Lia̍h-ti̍t kiânn khah kīn.","zh":"採直線走比較近。","r":["k03.bin",674329,19244]},"你欲去無？":{"lo":"Lí beh khì--bô?","zh":"你要去嗎？","r":["k03.bin",693573,11302]},"欲落雨矣。":{"lo":"Beh lo̍h-hōo--ah.","zh":"要下雨了。","r":["k03.bin",704875,13810]},"天欲光矣。":{"lo":"Thinn beh kng--ah.","zh":"天要亮了。","r":["k03.bin",718685,16527]},"我聽甲足現。":{"lo":"Guá thiann kah tsiok hiān.","zh":"我聽得很清楚。","r":["k03.bin",735212,21960]},"身軀無紮錢。":{"lo":"Sin-khu bô tsah tsînn.","zh":"身上沒帶錢。","r":["k03.bin",757172,24468]},"講話較細聲咧。":{"lo":"Kóng-uē khah sè-siann--leh.","zh":"說話聲音小一點。","r":["k03.bin",781640,19244]},"出門愛紮錢。":{"lo":"Tshut-mn̂g ài tsah tsînn.","zh":"出門要帶錢。","r":["k04.bin",0,21960]},"伊透早就出門矣。":{"lo":"I thàu-tsá tō tshut-mn̂g--ah.","zh":"他大清早就出門了。","r":["k04.bin",21960,24468]},"用手比較緊。":{"lo":"Iōng tshiú pí khah kín.","zh":"用手比較快些。","r":["k04.bin",46428,16527]},"你咧創啥物？":{"lo":"Lí teh tshòng siánn-mih?","zh":"你在做什麼？","r":["k04.bin",62955,16527]},"我食兩喙就好。":{"lo":"Guá tsia̍h nn̄g tshuì tō hó.","zh":"我吃兩口就好。","r":["k04.bin",79482,19244]},"講話愛看場合。":{"lo":"Kóng-uē ài khuànn tiûnn-ha̍p.","zh":"說話要看場合。","r":["k04.bin",98726,21960]},"按呢就好。":{"lo":"Án-ne tō hó.","zh":"這樣就好。","r":["k04.bin",120686,13810]},"有幾个人欲來？":{"lo":"Ū kuí ê lâng beh lâi?","zh":"有幾個人要來？","r":["k04.bin",134496,19244]},"你欲插一跤無？":{"lo":"Lí beh tshap--tsi̍t-kha--bô?","zh":"你要參加一份嗎？","r":["k04.bin",153740,16527]},"我五點就散工矣。":{"lo":"Guá gōo tiám tō suànn-kang--ah.","zh":"我五點就下班了。","r":["k04.bin",170267,21960]},"換準是我，我袂放伊煞。":{"lo":"Uānn-tsún sī guá, guá bē pàng i suah.","zh":"換成我，我不會放過他。","r":["k04.bin",192227,27185]},"較減咧，莫傷濟。":{"lo":"Khah kiám--leh, mài siunn tsē.","zh":"少一點，不要太多。","r":["k04.bin",219412,18408]},"伊猶咧睏。":{"lo":"I iáu teh khùn.","zh":"他還在睡覺。","r":["k04.bin",237820,16527]},"伊猶閣咧食飯。":{"lo":"I iáu-koh teh tsia̍h-pn̄g.","zh":"他還在吃飯。","r":["k04.bin",254347,21960]},"伊的車袂發。":{"lo":"I ê tshia bē huat.","zh":"他的車無法發動。","r":["k04.bin",276307,16736]},"佇火車頭等火車。":{"lo":"Tī hué-tshia-thâu tán hué-tshia.","zh":"在火車站等火車。","r":["k04.bin",293043,27185]},"這塊布較結較袂破。":{"lo":"Tsit tè pòo khah kiat khah bē phuà.","zh":"這塊布比較堅實比較不會破。","r":["k04.bin",320228,27185]},"等咧伊就會來。":{"lo":"Tán--leh i tō ē lâi.","zh":"等會他就會來。","r":["k04.bin",347413,19244]},"柴傷焦，𠢕著火。":{"lo":"Tshâ siunn ta, gâu to̍h-hué.","zh":"木材太乾燥，容易著火。","r":["k04.bin",366657,24468]},"這遮貴，莫買啦！":{"lo":"Tse tsiah kuì, mài bé--lah!","zh":"這個這麼貴，不要買啦！","r":["k04.bin",391125,21960]},"伊進前蹛佇臺北。":{"lo":"I tsìn-tsîng tuà tī Tâi-pak.","zh":"他以前住在臺北。","r":["k04.bin",413085,26976]},"錢莫烏白開。":{"lo":"Tsînn mài oo-pe̍h khai.","zh":"錢不要隨便花用。","r":["k04.bin",440061,19244]},"開車愛專心。":{"lo":"Khui-tshia ài tsuan-sim.","zh":"開車要專心。","r":["k04.bin",459305,21960]},"代誌辦甲真順利。":{"lo":"Tāi-tsì pān kah tsin sūn-lī.","zh":"事情處理得很順利。","r":["k04.bin",481265,24468]},"你講話傷過份。":{"lo":"Lí kóng-uē siunn kuè-hūn.","zh":"你說話太過分。","r":["k04.bin",505733,21960]},"田比園較貴。":{"lo":"Tshân pí hn̂g khah kuì.","zh":"水田比旱田貴。","r":["k04.bin",527693,21960]},"你行路愛小心。":{"lo":"Lí kiânn-lōo ài sió-sim.","zh":"你走路要小心。","r":["k04.bin",549653,21960]},"伊講的話予我真感心。":{"lo":"I kóng ê uē hōo guá tsin kám-sim.","zh":"他講的話讓我很感動。","r":["k04.bin",571613,29902]},"戲班咧搬戲。":{"lo":"Hì-pan teh puann-hì.","zh":"戲班在演戲。","r":["k04.bin",601515,19244]},"較暗我就會轉去。":{"lo":"Khah àm guá tō ē tńg--khì.","zh":"晚點我就會回去。","r":["k04.bin",620759,19244]},"我比你較濟歲。":{"lo":"Guá pí lí khah tsē huè.","zh":"我年紀比你大。","r":["k04.bin",640003,16527]},"欲佇遮歇暗無？":{"lo":"Beh tī tsia hioh-àm--bô?","zh":"要在這裡歇宿嗎？","r":["k04.bin",656530,19244]},"毋知影伊當時才會來。":{"lo":"M̄ tsai-iánn i tang-sî tsiah ē lâi.","zh":"不知道他什麼時候才會來。","r":["k04.bin",675774,21960]},"我共你當做是上好的朋友。":{"lo":"Guá kā lí tòng-tsò sī siōng hó ê pîng-iú.","zh":"我把你當做是最好的朋友。","r":["k04.bin",697734,27185]},"米價咧落。":{"lo":"Bí-kè teh lak.","zh":"米價在跌。","r":["k04.bin",724919,13810]},"這毋是我的。":{"lo":"Tse m̄ sī guá ê.","zh":"這不是我的。","r":["k04.bin",738729,16527]},"共物件提落來遮。":{"lo":"Kā mi̍h-kiānn the̍h lo̍h-lâi tsia.","zh":"把東西拿下來這裡。","r":["k04.bin",755256,21960]},"伊佇厝裡無出門。":{"lo":"I tī tshù--lí bô tshut-mn̂g.","zh":"他在家裡沒出門。","r":["k04.bin",777216,21960]}},"cats":[["ask","🙋","問問題","想欲問人，台語按怎開喙"],["time","⏰","講時間・動作","正咧做、做好矣、欲做、捌做過"],["neg","🚫","講「無」","毋、袂、無、莫，四種「不」"],["cmp","📏","比較・程度","較、上、傷、甲"],["obj","🤝","對象・所在","共、予、佇"],["link","🔗","條件・連接","若…就、才、就、愛、閣"]],"lo":{"毋":"m̄","袂":"bē / buē","無":"bô","莫":"mài","咧":"teh","佇":"tī","欲":"beh","愛":"ài","共":"kā","予":"hōo","較":"khah","上":"siōng","傷":"siunn","才":"tsiah","就":"tō"},"pats":[{"id":"kam","c":"ask","f":"敢＋…？","lo":"kám","zh":"…嗎？","nt":"句頭加「敢」，一句話就變問句。","ex":["你敢有食中晝頓？","你講的話敢有影？","請問你敢會曉講客話？"],"k":["敢"]},{"id":"bo","c":"ask","f":"…無？","lo":"--bô","zh":"…嗎？要不要？","nt":"句尾加「無」，問對方欲毋欲、有抑無。","ex":["你欲去無？","欲佇遮歇暗無？","你欲插一跤無？"],"k":["無？"]},{"id":"su","c":"ask","f":"啥物／佗位／按怎／當時","lo":"siánn-mih / tó-uī / án-tsuánn / tang-sî","zh":"什麼／哪裡／為什麼、怎樣／什麼時候","nt":"四个問詞，問物件、問所在、問原因、問時間。","ex":["你叫啥物名？","你蹛佇佗位？","你是按怎無來？","你當時欲轉來？"],"k":["啥物","佗位","按怎","當時"]},{"id":"leh","c":"time","f":"咧＋動詞","lo":"teh","zh":"正在…","nt":"動作當咧進行。","ex":["伊咧讀冊。","先生咧叫你。","阿媽咧飼孫仔。"],"k":["咧"]},{"id":"ah","c":"time","f":"…矣","lo":"--ah","zh":"…了","nt":"代誌已經變化、完成。","ex":["我食飽矣。","功課寫好矣。","時間到矣。"],"k":["矣"]},{"id":"beh","c":"time","f":"欲＋動詞","lo":"beh","zh":"要、將要、想要","nt":"準備欲做，抑是代誌欲發生。","ex":["天欲光矣。","你幾點欲出門？","我欲去買雞卵。"],"k":["欲"]},{"id":"bat","c":"time","f":"捌＋動詞","lo":"bat","zh":"曾經…過","nt":"講以早的經驗；「毋捌」就是毋曾。","ex":["早年伊捌出國。","我毋捌出國過。"],"k":["捌"]},{"id":"m","c":"neg","f":"毋＋…","lo":"m̄","zh":"不","nt":"家己無愛、毋是按呢。","ex":["阮毋知啦！","這毋是我的。","我啥物攏毋驚。"],"k":["毋"]},{"id":"be","c":"neg","f":"袂＋…","lo":"bē / buē","zh":"不會、不能","nt":"做袂到、袂發生。","ex":["伊的車袂發。","伊袂講大聲話。","下早仔去較袂熱。"],"k":["袂"]},{"id":"bo2","c":"neg","f":"無＋…","lo":"bô","zh":"沒有","nt":"無這个物件、無做這件代誌。","ex":["我無食早起。","身軀無紮錢。","昨暗伊無轉來睏。"],"k":["無"]},{"id":"mai","c":"neg","f":"莫＋動詞","lo":"mài","zh":"不要、別","nt":"叫人毋通按呢做。","ex":["你莫管我！","逐家攏莫去。","你恬恬莫講話。"],"k":["莫"]},{"id":"pi","c":"cmp","f":"A＋比＋B＋較…","lo":"pí … khah","zh":"A比B更…","nt":"兩項比較，「較」囥佇形容詞頭前。","ex":["田比園較貴。","我比你較濟歲。","昨昏下晝比今仔日較生冷。"],"k":["比","較"]},{"id":"siong","c":"cmp","f":"上＋…","lo":"siōng","zh":"最…","nt":"規陣內底第一名。","ex":["伊食上濟。","我共你當做是上好的朋友。","教會禮拜日上無閒。"],"k":["上"]},{"id":"siunn","c":"cmp","f":"傷＋…","lo":"siunn","zh":"太…","nt":"超過頭，有淡薄仔無好。","ex":["這字傷草。","傷濟，我做袂去。","七點才坐桌，這陣去傷早。"],"k":["傷"]},{"id":"kah","c":"cmp","f":"動詞＋甲＋結果","lo":"kah","zh":"…得…、…到…","nt":"講動作做了按怎，抑是程度到佗位。","ex":["畫甲真活！","我聽甲足現。","代誌辦甲真順利。"],"k":["甲"]},{"id":"ka","c":"obj","f":"共＋人／物＋動詞","lo":"kā","zh":"把、跟、向、幫","nt":"「共」後壁是動作的對象。","ex":["我共你講。","我共伊借冊。","共物件提落來遮。"],"k":["共"]},{"id":"hoo","c":"obj","f":"予＋人＋動詞","lo":"hōo","zh":"被、給、讓","nt":"東西予人，抑是予人按怎。","ex":["遮的果子予你食。","錢予賊仔偷提去矣！","你實在予我真失望。"],"k":["予"]},{"id":"ti","c":"obj","f":"佇＋所在","lo":"tī","zh":"在（某個地方）","nt":"「佇」後壁接所在。","ex":["物件囥佇桌頂。","我佇臺灣出世的。","佇火車頭等火車。"],"k":["佇"]},{"id":"na","c":"link","f":"若…就…","lo":"nā … tō","zh":"如果…就…","nt":"先講條件，才講結果。","ex":["若有緣就會相拄。","睏眠若飽足人就有精神。","我若有時間就去共恁鬥無閒。"],"k":["若","就"]},{"id":"tsiah","c":"link","f":"才／就","lo":"tsiah / tō","zh":"才／就","nt":"「才」是較慢、較無簡單；「就」是較早、較緊。","ex":["伊後尾才來。","我隨後就到。","早起頓愛食，才有體力。"],"k":["才","就"]},{"id":"ai","c":"link","f":"愛＋動詞","lo":"ài","zh":"要、必須","nt":"應該愛按呢做。","ex":["出門愛紮錢。","開車愛專心。","你行路愛小心。"],"k":["愛"]},{"id":"koh","c":"link","f":"閣＋動詞","lo":"koh","zh":"又、再、還","nt":"重複一擺，抑是猶閣有。","ex":["閣寫一改","今仔日伊閣來矣。","伊講明仔載欲閣來。"],"k":["閣"]}],"cards":[{"id":"neg","t":"四種「不」：毋・袂・無・莫","m":[["毋","不","家己毋欲、毋是","這毋是我的。"],["袂","不會、不能","做袂到、袂發生","伊的車袂發。"],["無","沒有","無物件、無做","身軀無紮錢。"],["莫","不要、別","叫人毋通做","你莫管我！"]]},{"id":"tsai","t":"咧 抑是 佇？","m":[["咧","正在","後壁接動作","伊咧讀冊。"],["佇","在（某處）","後壁接所在","物件囥佇桌頂。"]]},{"id":"beh","t":"欲 抑是 愛？","m":[["欲","要、將要","準備欲做、欲發生","天欲光矣。"],["愛","要、必須","應該愛按呢做","出門愛紮錢。"]]},{"id":"ka","t":"共 抑是 予？","m":[["共","把、跟、向","我去對別人做","我共伊借冊。"],["予","被、給、讓","東西予人、予人按怎","錢予賊仔偷提去矣！"]]},{"id":"khah","t":"較・上・傷","m":[["較","比較、更","兩个比","田比園較貴。"],["上","最","規陣第一","伊食上濟。"],["傷","太","超過頭","這字傷草。"]]},{"id":"tsiah","t":"才 抑是 就？","m":[["才","才","較慢、無簡單","伊後尾才來。"],["就","就","較早、真緊","我隨後就到。"]]}],"quiz":{"neg":{"name":"四種「不」","opts":["毋","袂","無","莫"],"items":{"毋":["伊毋捌字。","阮毋知啦！","這毋是我的。","仙講都毋聽。","我下擺毋敢矣！","你哪毋去食飯？","你毋是伊的對手。","我啥物攏毋驚。","看起來伊猶毋知。","這毋是啥物大代誌。"],"袂":["伊的車袂發。","伊袂講大聲話。","下早仔去較袂熱。","伊親喙講的，袂假啦！","這塊布較結較袂破。","換準是我，我袂放伊煞。","你愛緊去治病，才袂過人。"],"無":["我無食早起。","身軀無紮錢。","物件無位通下。","我保你無代誌。","你是按怎無來？","你偌久無來矣？","昨暗伊無轉來睏。","伊佇厝裡無出門。","無機會通見面。","有也好，無也好。"],"莫":["你莫管我！","你莫驚人。","你莫怪伊。","請你莫見怪。","錢莫烏白開。","逐家攏莫去。","你恬恬莫講話。","莫走來走去啦！","這遮貴，莫買啦！","較減咧，莫傷濟。"]}},"tsai":{"name":"咧・佇","opts":["咧","佇"],"items":{"咧":["伊咧讀冊。","伊猶咧睏。","先生咧叫你。","米價咧落。","你咧創啥物？","戲班咧搬戲。","伊猶閣咧食飯。","阿媽咧飼孫仔。","伊向時咧教冊。","伊有咧洗碗啦！"],"佇":["你的位佇遮。","你蹛佇佗位？","伊徛佇後尾。","物件囥佇桌頂。","阮佇門口相拄。","佇路邊排擔。","我佇臺灣出世的。","伊坐佇我的倒面。","佇火車頭等火車。","伊進前蹛佇臺北。"]}},"beh":{"name":"欲・愛","opts":["欲","愛"],"items":{"欲":["你欲去佗？","欲落雨矣。","天欲光矣。","恁欲去佗位？","你幾點欲出門？","你欲提佗一个？","有幾个人欲來？","你當時欲轉來？","你欲去無？"],"愛":["出入愛細膩。","出門愛紮錢。","開車愛專心。","做人愛知見笑。","兄弟仔愛相好。","起落車愛細膩。","講話愛看場合。","你行路愛小心。","有兩點愛注意。","你愛相信我。"]}},"ka":{"name":"共・予","opts":["共","予"],"items":{"共":["我共你講。","我共伊借冊。","共伊鬥做。","我共你鬥洗碗。","我先共話講明。","學生共老師行禮。","共物件提落來遮。","逐家合力共門挵開。","你緊來共我鬥跤手。","共彼兩塊桌仔合倚來。"],"予":["予伊食去。","去予火燒著。","財產放予囝孫。","遮的果子予你食。","伊險去予車挵著。","你實在予我真失望。","錢予賊仔偷提去矣！","彼是某人講予我聽的。","伊講的話予我真感心。"]}},"khah":{"name":"較・上・傷","opts":["較","上","傷"],"items":{"較":["外口較光。","用手比較緊。","掠直行較近。","田比園較貴。","這味藥仔較好。","我比你較濟歲。","行路邊較安全。","講話較細聲咧。","病醫了有較好。"],"上":["伊食上濟。","伊上愛出風頭。","教會禮拜日上無閒。","歇睏時仔伊上愛去𬦰山。","我共你當做是上好的朋友。","這間金仔店是阮遮上大間的。"],"傷":["這字傷草。","傷濟，我做袂去。","你講話傷過份。","做人毋通傷自我。","柴傷焦，𠢕著火。","七點才坐桌，這陣去傷早。","這个皮包仔傷細跤，無合用。","這條路近是近，毋過傷歹行。"]}},"tsiah":{"name":"才・就","opts":["才","就"],"items":{"才":["到今你才知！","伊後尾才來。","伊久久才來一擺。","我今仔才入門爾爾。","戲園五點才會使入場。","毋知影伊當時才會來。","早起頓愛食，才有體力。","這馬我才知影伊是騙我的。"],"就":["按呢就好。","到時你就知。","我隨後就到。","我食兩喙就好。","等咧伊就會來。","點一下伊就知。","彼間店早就倒矣。","伊透早就出門矣。","我五點就散工矣。","較暗我就會轉去。"]}}}};
+const S = DATA.S, CATS = DATA.cats, PATS = DATA.pats, CARDS = DATA.cards, QUIZ = DATA.quiz;
+const BASE = 'audio/ku-hing/', QN = 10, PASS = 8;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t, ms){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'), ms||2200); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ---------- 音檔包 ---------- */
+const packs = new Map(), urls = new Map(), player = new Audio();
+function getPack(name){
+  if (!packs.has(name)) packs.set(name, fetch(BASE + name).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { packs.delete(name); throw e; }));
+  return packs.get(name);
+}
+async function urlOf(ref){
+  const key = ref.join(':'); if (urls.has(key)) return urls.get(key);
+  const slow = setTimeout(() => toast('🔊 音檔載入中……', 1500), 350);
+  try { const buf = await getPack(ref[0]); const u = URL.createObjectURL(new Blob([buf.slice(ref[1], ref[1] + ref[2])], {type:'audio/mpeg'})); urls.set(key, u); return u; }
+  finally { clearTimeout(slow); }
+}
+async function play(hj, btn){
+  document.querySelectorAll('.pl.on').forEach(b => b.classList.remove('on'));
+  const s = S[hj]; if (!s) return;
+  try {
+    const u = await urlOf(s.r); if (btn) btn.classList.add('on');
+    await new Promise(res => { player.onended = player.onerror = () => { if (btn) btn.classList.remove('on'); res(); }; player.src = u; player.play().catch(res); });
+  } catch (e) { toast('音檔載入失敗，請檢查網路'); if (btn) btn.classList.remove('on'); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) play(b.dataset.say, b.classList.contains('pl') ? b : null); });
+
+/* 共關鍵字畫線：keys 內底頭一个出現的詞 */
+function mark(hj, keys){
+  let t = esc(hj);
+  for (const k of keys) {
+    const i = k === '無？' ? t.lastIndexOf('無') : t.indexOf(esc(k));
+    if (i >= 0) { const kk = k === '無？' ? '無' : esc(k); t = t.slice(0, i) + '<mark>' + kk + '</mark>' + t.slice(i + kk.length); }
+  }
+  return t;
+}
+const exRow = (hj, keys) => { const s = S[hj]; return `<div class="ex"><button class="pl" data-say="${esc(hj)}" aria-label="播放">▶</button><div class="t"><div class="exHj">${mark(hj, keys)}</div><div class="exLo tl">${esc(s.lo)}</div><div class="exHoa">${esc(s.zh)}</div></div></div>`; };
+
+/* ---------- 句型卡 ---------- */
+let cat = 'all';
+function renderPats(){
+  $('#cats').innerHTML = [['all','📚','全部']].concat(CATS.map(c => [c[0], c[1], c[2]])).map(c => `<button class="chip ${c[0]===cat?'on':''}" data-c="${c[0]}">${c[1]} ${c[2]}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { cat = b.dataset.c; renderPats(); });
+  $('#pats').innerHTML = CATS.filter(c => cat === 'all' || c[0] === cat).map(c =>
+    `<div class="catHead"><b>${c[1]} ${esc(c[2])}</b><span>${esc(c[3])}</span></div><div class="pgrid">` +
+    PATS.filter(p => p.c === c[0]).map(p => `<div class="pc"><div class="fm">${esc(p.f)}</div><div class="lo tl">${esc(p.lo)}</div>
+      <span class="zh">華語：${esc(p.zh)}</span><div class="nt">${esc(p.nt)}</div>${p.ex.map(h => exRow(h, p.k)).join('')}</div>`).join('') + '</div>').join('');
+}
+
+/* ---------- 分辨卡 ---------- */
+function renderCards(){
+  $('#cards').innerHTML = CARDS.map(c => `<div class="cc"><div class="ccHead"><b>${esc(c.t)}</b><button class="tbtn main" data-go="${c.id}">🎯 練這組</button></div>
+    <div class="cols" style="grid-template-columns:repeat(${c.m.length > 2 ? 'auto-fit' : 2},minmax(${c.m.length > 2 ? 150 : 0}px,1fr))">` +
+    c.m.map((m, i) => `<div class="col"><div class="big c${i}">${esc(m[0])}</div><div class="tl" style="color:var(--teal);font-weight:700">${esc(S[m[3]] ? lomajiOf(m) : '')}</div><div class="m">${esc(m[1])}</div><div class="r">${esc(m[2])}</div>
+      <div class="e">${mark(m[3], [m[0]])}<br><button class="pl" data-say="${esc(m[3])}" aria-label="播放">▶</button></div></div>`).join('') + '</div></div>').join('');
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => startQuiz(b.dataset.go));
+}
+const LO = DATA.lo;
+function lomajiOf(m){ return LO[m[0]] || ''; }
+
+/* ---------- 闖關揀組 ---------- */
+function renderSets(){
+  const keys = Object.keys(QUIZ);
+  $('#sets').innerHTML = keys.map(k => `<button class="set" data-k="${k}"><b>${esc(QUIZ[k].name)}</b><div class="os">${QUIZ[k].opts.join(' ')}</div><span>題庫 ${Object.values(QUIZ[k].items).flat().length} 句</span></button>`).join('') +
+    `<button class="set mix" data-k="mix"><b>🌈 綜合挑戰</b><div class="os">全部攏來</div><span>6 組攏有，較有挑戰性</span></button>`;
+  document.querySelectorAll('.set').forEach(b => b.onclick = () => startQuiz(b.dataset.k));
+}
+
+/* ---------- 闖關 ---------- */
+let Q = null;
+function show(id){ $('#mainView').classList.toggle('off', id !== 'main'); ['quiz','result'].forEach(x => $('#' + x).classList.toggle('on', x === id)); window.scrollTo({top:0, behavior:'smooth'}); }
+function itemsOf(k){ const q = QUIZ[k]; return Object.entries(q.items).flatMap(([a, L]) => L.map(hj => ({hj, a, set:k}))); }
+function startQuiz(k){
+  let items;
+  if (k === 'mix') items = shuffle(Object.keys(QUIZ).flatMap(x => shuffle(itemsOf(x)).slice(0, 2))).slice(0, QN);
+  else { // 逐个答案平均出題
+    const q = QUIZ[k], per = Object.keys(q.items).map(a => shuffle(q.items[a].map(hj => ({hj, a, set:k}))));
+    items = []; for (let i = 0; items.length < QN && i < 20; i++) per.forEach(L => { if (L[i] && items.length < QN) items.push(L[i]); });
+    items = shuffle(items);
+  }
+  Q = { k, items, i: 0, res: [], name: k === 'mix' ? '🌈 綜合挑戰' : QUIZ[k].name };
+  $('#qTitle').textContent = '🎯 ' + Q.name; show('quiz'); showQ();
+}
+function showQ(){
+  const it = Q.items[Q.i], s = S[it.hj], opts = QUIZ[it.set].opts, i = it.hj.indexOf(it.a);
+  $('#dots').innerHTML = Q.items.map((_,k)=>`<i class="${k<Q.res.length?(Q.res[k]?'ok':'ng'):''} ${k===Q.i?'now':''}"></i>`).join('');
+  $('#qCard').innerHTML = `<div class="qAsk">第 ${Q.i + 1} 題・空格內底應該是佗一字？</div>
+    <div class="qHj">${esc(it.hj.slice(0, i))}<span class="gap" id="gap">　</span>${esc(it.hj.slice(i + it.a.length))}</div>
+    <div class="qZh">華語：${esc(s.zh)}</div>
+    <div class="opts">${opts.map(o => `<button class="opt" data-o="${o}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b, it));
+}
+function ruleOf(set, a){ const c = CARDS.find(x => x.id === set); const m = c && c.m.find(x => x[0] === a); return m ? `「${a}」＝${m[1]}：${m[2]}` : ''; }
+function answer(btn, it){
+  const ok = btn.dataset.o === it.a, s = S[it.hj];
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.dataset.o === it.a) b.classList.add('ok'); });
+  if (!ok) btn.classList.add('ng');
+  $('#gap').textContent = it.a;
+  Q.res.push(ok);
+  const fb = $('#fb'); fb.className = 'fb on ' + (ok ? 'ok' : 'ng');
+  fb.innerHTML = `<b>${ok ? '✅ 答著矣！' : '💡 正確答案是「' + esc(it.a) + '」'}</b>
+    <div class="exHj" style="margin-top:6px">${mark(it.hj, [it.a])}</div><div class="exLo tl">${esc(s.lo)}</div><div class="exHoa">${esc(s.zh)}</div>
+    <div class="rule">${esc(ruleOf(it.set, it.a))}</div>
+    <div class="bar"><button class="tbtn soft" id="fbS">🔊 聽規句</button><button class="tbtn main" id="qNext">${Q.i < Q.items.length-1 ? '下一題 →' : '看結果 🏁'}</button></div>`;
+  $('#fbS').onclick = () => play(it.hj);
+  $('#qNext').onclick = () => { player.pause(); if (++Q.i < Q.items.length) showQ(); else finish(); };
+  play(it.hj);
+}
+function finish(){
+  const n = Q.res.filter(Boolean).length, T = Q.items.length;
+  $('#rTitle').textContent = '🧩 ' + Q.name;
+  $('#rScore').textContent = n + ' / ' + T;
+  $('#rStars').textContent = n===T ? '⭐⭐⭐' : n>=PASS ? '⭐⭐☆' : n>=T/2 ? '⭐☆☆' : '☆☆☆';
+  $('#rMsg').textContent = n===T ? '全對！你的句型積木疊甲真在 🎉' : n>=PASS ? '過關矣！閣看一擺分辨卡，下擺就全對。' : `答對 ${PASS} 題就有通關碼，先去看分辨卡，等咧閣來！`;
+  show('result');
+  if (n >= PASS && window.YJPass) { const det = Q.name + '　' + n + ' / ' + T; YJPass.award(n===T ? [['JA', det], ['JZ', det]] : 'JA', det); }
+}
+$('#qBack').onclick = () => { player.pause(); show('main'); };
+$('#rRetry').onclick = () => startQuiz(Q.k);
+$('#rBack').onclick = () => show('main');
+
+/* ---------- 分頁 ---------- */
+function setTab(p){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  document.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.p));
+$('#nPat').textContent = PATS.length;
+renderPats(); renderCards(); renderSets();
+if (location.hash === '#play') setTab('play'); else if (location.hash === '#cmp') setTab('cmp');
+</script>
+</body>
+</html>

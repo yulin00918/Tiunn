@@ -32,7 +32,11 @@
     HK: { name: '生活會話館', icon: '💬' },
     HM: { name: '生活會話館・全對', icon: '💬' },
     SY: { name: '俗語寶庫・猜意思', icon: '📜' },
-    SZ: { name: '俗語寶庫・全對', icon: '📜' }
+    SZ: { name: '俗語寶庫・全對', icon: '📜' },
+    CA: { name: '詞彙寶盒・初級', icon: '🌱' },
+    CB: { name: '詞彙寶盒・中級', icon: '🌿' },
+    CC: { name: '詞彙寶盒・高級', icon: '🌳' },
+    CZ: { name: '詞彙寶盒・全對', icon: '📦' }
   };
   var ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   var SEAT_KEY = 'yjtg-pass-seat', TRACK_KEY = 'yjtg-pass-track-v1', GOT_KEY = 'yjtg-pass-got-v1';

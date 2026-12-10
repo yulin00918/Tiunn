@@ -24,7 +24,7 @@
     if (document.getElementById('yjExtend')) return;
     var wrap = document.createElement('div');
     wrap.id = 'yjExtend';
-    wrap.setAttribute('style', 'position:fixed;right:14px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:2147481000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;' + F);
+    wrap.setAttribute('style', 'position:fixed;right:18px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:2147481000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;' + F);
     var panel = document.createElement('div');
     panel.setAttribute('style', 'display:none;width:min(290px,calc(100vw - 28px));background:#FFFEFA;border:1.5px solid #E8DCC4;border-radius:18px;padding:10px;box-shadow:0 14px 34px rgba(38,78,71,.22)');
     panel.innerHTML = '<div style="font-size:12.5px;font-weight:900;color:#66766D;padding:2px 6px 8px">讀煞這課，來練看覓！</div>' + items.map(function (it) {

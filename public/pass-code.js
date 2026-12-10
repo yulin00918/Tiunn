@@ -40,7 +40,12 @@
     JA: { name: '句型工作坊・闖關', icon: '🧩' },
     JZ: { name: '句型工作坊・全對', icon: '🧩' },
     GA: { name: '外來詞猜猜看・闖關', icon: '🎧' },
-    GZ: { name: '外來詞猜猜看・全對', icon: '🎧' }
+    GZ: { name: '外來詞猜猜看・全對', icon: '🎧' },
+    EA: { name: '心情鬥陣行・看面色', icon: '💞' },
+    EZ: { name: '心情鬥陣行・全對', icon: '💞' },
+    EB: { name: '心情鬥陣行・情緒調節師', icon: '🚦' },
+    EC: { name: '心情鬥陣行・溝通高手', icon: '💬' },
+    ED: { name: '心情鬥陣行・智慧選擇家', icon: '🤔' }
   };
   var ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   var SEAT_KEY = 'yjtg-pass-seat', TRACK_KEY = 'yjtg-pass-track-v1', GOT_KEY = 'yjtg-pass-got-v1';

@@ -34,6 +34,7 @@ button{font-family:inherit;cursor:pointer}
 .sub{color:var(--mute);line-height:1.75;margin:8px 0 0}
 
 .kicker.sel b{color:#E88B4A}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.layers span{font-size:12.5px;font-weight:800;color:#2F6F64;background:#E6F4EF;border-radius:999px;padding:5px 11px}
 .selTag{display:inline-flex;gap:2px;margin-left:6px;font-family:"Noto Sans",Arial,sans-serif;font-weight:900}
 .selTag span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;color:#fff;font-size:15px}
 .heroArt{display:grid;grid-template-columns:repeat(2,70px);gap:10px;padding:6px}
@@ -105,6 +106,37 @@ button{font-family:inherit;cursor:pointer}
 .fb{display:none;margin-top:18px;border-radius:16px;padding:14px;text-align:left;line-height:1.7}.fb.on{display:block}.fb.ok{background:#E6F5F0}.fb.ng{background:#FFF3EC}
 .care{margin-top:10px;background:#fff;border-left:5px solid var(--teal);border-radius:10px;padding:10px 12px;font-weight:800}
 .res{text-align:center}.score{font-size:62px;font-weight:900;color:var(--orange2)}.stars{font-size:32px;letter-spacing:6px}
+.tabs2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.stage{background:#fff;border:1.5px solid #EDEAE0;border-radius:22px;padding:18px;box-shadow:0 8px 22px rgba(38,78,71,.07);margin-top:12px}
+.lights{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.lt{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14px;color:#9AA39E;padding:6px 12px;border-radius:999px;background:#F2F3EE}
+.lt i{width:16px;height:16px;border-radius:50%;background:#D5D8D0;display:inline-block}
+.lt.on.r{background:#FDE7E2;color:#B84D3C}.lt.on.r i{background:#E26D5A;box-shadow:0 0 10px #E26D5A}
+.lt.on.y{background:#FFF3D8;color:#8A6410}.lt.on.y i{background:#F4C65D;box-shadow:0 0 10px #F4C65D}
+.lt.on.g{background:#E2F4EE;color:#236B60}.lt.on.g i{background:#55A99C;box-shadow:0 0 10px #55A99C}
+.scene{font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--green);line-height:1.55}
+.sub2{font-size:14.5px;color:var(--mute);font-weight:800;margin-top:12px}
+.slider{width:100%;accent-color:#E26D5A;margin-top:6px}
+.choice{display:block;width:100%;text-align:left;border:2px solid #E2D3BC;background:linear-gradient(180deg,#fff,#FFF6E8);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;font-weight:800;color:var(--ink);box-shadow:0 4px 0 #E2D3BC;transition:transform .08s,box-shadow .08s}
+.choice:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #E2D3BC}
+.choice.pick{border-color:var(--orange);background:#FFF3E2}
+.choice.best{border-color:var(--teal);background:#E2F4EE}
+.choice:disabled{cursor:default}
+.choice .res2{display:block;font-size:14px;font-weight:700;color:#6A4A23;margin-top:6px;line-height:1.6}
+.breath{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#BFE6DC,#55A99C);transform:scale(.6);transition:transform 4s ease-in-out;box-shadow:0 10px 30px rgba(85,169,156,.35)}
+.ball.in{transform:scale(1.15)}
+.bTxt{font-size:22px;font-weight:900;color:var(--green)}
+.tool{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+.tc{text-align:left;border:2px solid #CDE6DE;background:linear-gradient(180deg,#fff,#F1F8F5);border-radius:18px;padding:14px;box-shadow:0 4px 0 #CDE6DE;color:var(--ink)}
+.tc .em{font-size:34px}.tc b{display:block;font-size:19px;color:var(--green);margin-top:4px}.tc p{margin:6px 0 0;font-size:14px;color:var(--mute);font-weight:700;line-height:1.6}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.gc{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid #EAE2CF;background:linear-gradient(180deg,#fff,#FFFAF0);border-radius:16px;padding:12px;box-shadow:0 4px 0 #E8DCC4;color:var(--ink)}
+.gc b{font-size:20px;color:var(--green)}.gc small{display:block;font-size:12.5px;color:var(--mute);font-weight:700}
+.bad{display:inline-block;background:#FDE7E2;color:#B84D3C;border-radius:14px;padding:10px 14px;font-size:clamp(19px,4vw,24px);font-weight:900;margin-top:8px}
+.prov{margin-top:14px;background:#FFF8EC;border:1.5px dashed #E8CFA0;border-radius:16px;padding:12px 14px}
+.prov b{font-size:20px;color:#8A5A23}
+.think{margin-top:12px;background:#F3F8F6;border-radius:14px;padding:10px 12px;font-weight:800;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:22px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;transition:.25s;z-index:80}.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{max-width:1000px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:#8A9692;line-height:1.7;text-align:center}
 </style>
@@ -123,12 +155,13 @@ footer{max-width:1000px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color
   <div>
    <span class="kicker">💞 社會情緒學習<span class="selTag"><span style="background:#E88B4A">S</span><span style="background:#55A99C">E</span><span style="background:#254E47">L</span></span></span>
    <div class="h1">心情鬥陣行</div>
-   <p class="sub">認捌家己的心情，嘛看會出別人的心情；學會用台語講出心內話，佮人鬥陣行做伙大漢。</p>
+   <p class="sub">了解家己・體諒別人・鬥陣成長。用台語講心情，用行動學相處。</p>
+   <div class="layers"><span>① 學台語｜情緒語詞、句型、聽講</span><span>② 學 SEL｜覺察、管理、同理、溝通</span><span>③ 學生活｜情境實踐、相處、解決問題</span></div>
   </div>
   <div class="heroArt" aria-hidden="true"><span style="background:#FFF6DA">😄</span><span style="background:#FDE9E4">😠</span><span style="background:#E7EEF8">😢</span><span style="background:#E4F4EF">😌</span></div>
  </div>
  <div class="acts" id="acts"></div>
- <div class="note">🔒 <b>心情袂記錄</b>：這頁袂共學生揀的心情存起來，嘛袂上傳。投影的「全班統計」干焦留佇這个畫面，重新整理就清掉。<br>👩‍🏫 <b>老師使用小撇步</b>：上課頭前投影「心情溫度計」，請學生用台語講「我今仔日感覺……，因為……」；「看面色」10 題答對 8 題以上有通關碼 EA，全對加 EZ。</div>
+ <div class="note">🔒 <b>心情袂記錄</b>：這頁袂共學生揀的心情存起來，嘛袂上傳。投影的「全班統計」干焦留佇這个畫面，重新整理就清掉。<br>👩‍🏫 <b>老師使用小撇步</b>：上課頭前投影「心情溫度計」，請學生用台語講「我今仔日感覺……，因為……」；通關碼：看面色 8 題以上 EA（全對加 EZ）、紅綠燈完成 EB、好話挑戰 6 題以上 EC、按怎揀較好完成 ED。</div>
 </section>
 
 <!-- 心情溫度計 -->
@@ -147,6 +180,24 @@ footer{max-width:1000px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color
  <div class="qTop"><b style="color:var(--mute)">看伊的面色，台語按怎講？</b><div class="dots" id="dots"></div></div>
  <div class="qCard" id="qCard"></div>
 </section>
+<section class="view" id="v-calm">
+ <div class="bar"><button class="tbtn soft" data-go="hub">← 心情鬥陣行</button></div>
+ <div class="vhead"><h2>🚦 心情紅綠燈</h2><span class="cap" style="background:#E26D5A">自我管理</span></div>
+ <div class="tabs2"><button class="tbtn on" data-ct="run">🚦 情境練習</button><button class="tbtn soft" data-ct="box">🧰 冷靜工具箱</button></div>
+ <div id="calmRun"></div><div id="calmBox" hidden></div>
+</section>
+<section class="view" id="v-good">
+ <div class="bar"><button class="tbtn soft" data-go="hub">← 心情鬥陣行</button></div>
+ <div class="vhead"><h2>💬 好話一句</h2><span class="cap" style="background:#6C8EBF">人際技巧</span></div>
+ <div class="tabs2"><button class="tbtn on" data-gt="list">📖 好話清單</button><button class="tbtn soft" data-gt="quiz">🎯 好話挑戰</button><button class="tbtn soft" data-gt="fix">🔧 說話修理站</button></div>
+ <div id="goodPane"></div>
+</section>
+<section class="view" id="v-pick">
+ <div class="bar"><button class="tbtn soft" data-go="hub">← 心情鬥陣行</button></div>
+ <div class="vhead"><h2>🤔 按怎揀較好</h2><span class="cap" style="background:#254E47">負責任的決定</span></div>
+ <p class="sub">這裡無標準答案。揀一个你會做的，看會發生啥物代誌，閣看別的選擇會按怎。</p>
+ <div id="pickPane"></div>
+</section>
 <section class="view" id="v-res">
  <div class="qCard res">
   <span class="kicker">🎭 看面色</span>
@@ -164,7 +215,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color
 <div class="toast" id="toast"></div>
 
 <script>
-const DATA = {"zones":[["sun","☀️","日頭區","心情好、元氣足","#F4C65D","#FFF6DA"],["breeze","🍃","涼風區","心情好、慢慢仔","#55A99C","#E4F4EF"],["fire","🔥","火燒區","心情穤、心頭熱","#E26D5A","#FDE9E4"],["rain","🌧️","落雨區","心情穤、無元氣","#6C8EBF","#E7EEF8"]],"emo":[{"i":13206,"hj":"歡喜","lo":"huann-hí","zh":"高興","e":"😄","z":"sun","d":"感到高興、愉快或喜歡。","r":["s01.bin",0,11720],"q":true},{"i":11137,"hj":"樂暢","lo":"lo̍k-thiòng","zh":"愉快","e":"🥳","z":"sun","d":"歡喜、愉快。","r":["s01.bin",11720,9004],"q":false},{"i":13917,"hj":"心花開","lo":"sim-hue-khui","zh":"心花怒放","e":"🥰","z":"sun","d":"心花怒放、心情愉悅。","r":["s01.bin",20724,12765],"q":false},{"i":7217,"hj":"得意","lo":"tik-ì","zh":"得意","e":"😎","z":"sun","d":"稱心如意或引以自豪。","r":["s01.bin",33489,10884],"q":false},{"i":1152,"hj":"心適","lo":"sim-sik","zh":"有趣","e":"🤩","z":"sun","d":"有趣。","r":["s01.bin",44373,12138],"q":false},{"i":10902,"hj":"輕鬆","lo":"khin-sang","zh":"輕鬆","e":"😌","z":"breeze","d":"形容精神或生理上的感受既舒緩又沒有壓力。","r":["s01.bin",56511,12974],"q":false},{"i":2300,"hj":"安心","lo":"an-sim","zh":"安心","e":"😇","z":"breeze","d":"定下心來，內心沒有掛念。","r":["s01.bin",69485,11511],"q":false},{"i":2650,"hj":"自在","lo":"tsū-tsāi","zh":"自在","e":"🕊️","z":"breeze","d":"形容心境上的愉快、舒暢，不受拘束。","r":["s01.bin",80996,12974],"q":false},{"i":1473,"hj":"四序","lo":"sù-sī","zh":"舒服","e":"☺️","z":"breeze","d":"井井有條、妥當。讓人覺得舒服安適的感覺。","r":["s01.bin",93970,15691],"q":false},{"i":10584,"hj":"滿足","lo":"buán-tsiok","zh":"滿足","e":"😋","z":"breeze","d":"對某事物感到滿意、足夠的樣子。","r":["s01.bin",109661,12347],"q":false},{"i":9451,"hj":"感動","lo":"kám-tōng","zh":"感動","e":"🥹","z":"breeze","d":"情緒受外界刺激而有所震憾、激盪。","r":["s01.bin",122008,13601],"q":true},{"i":9469,"hj":"感謝","lo":"kám-siā","zh":"感謝","e":"🙏","z":"breeze","d":"感激。受到他人的恩惠而表示謝意。","r":["s01.bin",135609,14855],"q":false},{"i":3656,"hj":"受氣","lo":"siū-khì","zh":"生氣","e":"😠","z":"fire","d":"生氣、發怒。","r":["s01.bin",150464,13392],"q":true},{"i":937,"hj":"心狂火著","lo":"sim-kông-hué-to̍h","zh":"火冒三丈","e":"😡","z":"fire","d":"氣急攻心、火冒三丈。","r":["s01.bin",163856,19244],"q":false},{"i":10769,"hj":"緊張","lo":"kín-tiunn","zh":"緊張","e":"😬","z":"fire","d":"情緒惶恐不安。","r":["s01.bin",183100,12347],"q":true},{"i":9727,"hj":"煩惱","lo":"huân-ló","zh":"煩悶","e":"😥","z":"fire","d":"煩悶，不快活。","r":["s01.bin",195447,11511],"q":false},{"i":9006,"hj":"著急","lo":"tio̍h-kip","zh":"焦急","e":"😣","z":"fire","d":"焦慮、急躁。","r":["s01.bin",206958,10049],"q":false},{"i":13278,"hj":"驚","lo":"kiann","zh":"害怕","e":"😨","z":"fire","d":"吃驚、害怕。","r":["s01.bin",217007,9004],"q":true},{"i":22243,"hj":"擔心","lo":"tam-sim","zh":"擔心","e":"😰","z":"fire","d":"","r":["s01.bin",226011,16109],"q":true},{"i":6723,"hj":"起性地","lo":"khí-sìng-tē","zh":"發脾氣","e":"💢","z":"fire","d":"發脾氣。因事情不如意而生氣發怒。","r":["s01.bin",242120,15064],"q":false},{"i":13433,"hj":"鬱卒","lo":"ut-tsut","zh":"鬱悶","e":"😞","z":"rain","d":"心中愁悶不暢快。","r":["s01.bin",257184,8377],"q":true},{"i":9306,"hj":"傷心","lo":"siong-sim","zh":"傷心","e":"😢","z":"rain","d":"心中悲痛。","r":["s01.bin",265561,14437],"q":true},{"i":1761,"hj":"失望","lo":"sit-bōng","zh":"失望","e":"😔","z":"rain","d":"希望落空，心裡難過。","r":["s01.bin",279998,13392],"q":false},{"i":3849,"hj":"孤單","lo":"koo-tuann","zh":"孤單","e":"🧍","z":"rain","d":"孤身一人而且沒有依靠。","r":["s01.bin",293390,13601],"q":false},{"i":4963,"hj":"怨嘆","lo":"uàn-thàn","zh":"怨嘆","e":"😩","z":"rain","d":"怨恨悲嘆。","r":["s01.bin",306991,13810],"q":false},{"i":26175,"hj":"委屈","lo":"uí-khut","zh":"委屈","e":"🥺","z":"rain","d":"","r":["s02.bin",0,16736],"q":false},{"i":3448,"hj":"見笑","lo":"kiàn-siàu","zh":"害羞丟臉","e":"😳","z":"rain","d":"羞恥、羞愧。","r":["s02.bin",16736,8795],"q":true},{"i":24119,"hj":"無聊","lo":"bô-liâu","zh":"無聊","e":"🥱","z":"rain","d":"","r":["s02.bin",25531,20289],"q":true},{"i":11680,"hj":"懊惱","lo":"àu-náu","zh":"懊悔","e":"😖","z":"rain","d":"心中鬱悶悔恨。","r":["s02.bin",45820,10467],"q":false},{"i":1070,"hj":"心悶","lo":"sim-būn","zh":"思念、愁悶","e":"💭","z":"rain","d":"形容內心愁苦煩悶的狀態。","r":["s02.bin",56287,26767],"q":false},{"i":12801,"hj":"礙虐","lo":"gāi-gio̍h","zh":"彆扭","e":"😕","z":"rain","d":"彆扭、不順，令人覺得不舒服。","r":["s02.bin",83054,7959],"q":false}],"face":[{"i":855,"hj":"文文仔笑","lo":"bûn-bûn-á-tshiò","zh":"微笑","e":"🙂","z":"sun","d":"微笑、淺笑。","r":["s02.bin",91013,15273],"q":false},{"i":6441,"hj":"笑咍咍","lo":"tshiò-hai-hai","zh":"哈哈笑","e":"😆","z":"sun","d":"哈哈笑。","r":["s02.bin",106286,14228],"q":false},{"i":13208,"hj":"歡頭喜面","lo":"huann-thâu-hí-bīn","zh":"歡天喜地","e":"😁","z":"sun","d":"歡天喜地。臉上洋溢著非常高興的表情。","r":["s02.bin",120514,15064],"q":false},{"i":14225,"hj":"笑微微","lo":"tshiò-bi-bi","zh":"笑瞇瞇","e":"😊","z":"breeze","d":"笑瞇瞇。","r":["s02.bin",135578,10884],"q":false},{"i":11754,"hj":"激面腔","lo":"kik-bīn-tshiunn","zh":"擺臉色","e":"😒","z":"fire","d":"擺個不好的、難看的臉色。","r":["s02.bin",146462,12347],"q":false},{"i":6177,"hj":"氣怫怫","lo":"khì-phut-phut","zh":"氣沖沖","e":"😤","z":"fire","d":"氣沖沖。","r":["s02.bin",158809,12556],"q":false},{"i":13311,"hj":"驚惶","lo":"kiann-hiânn","zh":"驚慌","e":"😱","z":"fire","d":"驚慌、驚恐。害怕的樣子。","r":["s02.bin",171365,11302],"q":false},{"i":11092,"hj":"憂頭結面","lo":"iu-thâu-kat-bīn","zh":"愁眉苦臉","e":"😟","z":"rain","d":"愁眉苦臉。形容憂傷、愁苦的神色。","r":["s02.bin",182667,14437],"q":false},{"i":2133,"hj":"吐大氣","lo":"thóo-tuā-khuì","zh":"嘆氣","e":"😮‍💨","z":"rain","d":"深深的嘆息。","r":["s02.bin",197104,12765],"q":false},{"i":2968,"hj":"吼","lo":"háu","zh":"哭","e":"😭","z":"rain","d":"哭泣。通常指哭出聲音來。","r":["s02.bin",209869,10675],"q":false}],"care":{"sun":"佮伊做伙歡喜：「真好！你按怎遮歡喜？」","breeze":"予伊沓沓仔享受，嘛會使講：「看你真輕鬆，真好。」","fire":"先莫閣刺激伊，等伊冷靜：「你先歇一下，我佇遮。」","rain":"行過去關心：「你按怎矣？欲我陪你無？」"}};
+const DATA = {"zones":[["sun","☀️","日頭區","心情好、元氣足","#F4C65D","#FFF6DA"],["breeze","🍃","涼風區","心情好、慢慢仔","#55A99C","#E4F4EF"],["fire","🔥","火燒區","心情穤、心頭熱","#E26D5A","#FDE9E4"],["rain","🌧️","落雨區","心情穤、無元氣","#6C8EBF","#E7EEF8"]],"emo":[{"i":13206,"hj":"歡喜","lo":"huann-hí","zh":"高興","e":"😄","z":"sun","d":"感到高興、愉快或喜歡。","r":["s01.bin",0,11720],"q":true},{"i":11137,"hj":"樂暢","lo":"lo̍k-thiòng","zh":"愉快","e":"🥳","z":"sun","d":"歡喜、愉快。","r":["s01.bin",11720,9004],"q":false},{"i":13917,"hj":"心花開","lo":"sim-hue-khui","zh":"心花怒放","e":"🥰","z":"sun","d":"心花怒放、心情愉悅。","r":["s01.bin",20724,12765],"q":false},{"i":7217,"hj":"得意","lo":"tik-ì","zh":"得意","e":"😎","z":"sun","d":"稱心如意或引以自豪。","r":["s01.bin",33489,10884],"q":false},{"i":1152,"hj":"心適","lo":"sim-sik","zh":"有趣","e":"🤩","z":"sun","d":"有趣。","r":["s01.bin",44373,12138],"q":false},{"i":10902,"hj":"輕鬆","lo":"khin-sang","zh":"輕鬆","e":"😌","z":"breeze","d":"形容精神或生理上的感受既舒緩又沒有壓力。","r":["s01.bin",56511,12974],"q":false},{"i":2300,"hj":"安心","lo":"an-sim","zh":"安心","e":"😇","z":"breeze","d":"定下心來，內心沒有掛念。","r":["s01.bin",69485,11511],"q":false},{"i":2650,"hj":"自在","lo":"tsū-tsāi","zh":"自在","e":"🕊️","z":"breeze","d":"形容心境上的愉快、舒暢，不受拘束。","r":["s01.bin",80996,12974],"q":false},{"i":1473,"hj":"四序","lo":"sù-sī","zh":"舒服","e":"☺️","z":"breeze","d":"井井有條、妥當。讓人覺得舒服安適的感覺。","r":["s01.bin",93970,15691],"q":false},{"i":10584,"hj":"滿足","lo":"buán-tsiok","zh":"滿足","e":"😋","z":"breeze","d":"對某事物感到滿意、足夠的樣子。","r":["s01.bin",109661,12347],"q":false},{"i":9451,"hj":"感動","lo":"kám-tōng","zh":"感動","e":"🥹","z":"breeze","d":"情緒受外界刺激而有所震憾、激盪。","r":["s01.bin",122008,13601],"q":true},{"i":9469,"hj":"感謝","lo":"kám-siā","zh":"感謝","e":"🙏","z":"breeze","d":"感激。受到他人的恩惠而表示謝意。","r":["s01.bin",135609,14855],"q":false},{"i":3656,"hj":"受氣","lo":"siū-khì","zh":"生氣","e":"😠","z":"fire","d":"生氣、發怒。","r":["s01.bin",150464,13392],"q":true},{"i":937,"hj":"心狂火著","lo":"sim-kông-hué-to̍h","zh":"火冒三丈","e":"😡","z":"fire","d":"氣急攻心、火冒三丈。","r":["s01.bin",163856,19244],"q":false},{"i":10769,"hj":"緊張","lo":"kín-tiunn","zh":"緊張","e":"😬","z":"fire","d":"情緒惶恐不安。","r":["s01.bin",183100,12347],"q":true},{"i":9727,"hj":"煩惱","lo":"huân-ló","zh":"煩悶","e":"😥","z":"fire","d":"煩悶，不快活。","r":["s01.bin",195447,11511],"q":false},{"i":9006,"hj":"著急","lo":"tio̍h-kip","zh":"焦急","e":"😣","z":"fire","d":"焦慮、急躁。","r":["s01.bin",206958,10049],"q":false},{"i":13278,"hj":"驚","lo":"kiann","zh":"害怕","e":"😨","z":"fire","d":"吃驚、害怕。","r":["s01.bin",217007,9004],"q":true},{"i":22243,"hj":"擔心","lo":"tam-sim","zh":"擔心","e":"😰","z":"fire","d":"","r":["s01.bin",226011,16109],"q":true},{"i":6723,"hj":"起性地","lo":"khí-sìng-tē","zh":"發脾氣","e":"💢","z":"fire","d":"發脾氣。因事情不如意而生氣發怒。","r":["s01.bin",242120,15064],"q":false},{"i":13433,"hj":"鬱卒","lo":"ut-tsut","zh":"鬱悶","e":"😞","z":"rain","d":"心中愁悶不暢快。","r":["s01.bin",257184,8377],"q":true},{"i":9306,"hj":"傷心","lo":"siong-sim","zh":"傷心","e":"😢","z":"rain","d":"心中悲痛。","r":["s01.bin",265561,14437],"q":true},{"i":1761,"hj":"失望","lo":"sit-bōng","zh":"失望","e":"😔","z":"rain","d":"希望落空，心裡難過。","r":["s01.bin",279998,13392],"q":false},{"i":3849,"hj":"孤單","lo":"koo-tuann","zh":"孤單","e":"🧍","z":"rain","d":"孤身一人而且沒有依靠。","r":["s01.bin",293390,13601],"q":false},{"i":4963,"hj":"怨嘆","lo":"uàn-thàn","zh":"怨嘆","e":"😩","z":"rain","d":"怨恨悲嘆。","r":["s01.bin",306991,13810],"q":false},{"i":26175,"hj":"委屈","lo":"uí-khut","zh":"委屈","e":"🥺","z":"rain","d":"","r":["s02.bin",0,16736],"q":false},{"i":3448,"hj":"見笑","lo":"kiàn-siàu","zh":"害羞丟臉","e":"😳","z":"rain","d":"羞恥、羞愧。","r":["s02.bin",16736,8795],"q":true},{"i":24119,"hj":"無聊","lo":"bô-liâu","zh":"無聊","e":"🥱","z":"rain","d":"","r":["s02.bin",25531,20289],"q":true},{"i":11680,"hj":"懊惱","lo":"àu-náu","zh":"懊悔","e":"😖","z":"rain","d":"心中鬱悶悔恨。","r":["s02.bin",45820,10467],"q":false},{"i":1070,"hj":"心悶","lo":"sim-būn","zh":"思念、愁悶","e":"💭","z":"rain","d":"形容內心愁苦煩悶的狀態。","r":["s02.bin",56287,26767],"q":false},{"i":12801,"hj":"礙虐","lo":"gāi-gio̍h","zh":"彆扭","e":"😕","z":"rain","d":"彆扭、不順，令人覺得不舒服。","r":["s02.bin",83054,7959],"q":false}],"face":[{"i":855,"hj":"文文仔笑","lo":"bûn-bûn-á-tshiò","zh":"微笑","e":"🙂","z":"sun","d":"微笑、淺笑。","r":["s02.bin",91013,15273],"q":false},{"i":6441,"hj":"笑咍咍","lo":"tshiò-hai-hai","zh":"哈哈笑","e":"😆","z":"sun","d":"哈哈笑。","r":["s02.bin",106286,14228],"q":false},{"i":13208,"hj":"歡頭喜面","lo":"huann-thâu-hí-bīn","zh":"歡天喜地","e":"😁","z":"sun","d":"歡天喜地。臉上洋溢著非常高興的表情。","r":["s02.bin",120514,15064],"q":false},{"i":14225,"hj":"笑微微","lo":"tshiò-bi-bi","zh":"笑瞇瞇","e":"😊","z":"breeze","d":"笑瞇瞇。","r":["s02.bin",135578,10884],"q":false},{"i":11754,"hj":"激面腔","lo":"kik-bīn-tshiunn","zh":"擺臉色","e":"😒","z":"fire","d":"擺個不好的、難看的臉色。","r":["s02.bin",146462,12347],"q":false},{"i":6177,"hj":"氣怫怫","lo":"khì-phut-phut","zh":"氣沖沖","e":"😤","z":"fire","d":"氣沖沖。","r":["s02.bin",158809,12556],"q":false},{"i":13311,"hj":"驚惶","lo":"kiann-hiânn","zh":"驚慌","e":"😱","z":"fire","d":"驚慌、驚恐。害怕的樣子。","r":["s02.bin",171365,11302],"q":false},{"i":11092,"hj":"憂頭結面","lo":"iu-thâu-kat-bīn","zh":"愁眉苦臉","e":"😟","z":"rain","d":"愁眉苦臉。形容憂傷、愁苦的神色。","r":["s02.bin",182667,14437],"q":false},{"i":2133,"hj":"吐大氣","lo":"thóo-tuā-khuì","zh":"嘆氣","e":"😮‍💨","z":"rain","d":"深深的嘆息。","r":["s02.bin",197104,12765],"q":false},{"i":2968,"hj":"吼","lo":"háu","zh":"哭","e":"😭","z":"rain","d":"哭泣。通常指哭出聲音來。","r":["s02.bin",209869,10675],"q":false}],"care":{"sun":"佮伊做伙歡喜：「真好！你按怎遮歡喜？」","breeze":"予伊沓沓仔享受，嘛會使講：「看你真輕鬆，真好。」","fire":"先莫閣刺激伊，等伊冷靜：「你先歇一下，我佇遮。」","rain":"行過去關心：「你按怎矣？欲我陪你無？」"},"p2":{"words":[{"i":1093,"r":["s02.bin",220544,10258]},{"i":1826,"r":["s02.bin",230802,12765]},{"i":2415,"r":["s02.bin",243567,11720]},{"i":3444,"r":["s02.bin",255287,12556]},{"i":5752,"r":["s02.bin",267843,15064]},{"i":5973,"r":["s02.bin",282907,12765]},{"i":6842,"r":["s02.bin",295672,13810]},{"i":7030,"r":["s02.bin",309482,10258]},{"i":8446,"r":["s02.bin",319740,11720]},{"i":8623,"r":["s03.bin",0,13601]},{"i":9664,"r":["s03.bin",13601,11511]},{"i":11005,"r":["s03.bin",25112,12138]},{"i":12711,"r":["s03.bin",37250,10467]},{"i":23855,"r":["s03.bin",47717,17990]}],"good":[{"t":"多謝","zh":"謝謝","when":"別人幫忙、送東西","a":2415},{"t":"歹勢","zh":"不好意思、抱歉","when":"小失誤、麻煩到別人","a":1093},{"t":"失禮","zh":"對不起","when":"比較正式的道歉","a":1826},{"t":"無要緊","zh":"沒關係","when":"別人向你道歉","a":8623},{"t":"免客氣","zh":"不客氣","when":"別人向你道謝","a":null},{"t":"辛苦矣","zh":"辛苦了","when":"別人做完累的工作","a":3444},{"t":"恭喜","zh":"恭喜","when":"別人有好消息","a":5973},{"t":"加油","zh":"加油","when":"別人要比賽、考試","a":23855},{"t":"借問一下","zh":"請問一下","when":"問路、問問題","a":5752},{"t":"欲我鬥相共無？","zh":"要我幫忙嗎？","when":"看到別人需要幫忙","a":6842}],"goodQ":[{"s":"同學共你鬥抾落佇塗跤的筆。","a":"多謝","o":["恭喜","加油","免客氣"],"tip":"別人幫你，記得說謝謝，對方下次也會更樂意幫忙。"},{"s":"你無細膩踏著同學的跤。","a":"歹勢","o":["多謝","辛苦矣","免客氣"],"tip":"小小的失誤，馬上說「歹勢」，就不會變成大誤會。"},{"s":"同學共你會失禮，講伊毋是刁工的。","a":"無要緊","o":["歹勢","恭喜","借問一下"],"tip":"別人誠心道歉，說一聲「無要緊」，兩個人都比較好過。"},{"s":"同學講：「多謝你借我樹奶擦仔。」","a":"免客氣","o":["失禮","加油","辛苦矣"],"tip":"回一句「免客氣」，讓對方知道你很樂意。"},{"s":"值日生拭烏枋拭甲規身軀汗。","a":"辛苦矣","o":["無要緊","借問一下","歹勢"],"tip":"看見別人的付出，說出來，對方會覺得被看見。"},{"s":"好朋友明仔載欲比賽跳遠。","a":"加油","o":["失禮","免客氣","無要緊"],"tip":"一句「加油」，就是最直接的支持。"},{"s":"新來的同學揣無電腦教室。","a":"欲我鬥相共無？","o":["恭喜","辛苦矣","多謝"],"tip":"主動問一句，新同學會覺得自己不是一個人。"},{"s":"同學比賽得著頭名。","a":"恭喜","o":["歹勢","無要緊","借問一下"],"tip":"真心替別人高興，也是一種很重要的能力。"}],"fix":[{"s":"同學沒問就拿走你的東西用","bad":"你足討厭的啦！逐擺攏按呢！","opts":["你按呢做，我感覺真無爽快。後擺會使先問我無？","無要緊啦……（其實心內足受氣）","你後擺閣按呢，我就毋插你！"],"best":0,"why":"先說「我的感覺」，再說「我希望」，對方比較聽得進去；把氣吞下去，問題還是在。"},{"s":"同組同學一直做錯","bad":"你足戇的，按呢都袂曉！","opts":["這个所在較僫，我共你講一擺好無？","免啦，我家己做就好。","你莫閣做矣啦！"],"best":0,"why":"指出困難、提出幫忙，比罵人更能把事情做好；全部自己做，下次還是一樣。"},{"s":"你正在忙，同學一直來問事情","bad":"你莫插我啦！","opts":["我這馬咧無閒，等一下才共你講，好無？","（毋插伊，假影無聽著）","你真煩欸！"],"best":0,"why":"說清楚「現在不方便、等一下可以」，是有禮貌的界線，不是拒絕這個人。"},{"s":"比賽輸了，隊友很懊惱","bad":"攏是你害的啦！","opts":["這擺輸去，咱鬥陣想看覓下擺按怎較好。","（恬恬，毋佮伊講話）","你以後莫閣參加矣。"],"best":0,"why":"輸贏是全隊的事，一起找方法，比找人怪罪更能讓隊伍變強。"},{"s":"同學約你一起翹課","bad":"你頭殼歹去喔？","opts":["我無欲去，我欲留佇學校。","好啦，莫講是我講的。","你家己去，莫揣我。"],"best":0,"why":"拒絕的時候，說清楚自己的決定就好，不用罵人，也不用因為怕被討厭而答應。"},{"s":"你跟朋友意見不同","bad":"你講的攏毋著啦！","opts":["我的想法無仝款，我講予你聽看覓好無？","好啦，攏照你的。","莫講矣，我無愛聽。"],"best":0,"why":"意見不同很正常，先邀請對方聽你說，比直接否定更容易溝通。"}],"calm":[{"e":"🌬️","t":"敨一口氣","how":"用鼻孔慢慢吸氣 4 秒，再用嘴巴慢慢吐氣 4 秒，做三次。","a":8446},{"e":"🔢","t":"我先數到十","how":"在心裡慢慢數到十，讓第一波的火氣先過去。","a":null},{"e":"🚶","t":"我先離開一下","how":"跟對方說「我先離開一下」，走到安全的地方冷靜。","a":12711},{"e":"💧","t":"啉一喙水","how":"慢慢喝幾口水，讓身體放鬆下來。","a":7030},{"e":"🪑","t":"先歇一下","how":"坐下來休息一下，等心情穩定再處理。","a":9664},{"e":"✍️","t":"共心情寫落來","how":"把現在的感覺寫在紙上，寫完再決定要怎麼做。","a":11005},{"e":"🗣️","t":"揣信任的人講","how":"找老師、家人或好朋友說說看。","a":null}],"calmSay":["先歇一下。","敨一口氣。","先離開一下。","等一下才講。","我先數到十。"],"light":[{"scene":"考卷發落來，考了比想的穤真濟。","feel":["失望","鬱卒"],"calm":0,"opts":[["先敨一口氣，下課問老師錯佇佗。",1,"你弄懂錯在哪裡，下次就知道怎麼準備，心情也比較踏實。"],["共考卷挼挼掉。",0,"考卷不見了，錯的地方也看不到，下次可能又錯一樣的。"],["講「我就是戇」。",0,"這句話會讓你更沮喪，其實考不好不代表你笨。"]]},{"scene":"打球的時，同學一直無傳球予你。","feel":["受氣"],"calm":3,"opts":[["等一下才講，下課共同學講你嘛想欲接球。",1,"同學知道你的想法，下一場就比較可能傳給你。"],["共球踢走。",0,"比賽中斷，大家都不開心，你也可能被罰下場。"],["大聲罵人。",0,"同學會覺得被攻擊，之後更不想傳球給你。"]]},{"scene":"明仔載欲上台報告，你真緊張。","feel":["緊張"],"calm":0,"opts":[["敨一口氣，佇厝先練幾擺。",1,"練過就比較有把握，緊張會變成可以控制的小緊張。"],["規暗毋睏咧煩惱。",0,"沒睡好，隔天精神更差，反而更容易緊張。"],["請假毋去。",0,"這次躲過了，下次上台還是會緊張，而且報告的分數也沒了。"]]},{"scene":"同學共你的綽號喝甲足大聲，逐家攏咧笑。","feel":["見笑","受氣"],"calm":2,"opts":[["先離開一下，冷靜了後共伊講「我無佮意」，抑是揣老師。",1,"你清楚說出界線，也有大人可以幫忙，這種事比較不會一直發生。"],["共伊揍。",0,"衝突變成打架，你也會被處罰，事情變得更麻煩。"],["嘛共伊號一个較穤的綽號。",0,"互相取笑會越來越嚴重，兩個人都會受傷。"]]},{"scene":"手機仔欲予人收去，你猶未拍完遊戲。","feel":["煩惱","受氣"],"calm":1,"opts":[["我先數到十，講「拍了這場就好，會使無？」",1,"好好商量，大人比較願意讓步，你也守住了約定。"],["共手機仔搶轉來。",0,"場面變僵，下次可能連玩的機會都沒有。"],["歹聲嗽應。",0,"對方會覺得不被尊重，更不想跟你商量。"]]},{"scene":"小組作業，有人攏無做。","feel":["著急","受氣"],"calm":4,"opts":[["先歇一下，佇小組內講好逐家的工課。",1,"分工說清楚，每個人知道自己要做什麼，作業比較能完成。"],["家己做了，心內怨嘆。",0,"作業完成了，但你很累也很不開心，下次還是一樣。"],["佇群組罵伊。",0,"公開罵人會傷感情，對方可能更不想參與。"]]},{"scene":"好朋友這幾工無欲佮你講話。","feel":["傷心","孤單"],"calm":0,"opts":[["先敨一口氣，揣一个時間問伊「你按怎矣？」",1,"問清楚，才知道是誤會還是對方有心事，友情才有機會修補。"],["嘛刁工毋插伊。",0,"兩個人都不說話，誤會可能越來越深。"],["佇網路講伊的歹話。",0,"這會讓友情更難修補，也可能傷到其他人。"]]},{"scene":"媽媽一直唸你房間無整理。","feel":["煩惱","受氣"],"calm":3,"opts":[["等一下才講，先整理，冷靜了才講你的想法。",1,"先做到再溝通，媽媽比較聽得進你的想法。"],["共門摔起來。",0,"媽媽會更生氣，原本的小事變成大衝突。"],["應講「你足煩」。",0,"這句話會傷到媽媽，也讓溝通更困難。"]]}],"pick":[{"s":"好朋友叫你共伊的作業借伊抄。","opts":[["借伊抄，免得失去朋友。","朋友這次交了作業，但下次還是不會；如果被老師發現，兩個人都有麻煩。"],["講伊懶，予伊歹看。","你沒有幫他作弊，但朋友覺得丟臉，可能會跟你吵架。"],["毋借，但是講「我教你寫」。","朋友要多花一點時間，但真的學會了，你們的友情也沒有受傷。"]],"q":"真正幫助朋友，和讓朋友開心，有時候不一樣。你會怎麼分辨？","pv":{"hj":"送伊魚，較輸教伊掠魚。","lo":"Sàng i hî, khah-su kà i lia̍h hî.","m":"送他魚，不如教他捕魚。","wa":"27100(1)"}},{"s":"班上群組有人貼同學的歹看相片咧笑。","opts":[["綴人按讚。","被笑的同學會更難過，你也變成取笑他的人之一。"],["恬恬看，毋插。","你沒有參與，但取笑還在繼續，被笑的同學可能覺得沒有人站在他那邊。"],["私訊叫伊刣掉，抑是共老師講。","相片比較可能被刪掉，被笑的同學知道有人在乎他。"]],"q":"如果被貼相片的是你，你希望別人怎麼做？","pv":{"hj":"物會使濫糝食，話袂使濫糝講。","lo":"Mi̍h ē-sái lām-sám tsia̍h, uē bē-sái lām-sám kóng.","m":"東西可以胡亂吃，話不可以胡亂說。","wa":"28974(1)"}},{"s":"明仔載考試，你想欲閣看一集影片就好。","opts":[["看甲睏去。","影片看完了，書沒讀，隔天考試很慌。"],["看一集才讀，結果看三集。","原本的計畫失控，讀書時間變少，心裡也有罪惡感。"],["先讀完，才用影片做獎勵。","讀完再看，看得比較安心，也練習了管理自己的時間。"]],"q":"你平常用什麼方法讓自己先做該做的事？","pv":{"hj":"艱苦頭，快活尾。","lo":"Kan-khóo thâu, khuìnn-ua̍h bué.","m":"做任何事都要先耐得住辛苦，苦盡才得以享受甘甜的成果。","wa":"27212(1)"}},{"s":"你佇操場抾著一个錢包仔。","opts":[["錢收起來，錢包仔擲掉。","失主找不到錢包，你也可能因此被調查，心裡也不安。"],["囥咧原位。","可能被別人拿走，失主就找不回來了。"],["送去學務處。","失主比較有機會找回來，你也不用擔心被誤會。"]],"q":"如果掉錢包的是你，你希望撿到的人怎麼做？","pv":{"hj":"人咧做，天咧看。","lo":"Lâng teh tsò, thinn teh khuànn.","m":"人在做，天在看。","wa":"26891(1)"}},{"s":"同學佇網路揣你做伙「整」一个人。","opts":[["做伙整，較趣味。","被整的人會受傷，網路上的東西很難刪乾淨，你也可能要負責任。"],["毋參加，嘛無講。","你沒有參與，但整人的事還是會發生。"],["毋參加，閣共伊講按呢會傷著人。","也許他們會停下來，就算沒有，你也說出了自己的立場。"]],"q":"說「不」需要勇氣，你覺得什麼方法能讓說「不」比較容易？","pv":{"hj":"心歹無人知，喙歹上厲害。","lo":"Sim pháinn bô lâng tsai, tshuì pháinn siōng lī-hāi.","m":"心地不好沒人知道，口出惡言最嚴重。","wa":"26950(1)"}},{"s":"你無細膩共同學的物件挵歹去。","opts":[["收起來，假影毋知。","同學發現後會更生氣，也會覺得你不誠實。"],["怪別人。","可能有人被冤枉，事情越弄越複雜。"],["共伊講歹勢，問欲按怎賠。","同學可能會不高興，但知道你誠實負責，問題也比較好解決。"]],"q":"犯錯以後，你覺得怎麼做最能讓關係修補回來？","pv":{"hj":"細空毋補，大空叫苦。","lo":"Sè khang m̄ póo, tuā khang kiò-khóo.","m":"破洞還小的時候不及時縫補，等破洞大到無法挽救時才在哀號。","wa":"27118(1)"}},{"s":"朋友兩个冤家，攏叫你徛伊彼爿。","opts":[["揀一爿，予另外一个無朋友。","你可能失去一個朋友，另一個人也會覺得被孤立。"],["兩爿攏講對方的歹話。","兩邊都可能發現你在傳話，最後兩個朋友都不信任你。"],["攏聽看覓，毋傳話。","兩個朋友都可以找你說，你也比較有機會幫他們和好。"]],"q":"朋友吵架時，你覺得自己可以扮演什麼角色？","pv":{"hj":"人情留一線，日後好相看。","lo":"Jîn-tsîng lâu tsi̍t suànn, ji̍t-āu hó sio-khuànn.","m":"對別人留個情面，以後見面才好相處。","wa":"26894(1)"}},{"s":"比賽輸去，同隊的人怪你失誤。","opts":[["怪轉去，講是伊的毋著。","兩個人吵起來，隊伍的氣氛更差。"],["講「我以後無欲比矣」。","你可能錯過以後的機會，也沒有從這次學到東西。"],["承認家己的失誤，討論下擺按怎較好。","大家比較能冷靜下來，一起想辦法進步。"]],"q":"面對失敗，你覺得什麼是最重要的？","pv":{"hj":"會跋才會大。","lo":"Ē pua̍h tsiah ē tuā.","m":"小孩學習走路時，要跌倒過才能順利成長。","wa":"27166(1)"}}]}};
 const ZONES = DATA.zones, EMO = DATA.emo, FACE = DATA.face, CARE = DATA.care, BASE = 'audio/sim-tsing/', QN = 10, PASS = 8;
 const ZM = Object.fromEntries(ZONES.map(z => [z[0], z]));
 const $ = s => document.querySelector(s);
@@ -186,10 +237,12 @@ async function play(w){
 /* 首頁：五个活動 */
 const ACTS = [
   ['temp','🌡️','心情溫度計','自我覺察','#E88B4A','揣出今仔日的心情佇佗一區，用台語講出來。',1],
-  ['calm','🚦','心情紅綠燈','自我管理','#E26D5A','受氣、緊張的時，先停、想，才行。',0],
-  ['face','🎭','看面色','社會覺察','#55A99C','看人的面色，猜伊的心情，學會關心。',1],
-  ['good','💬','好話一句','人際技巧','#6C8EBF','多謝、歹勢、無要緊，好話講予人聽。',0],
-  ['pick','🤔','按怎揀較好','負責任的決定','#254E47','生活中的兩難，想看覓按怎做較好。',0],
+  ['calm','🚦','心情紅綠燈','自我管理','#E26D5A','紅燈停、黃燈想、綠燈行，加上敨氣動畫佮冷靜工具箱。',1],
+  ['face','🎭','看面色','社會覺察','#55A99C','看人的面色，猜伊的心情，學會關心。（聽口氣準備中）',1],
+  ['good','💬','好話一句','人際技巧','#6C8EBF','好話清單、好話挑戰、說話修理站。',1],
+  ['pick','🤔','按怎揀較好','負責任的決定','#254E47','生活中的兩難，無標準答案，看選擇佮後果。',1],
+  ['story','📖','心情故事館','五項能力綜合','#8A5A23','互動故事：群組內的風波……',0],
+  ['teach','👩‍🏫','老師專區','教學資源','#66766D','教案、學習單、SEL 對照表。',0],
 ];
 $('#acts').innerHTML = ACTS.map(a => `<button class="act ${a[6]?'':'soon'}" ${a[6]?`data-go="${a[0]}"`:'disabled'}>${a[6]?'':'<span class="badge">🚧 準備中</span>'}<div class="ic">${a[1]}</div><b>${a[2]}</b><span class="cap" style="background:${a[4]}">${a[3]}</span><p>${a[5]}</p></button>`).join('');
 
@@ -197,6 +250,9 @@ function go(v){
   player.pause();
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   if (v === 'face') startFace();
+  if (v === 'calm') { calmTab('run'); startCalm(); }
+  if (v === 'good') goodTab('list');
+  if (v === 'pick') startPick();
   if (location.hash.slice(1) !== v) history.replaceState(null, '', v === 'hub' ? location.pathname : '#' + v);
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -276,8 +332,145 @@ function finish(){
 }
 $('#rRetry').onclick = () => go('face');
 
+/* ===== 共用 ===== */
+const D2 = DATA.p2;
+const W2 = Object.fromEntries(D2.words.map(w => [w.i, w]));
+function sayId(id){ if (id && W2[id]) play(W2[id]); }
+function sayProv(wa){ try { player.src = 'audio/sing-uah/sutiau/' + encodeURIComponent(wa) + '.mp3'; player.play().catch(()=>{}); } catch(e){} }
+function award(code, det){ if (window.YJPass) YJPass.award(code, det); }
+const doneCard = (icon, title, msg, again) => `<div class="stage" style="text-align:center"><div style="font-size:56px">${icon}</div><div class="h1" style="font-size:30px">${title}</div><p class="sub">${msg}</p><div class="bar" style="justify-content:center"><button class="tbtn alt" id="${again}">🔁 閣來一輪</button><button class="tbtn main" data-go="hub">💞 轉去心情鬥陣行</button></div></div>`;
+
+/* ===== 🚦 心情紅綠燈 ===== */
+let C = null, bTimer = null;
+function calmTab(t){
+  document.querySelectorAll('[data-ct]').forEach(b => { b.classList.toggle('on', b.dataset.ct === t); b.classList.toggle('soft', b.dataset.ct !== t); });
+  $('#calmRun').hidden = t !== 'run'; $('#calmBox').hidden = t !== 'box';
+  if (t === 'box') {
+    $('#calmBox').innerHTML = `<p class="sub">揣出你上好用的冷靜方法。揤卡片會使聽台語。</p><div class="tool">${D2.calm.map((c,i) => `<button class="tc" data-cb="${i}"><div class="em">${c.e}</div><b>${esc(c.t)}</b><p>${esc(c.how)}</p></button>`).join('')}</div>`;
+    document.querySelectorAll('[data-cb]').forEach(b => b.onclick = () => sayId(D2.calm[+b.dataset.cb].a));
+  }
+}
+document.querySelectorAll('[data-ct]').forEach(b => b.onclick = () => calmTab(b.dataset.ct));
+function startCalm(){ C = { items: shuffle(D2.light).slice(0, 4), i: 0 }; calmStep('r'); }
+function lights(on){ return `<div class="lights"><span class="lt r ${on==='r'?'on':''}"><i></i>紅燈・停</span><span class="lt y ${on==='y'?'on':''}"><i></i>黃燈・想</span><span class="lt g ${on==='g'?'on':''}"><i></i>綠燈・行</span><span style="margin-left:auto;font-weight:800;color:var(--mute)">第 ${C.i+1} / ${C.items.length} 个情境</span></div>`; }
+function calmStep(step, pick){
+  clearInterval(bTimer);
+  const L = C.items[C.i], box = $('#calmRun');
+  if (step === 'r') {
+    const others = shuffle(EMO.filter(w => (w.z === 'fire' || w.z === 'rain') && !L.feel.includes(w.hj))).slice(0, 4);
+    const feels = [...L.feel.map(h => EMO.find(w => w.hj === h)).filter(Boolean), ...others];
+    box.innerHTML = `<div class="stage">${lights('r')}<div class="scene">${esc(L.scene)}</div>
+      <div class="sub2">🔴 先停落來：你這時的心情是？（揀一个，無對毋著）</div>
+      <div class="chipsW">${feels.map(w => `<button class="w" data-f="${esc(w.hj)}">${w.e} ${esc(w.hj)}</button>`).join('')}</div>
+      <div class="sub2">心情有偌強？<b id="lv">3</b> / 5</div><input type="range" min="1" max="5" value="3" class="slider" id="sl" aria-label="心情強度">
+      <div class="bar"><button class="tbtn main" id="stop">🌬️ 我停落來矣，敨一口氣</button><button class="tbtn soft" id="skip">略過</button></div></div>`;
+    box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-f]').forEach(x => x.classList.remove('on')); b.classList.add('on'); const w = EMO.find(x => x.hj === b.dataset.f); if (w) play(w); });
+    $('#sl').oninput = e => $('#lv').textContent = e.target.value;
+    $('#stop').onclick = () => breathe(L);
+    $('#skip').onclick = () => calmStep('y');
+  } else if (step === 'y') {
+    if (!C.order || C.order.key !== C.i) C.order = { key: C.i, o: shuffle(L.opts.map((_, k) => k)) };
+    box.innerHTML = `<div class="stage">${lights('y')}<div class="scene">${esc(L.scene)}</div>
+      <div class="sub2">🟡 想看覓：你會按怎做？</div>
+      ${C.order.o.map(k => `<button class="choice" data-o="${k}">${esc(L.opts[k][0])}</button>`).join('')}</div>`;
+    box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => calmStep('g', +b.dataset.o));
+  } else {
+    box.innerHTML = `<div class="stage">${lights('g')}<div class="scene">${esc(L.scene)}</div>
+      <div class="sub2">🟢 選擇佮後果</div>
+      ${C.order.o.map(k => { const o = L.opts[k]; return `<button class="choice ${o[1]?'best':''} ${k===pick?'pick':''}" disabled>${k===pick?'👉 ':''}${esc(o[0])}${o[1]?'　✅ 較好的做法':''}<span class="res2">${esc(o[2])}</span></button>`; }).join('')}
+      <div class="bar"><button class="tbtn main" id="nx">${C.i < C.items.length-1 ? '下一个情境 →' : '完成 🏁'}</button></div></div>`;
+    $('#nx').onclick = () => {
+      if (++C.i < C.items.length) calmStep('r');
+      else { box.innerHTML = doneCard('🚦','情緒調節師','你練習了「停、想、行」。下擺心情起起落落的時，記得先停落來。','calmAgain'); $('#calmAgain').onclick = startCalm; award('EB', '心情紅綠燈　完成 4 个情境'); }
+    };
+  }
+}
+function breathe(L){
+  const box = $('#calmRun'); let n = 0;
+  box.innerHTML = `<div class="stage">${lights('r')}<div class="breath"><div class="bTxt" id="bt">吸氣……</div><div class="ball" id="ball"></div>
+    <div style="font-size:20px;font-weight:900;color:#8A5A23">「${esc(D2.calmSay[L.calm])}」</div><button class="tbtn soft" id="bSkip">好矣，繼續 →</button></div></div>`;
+  const step = () => { const inn = n % 2 === 0; $('#ball').classList.toggle('in', inn); $('#bt').textContent = inn ? '用鼻孔吸氣……' : '用喙慢慢吐氣……'; if (++n > 6) { clearInterval(bTimer); calmStep('y'); } };
+  setTimeout(step, 60); bTimer = setInterval(step, 4000);
+  $('#bSkip').onclick = () => { clearInterval(bTimer); calmStep('y'); };
+}
+
+/* ===== 💬 好話一句 ===== */
+let G = null;
+function goodTab(t){
+  document.querySelectorAll('[data-gt]').forEach(b => { b.classList.toggle('on', b.dataset.gt === t); b.classList.toggle('soft', b.dataset.gt !== t); });
+  const P = $('#goodPane');
+  if (t === 'list') {
+    P.innerHTML = `<p class="sub">十句好話，揤卡片聽台語。</p><div class="gl">${D2.good.map((g,i) => `<button class="gc" data-g="${i}"><span style="font-size:22px">${g.a ? '🔊' : '💬'}</span><span><b>${esc(g.t)}</b><small>華語：${esc(g.zh)}｜${esc(g.when)}</small></span></button>`).join('')}</div>`;
+    P.querySelectorAll('[data-g]').forEach(b => b.onclick = () => sayId(D2.good[+b.dataset.g].a));
+  } else if (t === 'quiz') { G = { items: shuffle(D2.goodQ), i: 0, ok: 0 }; goodQ(); }
+  else { G = { items: shuffle(D2.fix), i: 0 }; fixQ(); }
+}
+document.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => goodTab(b.dataset.gt));
+function goodQ(){
+  const q = G.items[G.i], P = $('#goodPane'), opts = shuffle([q.a, ...q.o]);
+  P.innerHTML = `<div class="stage"><div class="sub2" style="margin-top:0">第 ${G.i+1} / ${G.items.length} 題・這時，講佗一句上適合？</div><div class="scene" style="margin-top:8px">${esc(q.s)}</div>
+    <div class="opts">${opts.map(o => `<button class="opt" data-h="${esc(o)}"><b style="font-size:20px">${esc(o)}</b></button>`).join('')}</div><div class="fb" id="gfb"></div></div>`;
+  P.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const ok = b.dataset.h === q.a; if (ok) G.ok++;
+    P.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.h === q.a) x.classList.add('ok'); });
+    if (!ok) b.classList.add('ng');
+    const g = D2.good.find(x => x.t === q.a); if (g) sayId(g.a);
+    $('#gfb').className = 'fb on ' + (ok ? 'ok' : 'ng');
+    $('#gfb').innerHTML = `<b>${ok ? '✅ 講著矣！' : '💡 上適合的是「' + esc(q.a) + '」'}</b><div style="margin-top:4px;font-weight:700">${esc(q.tip)}</div><div class="bar"><button class="tbtn main" id="gn">${G.i < G.items.length-1 ? '下一題 →' : '看結果 🏁'}</button></div>`;
+    $('#gn').onclick = () => {
+      if (++G.i < G.items.length) return goodQ();
+      const n = G.ok, T = G.items.length;
+      P.innerHTML = doneCard('💬', n + ' / ' + T, n >= 6 ? '溝通高手！好話會講，嘛會揀時機講。' : '答對 6 題就有通關碼，先去好話清單聽看覓。', 'gAgain');
+      $('#gAgain').onclick = () => goodTab('quiz');
+      if (n >= 6) award('EC', '好話一句　' + n + ' / ' + T);
+    };
+  });
+}
+function fixQ(){
+  const f = G.items[G.i], P = $('#goodPane'), order = shuffle(f.opts.map((_, k) => k));
+  P.innerHTML = `<div class="stage"><div class="sub2" style="margin-top:0">🔧 第 ${G.i+1} / ${G.items.length} 句・情境：${esc(f.s)}</div><div class="bad">💥 「${esc(f.bad)}」</div>
+    <div class="sub2">這句話容易引起衝突，換佗一款講法較好？</div>
+    ${order.map(k => `<button class="choice" data-k="${k}">${esc(f.opts[k])}</button>`).join('')}<div class="fb" id="ffb"></div></div>`;
+  P.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const ok = +b.dataset.k === f.best;
+    P.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; if (+x.dataset.k === f.best) x.classList.add('best'); });
+    if (!ok) b.classList.add('pick');
+    $('#ffb').className = 'fb on ' + (ok ? 'ok' : 'ng');
+    $('#ffb').innerHTML = `<b>${ok ? '✅ 修理好矣！' : '💡 閣看一下綠色彼句'}</b><div style="margin-top:4px;font-weight:700">${esc(f.why)}</div><div class="bar"><button class="tbtn main" id="fn">${G.i < G.items.length-1 ? '下一句 →' : '完成 🏁'}</button></div>`;
+    $('#fn').onclick = () => {
+      if (++G.i < G.items.length) return fixQ();
+      P.innerHTML = doneCard('🔧','說話修理好矣','衝突的話，換一个講法，就會使變成溝通。','fAgain');
+      $('#fAgain').onclick = () => goodTab('fix');
+    };
+  });
+}
+
+/* ===== 🤔 按怎揀較好 ===== */
+let K = null;
+function startPick(){ K = { items: shuffle(D2.pick).slice(0, 4).map(p => Object.assign({}, p, { order: shuffle(p.opts.map((_, k) => k)) })), i: 0 }; pickQ(); }
+function pickQ(){
+  const p = K.items[K.i], P = $('#pickPane');
+  P.innerHTML = `<div class="stage"><div class="sub2" style="margin-top:0">第 ${K.i+1} / ${K.items.length} 个兩難</div><div class="scene" style="margin-top:8px">${esc(p.s)}</div>
+    <div class="sub2">你會按怎做？</div>${p.order.map(k => `<button class="choice" data-k="${k}">${esc(p.opts[k][0])}</button>`).join('')}<div id="pk"></div></div>`;
+  P.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const me = +b.dataset.k;
+    P.querySelectorAll('[data-k]').forEach(x => { const k = +x.dataset.k; x.disabled = true; if (k === me) x.classList.add('pick'); x.innerHTML = (k === me ? '👉 ' : '') + esc(p.opts[k][0]) + `<span class="res2">${k === me ? '你的選擇：' : '若是揀這个：'}${esc(p.opts[k][1])}</span>`; });
+    $('#pk').innerHTML = `<div class="think">🤔 想一想：${esc(p.q)}</div>
+      <div class="prov"><div style="font-size:13px;font-weight:900;color:#8A6A3A">📜 俗語講</div><b>${esc(p.pv.hj)}</b><div class="tl" style="color:var(--green2);font-weight:700">${esc(p.pv.lo)}</div><div style="font-size:14px;color:#6A4A23;font-weight:700;margin-top:4px">${esc(p.pv.m)}</div><button class="tbtn soft" id="pvSay" style="margin-top:8px">🔊 聽俗語</button></div>
+      <div class="bar"><button class="tbtn main" id="pn">${K.i < K.items.length-1 ? '下一个兩難 →' : '完成 🏁'}</button></div>`;
+    $('#pvSay').onclick = () => sayProv(p.pv.wa);
+    $('#pn').onclick = () => {
+      if (++K.i < K.items.length) return pickQ();
+      P.innerHTML = doneCard('🤔','智慧選擇家','每一个選擇攏有後果。想清楚才揀，就是對家己佮別人負責。','pAgain');
+      $('#pAgain').onclick = startPick; award('ED', '按怎揀較好　完成 4 个兩難');
+    };
+    $('#pk').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+}
+
 renderFrame(); renderMeter();
-const fromHash = () => { const h = location.hash.slice(1); go(h === 'temp' || h === 'face' ? h : 'hub'); };
+const VIEWS = ['temp','face','calm','good','pick'];
+const fromHash = () => { const h = location.hash.slice(1); go(VIEWS.includes(h) ? h : 'hub'); };
 if (location.hash) fromHash();
 window.addEventListener('hashchange', fromHash);
 </script>

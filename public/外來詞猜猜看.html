@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外來詞猜猜看｜鈺見台語</title>
+<meta name="author" content="張鈺聆">
+<meta name="copyright" content="© 張鈺聆">
+<script src="./author-credit.js"></script>
+<script src="./fonts/taigi-ext.js"></script>
+<!-- 網站介面、功能與教學整合設計／製作：張鈺聆　Copyright © 張鈺聆.
+     外來詞猜猜看 V1（2026-12）：教典附錄「外來詞」172 个內底，揀國中生日常會拄著的 87 个。
+     分類、華語短標、emoji：本站自編。台羅、解說、音檔：教育部《臺灣台語常用詞辭典》附錄（CC BY-ND 3.0 TW），原文照錄。
+     音檔包：audio/gua-lai-su/*.bin。通關碼：GA 闖關 8 題以上、GZ 全對。 -->
+<style>
+
+:root{--green:#254E47;--green2:#316E62;--cream:#FAF8F2;--orange:#E88B4A;--orange2:#DA753B;--amber:#F4C65D;--teal:#55A99C;--ink:#263B37;--line:#E4E5DD;--mute:#6B7A76}
+*{box-sizing:border-box}html{background:var(--cream)}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(circle at 6% 6%,rgba(244,198,93,.22),transparent 26%),radial-gradient(circle at 96% 16%,rgba(85,169,156,.16),transparent 28%),var(--cream)}
+button{font-family:inherit;cursor:pointer}
+.tl{font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
+.siteHead{background:linear-gradient(110deg,#254E47,#316E62 78%,#37877B);color:#fff;border-bottom:4px solid var(--amber)}
+.siteHeadIn{max-width:1000px;margin:auto;min-height:64px;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.homeBtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.siteTitle{flex:1;text-align:center;font-size:clamp(18px,3.4vw,21px);font-weight:900;letter-spacing:.06em}
+.siteTitle small{display:block;margin-top:3px;font-size:12.5px;font-weight:700;letter-spacing:0;color:#E7F2E9}
+.siteSpacer{flex:0 0 auto;width:92px}@media(max-width:520px){.siteSpacer{display:none}}
+.wrap{max-width:1000px;margin:auto;padding:18px 14px 40px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:linear-gradient(180deg,#fff,#FFFCF4);border:1px solid #E8E6D9;border-radius:24px;padding:22px;box-shadow:0 12px 30px rgba(38,78,71,.09)}
+.kicker{display:inline-block;background:#E0F2EC;color:#236B60;border:1px solid #B9DED1;padding:6px 13px;border-radius:999px;font-weight:900;font-size:13px}
+.h1{font-size:clamp(30px,6vw,46px);font-weight:900;color:var(--green);letter-spacing:.06em;margin:10px 0 0}
+.sub{color:var(--mute);line-height:1.75;margin:8px 0 0}
+
+.emojiArt{display:grid;grid-template-columns:repeat(3,64px);gap:10px;padding:6px}
+.emojiArt span{width:64px;height:64px;display:grid;place-items:center;font-size:36px;border-radius:18px;background:#fff;border:2px solid #E2D3BC;box-shadow:0 5px 0 #E2D3BC}
+.emojiArt span:nth-child(2n){transform:rotate(-5deg)}.emojiArt span:nth-child(3n){transform:rotate(4deg);background:#FFF3D8}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.emojiArt{order:-1;grid-template-columns:repeat(6,1fr);gap:6px}.emojiArt span{width:auto;height:48px;font-size:26px}}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 8px}
+.tab{border:2px solid #EAE7DA;background:linear-gradient(180deg,#fff,#FFF8EC);border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 5px 0 #E2D3BC;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.tab b{display:block;font-size:clamp(16px,3vw,20px);color:var(--green)}.tab span{font-size:12.5px;color:var(--mute);font-weight:700}
+.tab.on{border-color:#1B3B35;background:var(--green);box-shadow:0 2px 0 #14302B;transform:translateY(3px)}.tab.on b,.tab.on span{color:#fff}
+.pane{display:none}.pane.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px}
+.chip{border:1.5px solid #CDE6DE;background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;color:var(--green2)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tbtn{border:1.5px solid transparent;border-radius:999px;padding:11px 18px;font-weight:900;font-size:15px;min-height:46px;transition:transform .08s,box-shadow .08s}
+.tbtn.main{background:linear-gradient(180deg,#F09A5C,#DA753B);border-color:#C96A32;color:#fff;box-shadow:0 4px 0 #B5602D}
+.tbtn.alt{background:linear-gradient(180deg,#316E62,#254E47);border-color:#1B3B35;color:#fff;box-shadow:0 4px 0 #14302B}
+.tbtn.soft{background:linear-gradient(180deg,#fff,#FFF6E8);border-color:#E4D8BF;color:#8A5A23;box-shadow:0 4px 0 #E2D3BC}
+.tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.setup{background:#fff;border:1.5px solid #EDEAE0;border-radius:22px;padding:18px;box-shadow:0 6px 16px rgba(38,78,71,.05)}
+.setup h3{margin:0 0 4px;color:var(--green);font-size:18px}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14.5px;margin-top:10px}
+.sw{width:48px;height:28px;border:none;border-radius:99px;position:relative;background:#E4E5DD;padding:0}.sw.on{background:#278777}
+.sw i{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on i{left:24px}
+/* 圖鑑 */
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dc{border:2px solid #EAE2CF;background:linear-gradient(180deg,#fff,#FFFAF0);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:0 4px 0 #E8DCC4;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.dc:active{transform:translateY(3px);box-shadow:0 1px 0 #E8DCC4}
+.dc .em{font-size:40px;line-height:1.2}.dc .lo{font-weight:800;color:var(--green2);font-size:15px;margin-top:4px;word-break:break-word}
+.dc .zh{font-size:13px;color:var(--mute);font-weight:800;margin-top:2px}
+.dc.on{border-color:var(--orange);background:#FFF3E2;box-shadow:0 4px 0 #EBC59E}
+.dc .df{display:none;font-size:12.5px;color:#7A5A33;line-height:1.55;margin-top:6px;text-align:left;font-weight:600}.dc.open .df{display:block}
+/* 闖關 */
+.qz{display:none}.qz.on{display:block}.main.off{display:none}
+.qTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:#E2E6E0}.dots i.ok{background:var(--teal)}.dots i.ng{background:#E26D5A}.dots i.now{outline:3px solid var(--amber)}
+.qCard{background:linear-gradient(180deg,#fff,#FFFCF4);border:1px solid #E8E6D9;border-radius:24px;padding:22px;box-shadow:0 12px 30px rgba(38,78,71,.09);text-align:center}
+.big{width:110px;height:110px;border-radius:50%;font-size:46px;border:3px solid #C96A32;background:linear-gradient(180deg,#F09A5C,#DA753B);color:#fff;box-shadow:0 7px 0 #B5602D;transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(5px);box-shadow:0 2px 0 #B5602D}.big.on{animation:pulse .8s infinite alternate}
+@keyframes pulse{to{filter:brightness(1.12);transform:scale(1.05)}}
+.qLo{font-size:clamp(26px,6vw,40px);font-weight:900;color:var(--green);margin-top:14px;min-height:1.3em}
+.qAsk{font-size:15px;font-weight:800;color:var(--mute);margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media(max-width:620px){.opts{grid-template-columns:repeat(2,1fr)}}
+.opt{border:2px solid #E2D3BC;background:linear-gradient(180deg,#fff,#FFF6E8);border-radius:20px;padding:12px 6px;box-shadow:0 6px 0 #E2D3BC;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.opt .em{font-size:48px;line-height:1.15}.opt b{display:block;font-size:17px;margin-top:4px}
+.opt:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #E2D3BC}
+.opt.ok{background:#E2F4EE;border-color:var(--teal);box-shadow:0 2px 0 #2F7C70;transform:translateY(4px)}
+.opt.ng{background:#FDE7E2;border-color:#E26D5A;box-shadow:0 2px 0 #B84D3C;transform:translateY(4px)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:18px;border-radius:16px;padding:14px;text-align:left;line-height:1.7}.fb.on{display:block}.fb.ok{background:#E6F5F0}.fb.ng{background:#FFF3EC}
+.fb .df{font-size:15px;font-weight:700;color:#6A4A23}
+.res{text-align:center}.score{font-size:62px;font-weight:900;color:var(--orange2)}.stars{font-size:32px;letter-spacing:6px}
+.note{font-size:13px;color:var(--mute);line-height:1.7;margin-top:22px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px dashed #D9D6C6}
+.toast{position:fixed;left:50%;bottom:22px;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;transition:.25s;z-index:80}.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{max-width:1000px;margin:0 auto;padding:0 18px 30px;font-size:12.5px;color:#8A9692;line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+<header class="siteHead"><div class="siteHeadIn">
+ <a class="homeBtn" href="index.html">🏠 回首頁</a>
+ <div class="siteTitle">外來詞猜猜看<small>聽台語，猜猜看是啥物</small></div>
+ <span class="siteSpacer"></span>
+</div></header>
+
+<main class="wrap">
+<div class="main" id="mainView">
+ <div class="hero">
+  <div>
+   <span class="kicker">🎧 台語外來詞 87 个</span>
+   <div class="h1">外來詞猜猜看</div>
+   <p class="sub">「oo-tóo-bái」、「tha-khú-sih」、「pháng」……這寡台語對日語借來，阿公阿媽到今猶咧講。先聽聲，猜猜看是啥物，答了閣看伊原本的日語。</p>
+  </div>
+  <div class="emojiArt" aria-hidden="true"><span>🏍️</span><span>🍅</span><span>👔</span><span>🍞</span><span>🚕</span><span>🎸</span></div>
+ </div>
+
+ <div class="tabs">
+  <button class="tab on" data-p="play"><b>🎧 聽音猜猜看</b><span>10 題領通關碼</span></button>
+  <button class="tab" data-p="dex"><b>📖 外來詞圖鑑</b><span>揤一下聽發音</span></button>
+ </div>
+
+ <section class="pane on" id="p-play">
+  <div class="setup">
+   <h3>揀範圍</h3>
+   <div class="chips" id="qCats"></div>
+   <div class="toggle"><button class="sw on" id="swLo" aria-label="顯示台羅"><i></i></button><span>題目顯示台羅（關掉＝干焦聽聲，較有挑戰性）</span></div>
+   <div class="bar" style="margin-top:16px"><button class="tbtn main" id="go">🎧 開始猜猜看</button></div>
+  </div>
+ </section>
+
+ <section class="pane" id="p-dex">
+  <div class="chips" id="dCats"></div>
+  <div class="dex" id="dex"></div>
+ </section>
+
+ <div class="note">👩‍🏫 <b>老師使用小撇步</b>：投影「外來詞圖鑑」，揤卡片聽發音、看伊原本的日語，請學生講講看厝裡敢有人咧用。學生平板做「聽音猜猜看」，10 題答對 8 題以上有通關碼 GA，全對加 GZ。<br>🔊 音檔頭一擺揤的時陣需要一兩秒載入。</div>
+</div>
+
+<section class="qz" id="quiz">
+ <div class="bar"><button class="tbtn soft" id="qBack">← 轉去</button></div>
+ <div class="qTop"><b id="qTitle" style="color:var(--green)">🎧 聽音猜猜看</b><div class="dots" id="dots"></div></div>
+ <div class="qCard" id="qCard"></div>
+</section>
+<section class="qz" id="result">
+ <div class="qCard res">
+  <span class="kicker">🎧 外來詞猜猜看</span>
+  <div class="score" id="rScore"></div><div class="stars" id="rStars"></div>
+  <p class="sub" id="rMsg"></p>
+  <div class="bar" style="justify-content:center"><button class="tbtn alt" id="rRetry">🔁 閣挑戰一擺</button><button class="tbtn main" id="rBack">📖 看圖鑑</button></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ 台羅、解說與音檔：教育部《<a href="https://sutian.moe.edu.tw/zh-hant/huliok/" target="_blank" rel="noopener">臺灣台語常用詞辭典</a>》附錄「外來詞」，依 <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-ND 3.0 TW</a> 授權原文照錄。分類、華語短標與圖示：本站自編。<br>
+ 網站介面、功能與教學整合設計／製作：張鈺聆
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"w":[{"lo":"a̋i-sīr-khu-lìn-mù","zh":"冰淇淋","e":"🍦","c":"food","d":"冰淇淋。借自日語「アイスクリーム(aisukuriimu)」。","r":["g01.bin",0,13392]},{"lo":"bá-tah","zh":"奶油","e":"🧈","c":"food","d":"奶油。借自日語「バター(bataa)」。","r":["g01.bin",13392,6496]},{"lo":"há-muh","zh":"火腿","e":"🥓","c":"food","d":"洋火腿。借自日語「ハム(hamu)」。","r":["g01.bin",19888,6705]},{"lo":"khe-tsiap-puh","zh":"番茄醬","e":"🥫","c":"food","d":"番茄醬。借自日語「ケチャップ(kechappu)」。","r":["g01.bin",26593,7541]},{"lo":"la-mú-neh","zh":"彈珠汽水","e":"🥤","c":"food","d":"彈珠汽水。借自日語「ラムネ(ramune)」。","r":["g01.bin",34134,8377]},{"lo":"lê-bóng","zh":"檸檬","e":"🍋","c":"food","d":"檸檬。借自日語「レモン(remon)」。","r":["g01.bin",42511,9213]},{"lo":"li̋n-jín","zh":"紅蘿蔔","e":"🥕","c":"food","d":"紅蘿蔔。借自日語「人参（にんじん）(ninjin)」。","r":["g01.bin",51724,8377]},{"lo":"lìn-gòo","zh":"蘋果","e":"🍎","c":"food","d":"蘋果。借自日語「林檎（りんご）(ringo)」。","r":["g01.bin",60101,8795]},{"lo":"lòo-suh","zh":"里脊肉","e":"🥩","c":"food","d":"里脊肉。借自日語「ロース(roosu)」。","r":["g01.bin",68896,7541]},{"lo":"me-lóng","zh":"香瓜","e":"🍈","c":"food","d":"香瓜。借自日語「メロン(meron)」。","r":["g01.bin",76437,7959]},{"lo":"mí-sooh","zh":"味噌","e":"🥣","c":"food","d":"味噌。借自日語「味噌（みそ）(miso)」。","r":["g01.bin",84396,7750]},{"lo":"nóo-lih","zh":"海苔","e":"🍙","c":"food","d":"海苔。借自日語「海苔（のり）(nori)」。","r":["g01.bin",92146,6287]},{"lo":"oo-lián","zh":"黑輪","e":"🍢","c":"food","d":"黑輪。借自日語「お田（おでん）(oden)」。","r":["g01.bin",98433,9840]},{"lo":"pháng","zh":"麵包","e":"🥖","c":"food","d":"麵包。借自日語「パン(pan)」。","r":["g01.bin",108273,6287]},{"lo":"sio̍k-pháng","zh":"吐司","e":"🍞","c":"food","d":"吐司、白麵包。借自日語「食パン（しょくパン）(shokupan)」。","r":["g01.bin",114560,8377]},{"lo":"sa-sí-mih","zh":"生魚片","e":"🐟","c":"food","d":"生魚片。借自日語「刺身（さしみ）(sashimi)」。","r":["g01.bin",122937,9004]},{"lo":"sú-sih","zh":"壽司","e":"🍣","c":"food","d":"壽司。借自日語「寿司（すし）(sushi)」。","r":["g01.bin",131941,9004]},{"lo":"thak-khooh","zh":"章魚","e":"🐙","c":"food","d":"章魚。借自日語「蛸、章魚（たこ）(tako)」。","r":["g01.bin",140945,7332]},{"lo":"thia̋n-pú-lah","zh":"甜不辣","e":"🍤","c":"food","d":"甜不辣。借自日語「天麩羅（テンプラ）(tenpura)」。","r":["g01.bin",148277,10258]},{"lo":"thoo-má-tooh","zh":"番茄","e":"🍅","c":"food","d":"番茄、西紅柿。借自日語「トマト(tomato)」。","r":["g01.bin",158535,8586]},{"lo":"tsioo-kóo-lè-tòo","zh":"巧克力","e":"🍫","c":"food","d":"巧克力。借自日語「チョコレート(chokoreeto)」。","r":["g01.bin",167121,10049]},{"lo":"u-lóng","zh":"烏龍麵","e":"🍜","c":"food","d":"烏龍麵。借自日語「饂飩（うどん）(udon)」。","r":["g01.bin",177170,8586]},{"lo":"ha̋ng-góo","zh":"飯盒","e":"🍱","c":"food","d":"飯盒。借自日語「飯盒（はんごう）(hangoo)」。","r":["g01.bin",185756,9422]},{"lo":"biat-tooh","zh":"彈簧床","e":"🛏️","c":"life","d":"彈簧床。借自日語「ベット(betto)」。","r":["g01.bin",195178,9422]},{"lo":"gá-suh","zh":"瓦斯","e":"🔥","c":"life","d":"瓦斯。借自日語「ガス(gasu)」。","r":["g01.bin",204600,7541]},{"lo":"jiak-kuh","zh":"拉鍊","e":"🤐","c":"life","d":"拉鍊。借自日語「チャック(chakku)」。","r":["g01.bin",212141,7750]},{"lo":"jiàn-bà","zh":"夾克","e":"🧥","c":"life","d":"夾克。借自日語「ジャンパー(janpaa)」。","r":["g01.bin",219891,9631]},{"lo":"kha-báng","zh":"皮包","e":"👜","c":"life","d":"皮包、文件箱、手提包。借自日語「鞄（かばん）(kaban)」。","r":["g01.bin",229522,8586]},{"lo":"kha-mé-lah","zh":"相機","e":"📷","c":"life","d":"照相機、開麥拉。借自日語「カメラ(kamera)」。","r":["g01.bin",238108,7750]},{"lo":"kha-tián","zh":"窗簾","e":"🪟","c":"life","d":"窗簾。借自日語「カーテン(kaaten)」。","r":["g01.bin",245858,9840]},{"lo":"khit-teh","zh":"郵票","e":"📮","c":"life","d":"郵票。借自日語「切手（きって）(kitte)」。","r":["g02.bin",0,6914]},{"lo":"khok-puh","zh":"杯子","e":"🥛","c":"life","d":"杯子。借自日語「コップ(koppu)」。","r":["g02.bin",6914,6496]},{"lo":"la-jí-ooh","zh":"收音機","e":"📻","c":"life","d":"收音機。借自日語「ラジオ(rajio)」。","r":["g02.bin",13410,8586]},{"lo":"loo-lài-bà","zh":"螺絲起子","e":"🪛","c":"life","d":"螺絲起子。借自日語「ドライバー(doraibaa)」。","r":["g02.bin",21996,10049]},{"lo":"lóo-lí-á","zh":"橡膠拖鞋","e":"🩴","c":"life","d":"橡膠拖鞋。借自日語「草履（ぞうり）(zoori)」。","r":["g02.bin",32045,9840]},{"lo":"su-lit-pah","zh":"拖鞋","e":"🥿","c":"life","d":"拖鞋。借自日語「スリッパ(surippa)」。","r":["g02.bin",41885,9213]},{"lo":"mè-sì","zh":"名片","e":"📇","c":"life","d":"名片。借自日語「名刺（めいし）(meishi)」。","r":["g02.bin",51098,8377]},{"lo":"mi-sín","zh":"縫紉機","e":"🧵","c":"life","d":"縫紉機、裁縫車。借自日語「ミシン(mishin)」。","r":["g02.bin",59475,8795]},{"lo":"ne-kut-tái","zh":"領帶","e":"👔","c":"life","d":"領帶。借自日語「ネクタイ(nekutai)」。","r":["g02.bin",68270,9422]},{"lo":"oo-lín-gióo","zh":"洋娃娃","e":"🪆","c":"life","d":"洋娃娃、人偶。借自日語「お人形（おにんぎょう）(oningyoo)」。","r":["g02.bin",77692,9422]},{"lo":"sa-khú-lah","zh":"櫻花","e":"🌸","c":"life","d":"櫻花。借自日語「櫻（さくら）(sakura)」。","r":["g02.bin",87114,8168]},{"lo":"sài-sù","zh":"尺寸","e":"📏","c":"life","d":"尺寸。借自日語「サイズ(saizu)」。","r":["g02.bin",95282,9840]},{"lo":"se-bí-looh","zh":"西裝","e":"🤵","c":"life","d":"西裝。借自日語「背広（せびろ）(sebiro)」。","r":["g02.bin",105122,8795]},{"lo":"sia-sín","zh":"照片","e":"🖼️","c":"life","d":"照片。借自日語「寫真（しゃしん）(shashin)」。","r":["g02.bin",113917,8795]},{"lo":"siat-tsuh","zh":"襯衫","e":"👕","c":"life","d":"襯衫。借自日語「シャツ(shatsu)」。","r":["g02.bin",122712,10675]},{"lo":"sir-bé-lí-lái","zh":"溜滑梯","e":"🛝","c":"life","d":"溜滑梯。借自日語「滑り台（すベりだい）(suberidai)」。","r":["g02.bin",133387,12185]},{"lo":"tsiok-kih","zh":"剪刀","e":"✂️","c":"life","d":"剪刀。借自日語「チョッキ(chokki)」。","r":["g02.bin",145572,7332]},{"lo":"si̍p-pán-ná","zh":"板手","e":"🔧","c":"life","d":"板手。借自日語「スパナ(supana)」。","r":["g02.bin",152904,10675]},{"lo":"bi-tá-bín","zh":"維他命","e":"💊","c":"life","d":"維他命、維生素。借自日語「ビタミン(bitamin)」。","r":["g02.bin",163579,8377]},{"lo":"ba̋i-khín","zh":"細菌","e":"🦠","c":"life","d":"黴菌、細菌。借自日語「黴菌（ばいきん）(baikin)」。","r":["g02.bin",171956,8586]},{"lo":"hoo-té-luh","zh":"飯店","e":"🏨","c":"life","d":"飯店、旅社。借自日語「ホテル(hoteru)」。","r":["g02.bin",180542,7541]},{"lo":"hú-looh","zh":"洗澡","e":"🛁","c":"life","d":"浴桶、風呂、洗澡。借自日語「風呂（ふろ）(furo)」。","r":["g02.bin",188083,6496]},{"lo":"kha̋ng-páng","zh":"招牌","e":"🪧","c":"life","d":"看板、招牌。借自日語「看板（かんばん）(kanban)」。","r":["g02.bin",194579,8586]},{"lo":"kha̋n-jióo","zh":"結帳","e":"🧾","c":"life","d":"付款、算帳、結帳。借自日語「勘定（かんじょう）(kanjoo)」。","r":["g02.bin",203165,8795]},{"lo":"ba̍t-té-lih","zh":"電池","e":"🔋","c":"life","d":"蓄電池。借自日語「バッテリー(batterii)」。","r":["g02.bin",211960,7959]},{"lo":"bá-suh","zh":"巴士","e":"🚌","c":"car","d":"巴士、公共汽車。借自日語「バス(basu)」。","r":["g02.bin",219919,7332]},{"lo":"bòo-tòo","zh":"小船","e":"🚤","c":"car","d":"小船。借自日語「ボート(booto)」。","r":["g02.bin",227251,8586]},{"lo":"ga-sóo-lín","zh":"汽油","e":"⛽","c":"car","d":"汽油。借自日語「ガソリン(gasorin)」。","r":["g02.bin",235837,8377]},{"lo":"oo-tóo-bái","zh":"摩托車","e":"🏍️","c":"car","d":"摩托車、機車。借自日語「オートバイ(ootobai)」。","r":["g02.bin",244214,9631]},{"lo":"su-khù-tà","zh":"速可達","e":"🛵","c":"car","d":"速可達、50cc輕型機車。借自日語「スクーター(sukuutaa)」。","r":["g02.bin",253845,10467]},{"lo":"tha-khú-sih","zh":"計程車","e":"🚕","c":"car","d":"計程車。借自日語「タクシー(takushii)」。","r":["g03.bin",0,8377]},{"lo":"thoo-lá-khuh","zh":"卡車","e":"🚚","c":"car","d":"卡車。借自日語「トラック(torakku)」。","r":["g03.bin",8377,8377]},{"lo":"thài-ià","zh":"輪胎","e":"🛞","c":"car","d":"輪胎。借自日語「タイヤ(taiya)」。","r":["g03.bin",16754,16109]},{"lo":"bo̍k-sìn-gù","zh":"拳擊","e":"🥊","c":"play","d":"拳擊。借自日語「ボクシング(bokushingu)」。","r":["g03.bin",32863,10467]},{"lo":"gì-tà","zh":"吉他","e":"🎸","c":"play","d":"吉他。借自日語「ギター(gitaa)」。","r":["g03.bin",43330,7750]},{"lo":"goo-lú-huh","zh":"高爾夫球","e":"⛳","c":"play","d":"高爾夫球。借自日語「ゴルフ(gorufu)」。","r":["g03.bin",51080,8168]},{"lo":"bai-óo-lín","zh":"小提琴","e":"🎻","c":"play","d":"小提琴。借自日語「バイオリン(baiorin)」。","r":["g03.bin",59248,8377]},{"lo":"ma-lá-sóng","zh":"馬拉松","e":"🏃","c":"play","d":"馬拉松。借自日語「マラソン(marason)」。","r":["g03.bin",67625,9631]},{"lo":"phi̋n-phóng","zh":"乒乓球","e":"🏓","c":"play","d":"桌球、乒乓球。借自日語「ピンポン(pinpon)」。","r":["g03.bin",77256,8795]},{"lo":"the-ní-suh","zh":"網球","e":"🎾","c":"play","d":"網球。借自日語「テニス(tenisu)」。","r":["g03.bin",86051,9422]},{"lo":"bat-tah","zh":"球棒","e":"⚾","c":"play","d":"球棒。借自日語「バッター(battaa)」。","r":["g03.bin",95473,6914]},{"lo":"la-kiat-tooh","zh":"球拍","e":"🏸","c":"play","d":"球拍。借自日語「ラケット(raketto)」。","r":["g03.bin",102387,9004]},{"lo":"phi-á-nooh","zh":"鋼琴","e":"🎹","c":"play","d":"鋼琴。借自日語「ピアノ(piano)」。","r":["g03.bin",111391,8168]},{"lo":"mài-kù","zh":"麥克風","e":"🎤","c":"play","d":"麥克風。借自日語「マイク(maiku)」。","r":["g03.bin",119559,8168]},{"lo":"kha-lá-óo-khe","zh":"卡拉OK","e":"🎶","c":"play","d":"卡拉OK。借自日語「カラオケ(karaoke)」。","r":["g03.bin",127727,11302]},{"lo":"bàng-gà","zh":"漫畫","e":"📖","c":"play","d":"漫畫、動畫片、卡通。借自日語「漫画（まんが）(manga)」。","r":["g03.bin",139029,9004]},{"lo":"a̋i-sat-tsuh","zh":"打招呼","e":"👋","c":"ppl","d":"打招呼、問候。借自日語「挨拶（あいさつ）(aisatsu)」。","r":["g03.bin",148033,9004]},{"lo":"khà-sàng","zh":"媽媽","e":"👩","c":"ppl","d":"母親。借自日語「母さん（かあさん）(kaasan)」。","r":["g03.bin",157037,8168]},{"lo":"tòo-sàng","zh":"爸爸","e":"👨","c":"ppl","d":"多桑、父親。借自日語「父さん（とうさん）(toosan)」。","r":["g03.bin",165205,9840]},{"lo":"oo-bá-sáng","zh":"歐巴桑","e":"👵","c":"ppl","d":"對不特定年長女性的稱呼、歐巴桑。借自日語「おばさん(obasan)」。","r":["g03.bin",175045,9631]},{"lo":"oo-jí-sáng","zh":"歐吉桑","e":"👴","c":"ppl","d":"歐吉桑、對不特定年長男性的稱呼。借自日語「小父さん（おじさん）(ojisan)」。","r":["g03.bin",184676,10258]},{"lo":"la̋i-jiòo-bù","zh":"沒問題","e":"👌","c":"ppl","d":"安全、放心、沒問題。借自日語「大丈夫（だいじょうぶ）(daijoobu)」。","r":["g03.bin",194934,10467]},{"lo":"a̍t-sá-lih","zh":"阿莎力","e":"👍","c":"ppl","d":"乾脆、阿莎力。借自日語「あっさり(assari)」。","r":["g03.bin",205401,8795]},{"lo":"giāng","zh":"猜拳","e":"✊","c":"ppl","d":"猜拳。借自日語「じゃん拳（じゃんけん）(janken)」。","r":["g03.bin",214196,7541]},{"lo":"khi-móo-tsih","zh":"心情","e":"😊","c":"ppl","d":"情緒、奇檬子、心情。借自日語「氣持ち（きもち）(kimochi)」。","r":["g03.bin",221737,7959]},{"lo":"sa̋-bì-sù","zh":"優惠招待","e":"🎁","c":"ppl","d":"優惠、額外優待。借自日語「サービス(saabisu)」。","r":["g03.bin",229696,11720]},{"lo":"jió-toh","zh":"高級上等","e":"✨","c":"ppl","d":"上等、高級。借自日語「上等（じょうとう）(jootoo)」。","r":["g03.bin",241416,7750]}],"cats":[["food","🍱","食物"],["life","🏠","生活用品"],["car","🚗","交通"],["play","⚽","運動・音樂"],["ppl","👋","人佮講話"]]};
+const W = DATA.w, CATS = DATA.cats, BASE = 'audio/gua-lai-su/', QN = 10, PASS = 8;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t, ms){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'), ms||2200); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* 音檔包 */
+const packs = new Map(), urls = new Map(), player = new Audio();
+const getPack = n => { if (!packs.has(n)) packs.set(n, fetch(BASE + n).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { packs.delete(n); throw e; })); return packs.get(n); };
+async function play(w, btn){
+  try {
+    const k = w.r.join(':');
+    if (!urls.has(k)) { const slow = setTimeout(() => toast('🔊 音檔載入中……', 1400), 350); const buf = await getPack(w.r[0]); clearTimeout(slow); urls.set(k, URL.createObjectURL(new Blob([buf.slice(w.r[1], w.r[1] + w.r[2])], {type:'audio/mpeg'}))); }
+    if (btn) btn.classList.add('on');
+    player.onended = player.onerror = () => btn && btn.classList.remove('on');
+    player.src = urls.get(k); await player.play();
+  } catch (e) { if (btn) btn.classList.remove('on'); if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') toast('音檔載入失敗，請檢查網路'); }
+}
+
+/* 分類 chips */
+const catOpts = [['all','🌈','全部']].concat(CATS);
+let qCat = 'all', dCat = 'all', showLo = true;
+function chips(el, cur, set){
+  el.innerHTML = catOpts.map(c => `<button class="chip ${c[0]===cur?'on':''}" data-c="${c[0]}">${c[1]} ${c[2]}${c[0]==='all'?'':'（'+W.filter(w=>w.c===c[0]).length+'）'}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b => b.onclick = () => set(b.dataset.c));
+}
+function renderQCats(){ chips($('#qCats'), qCat, c => { qCat = c; renderQCats(); }); }
+$('#swLo').onclick = () => { showLo = !showLo; $('#swLo').classList.toggle('on', showLo); };
+
+/* 圖鑑 */
+function renderDex(){
+  chips($('#dCats'), dCat, c => { dCat = c; renderDex(); });
+  const L = W.filter(w => dCat === 'all' || w.c === dCat);
+  $('#dex').innerHTML = L.map(w => `<button class="dc" data-i="${W.indexOf(w)}"><div class="em">${w.e}</div><div class="lo tl">${esc(w.lo)}</div><div class="zh">${esc(w.zh)}</div><div class="df">${esc(w.d)}</div></button>`).join('');
+  $('#dex').querySelectorAll('.dc').forEach(b => b.onclick = () => { b.classList.toggle('open'); play(W[+b.dataset.i], b); });
+}
+
+/* 闖關 */
+let Q = null;
+function show(id){ $('#mainView').classList.toggle('off', id !== 'main'); ['quiz','result'].forEach(x => $('#' + x).classList.toggle('on', x === id)); window.scrollTo({top:0, behavior:'smooth'}); }
+function start(){
+  const pool = W.filter(w => qCat === 'all' || w.c === qCat);
+  Q = { items: shuffle(pool).slice(0, QN), i: 0, res: [] };
+  show('quiz'); ask();
+}
+function ask(){
+  const w = Q.items[Q.i];
+  // 選項：一半仝類（較難）、一半別類
+  const same = shuffle(W.filter(x => x !== w && x.c === w.c)).slice(0, 2);
+  const other = shuffle(W.filter(x => x !== w && !same.includes(x))).slice(0, 3 - same.length);
+  const opts = shuffle([w, ...same, ...other]);
+  $('#dots').innerHTML = Q.items.map((_,k)=>`<i class="${k<Q.res.length?(Q.res[k]?'ok':'ng'):''} ${k===Q.i?'now':''}"></i>`).join('');
+  $('#qCard').innerHTML = `<button class="big" id="say" aria-label="閣聽一擺">🔊</button>
+    <div class="qLo tl">${showLo ? esc(w.lo) : '？？？'}</div>
+    <div class="qAsk">第 ${Q.i+1} 題・這个台語詞是啥物？</div>
+    <div class="opts">${opts.map(o => `<button class="opt" data-k="${W.indexOf(o)}"><div class="em">${o.e}</div><b>${esc(o.zh)}</b></button>`).join('')}</div>
+    <div class="fb" id="fb"></div>`;
+  $('#say').onclick = () => play(w, $('#say'));
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b, w));
+  play(w, $('#say'));
+}
+function answer(btn, w){
+  const ok = W[+btn.dataset.k] === w;
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (W[+b.dataset.k] === w) b.classList.add('ok'); });
+  if (!ok) btn.classList.add('ng');
+  Q.res.push(ok);
+  if (!showLo) $('.qLo').textContent = w.lo;
+  const fb = $('#fb'); fb.className = 'fb on ' + (ok ? 'ok' : 'ng');
+  fb.innerHTML = `<b>${ok ? '✅ 猜著矣！' : '💡 答案是 ' + w.e + ' ' + esc(w.zh)}</b>
+    <div style="font-size:20px;font-weight:900;color:var(--green);margin-top:4px" class="tl">${esc(w.lo)}</div>
+    <div class="df">📖 ${esc(w.d)}</div>
+    <div class="bar"><button class="tbtn soft" id="again">🔊 閣聽一擺</button><button class="tbtn main" id="next">${Q.i < Q.items.length-1 ? '下一題 →' : '看結果 🏁'}</button></div>`;
+  $('#again').onclick = () => play(w);
+  $('#next').onclick = () => { player.pause(); if (++Q.i < Q.items.length) ask(); else finish(); };
+}
+function finish(){
+  const n = Q.res.filter(Boolean).length, T = Q.items.length;
+  $('#rScore').textContent = n + ' / ' + T;
+  $('#rStars').textContent = n===T ? '⭐⭐⭐' : n>=PASS ? '⭐⭐☆' : n>=T/2 ? '⭐☆☆' : '☆☆☆';
+  $('#rMsg').textContent = n===T ? '全對！你是外來詞達人 🎉' : n>=PASS ? '過關矣！去圖鑑看你猜毋著的詞。' : `答對 ${PASS} 題就有通關碼，先去圖鑑聽看覓，等咧閣來！`;
+  show('result');
+  if (n >= PASS && window.YJPass) { const det = '外來詞猜猜看　' + n + ' / ' + T; YJPass.award(n===T ? [['GA', det], ['GZ', det]] : 'GA', det); }
+}
+$('#go').onclick = start;
+$('#qBack').onclick = () => { player.pause(); show('main'); };
+$('#rRetry').onclick = start;
+$('#rBack').onclick = () => { show('main'); setTab('dex'); };
+function setTab(p){ document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); document.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + p)); }
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.p));
+renderQCats(); renderDex();
+if (location.hash === '#dex') setTab('dex');
+</script>
+</body>
+</html>

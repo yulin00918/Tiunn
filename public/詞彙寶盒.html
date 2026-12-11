@@ -235,7 +235,7 @@ function pool(){
     (!q || w.w.includes(q) || w.lo.toLowerCase().includes(q) || w.m.includes(q) || (w.s || '').includes(q)));
 }
 function renderLevels(){
-  $('#levels').innerHTML = [1,2,3].map(i => `<button class="lv ${i===lv?'on':''}" data-l="${i}"><b>${LV[i].ic} ${LV[i].n}</b><span>${WORDS.filter(w=>w.lv===i).length} 詞・📘 ${WORDS.filter(w=>w.lv===i&&w.tb.length).length}</span></button>`).join('');
+  $('#levels').innerHTML = [1,2,3].map(i => `<button class="lv ${i===lv?'on':''}" data-l="${i}"><b>${LV[i].ic} ${LV[i].n}</b><span>${WORDS.filter(w=>w.lv===i).length} 詞${(n=>n?`・📘 課本詞 ${n}`:'')(WORDS.filter(w=>w.lv===i&&w.tb.length).length)}</span></button>`).join('');
   document.querySelectorAll('.lv').forEach(b => b.onclick = () => { lv = +b.dataset.l; shown = PAGE; $('#q').value=''; render(); });
 }
 function renderTags(){

@@ -40,16 +40,23 @@
     if (!box) {
       var st = document.createElement('style');
       st.textContent =
-        '#yjBig{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;gap:6px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:.55;transition:opacity .2s}' +
-        '#yjBig:hover,#yjBig:focus-within{opacity:1}' +
+        '#yjBig{position:fixed;left:10px;bottom:10px;z-index:2147482000;display:flex;gap:6px;align-items:center;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:.6;transition:opacity .2s}' +
+        '#yjBig:hover,#yjBig:focus-within,#yjBig.open{opacity:1}' +
+        '#yjBig [data-a=t]{width:34px;height:34px;padding:0;font-size:16px;line-height:1}' +
+        '#yjBig:not(.open) [data-a=z],#yjBig:not(.open) [data-a=f]{display:none}' +
+        'body{padding-bottom:54px}' +
         '#yjBig button{font:inherit;font-size:13px;font-weight:800;border:1px solid rgba(37,78,71,.25);background:rgba(255,255,255,.92);color:#254E47;border-radius:999px;padding:6px 11px;cursor:pointer;box-shadow:0 3px 10px rgba(37,78,71,.12)}' +
         '#yjBig button:hover{background:#254E47;color:#fff}' +
         '@media print{#yjBig{display:none}}';
       document.head.appendChild(st);
       box = document.createElement('div'); box.id = 'yjBig'; box.className = 'no-emoji3d';
-      box.innerHTML = '<button type="button" data-a="z"></button><button type="button" data-a="f"></button>';
+      box.innerHTML = '<button type="button" data-a="t" title="畫面大小" aria-label="畫面大小">🖥️</button><button type="button" data-a="z"></button><button type="button" data-a="f"></button>';
+      var shut = null;
+      document.addEventListener('click', function (e) { if (box && !box.contains(e.target)) box.classList.remove('open'); });
       box.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
+        clearTimeout(shut); shut = setTimeout(function () { box.classList.remove('open'); }, 6000);
+        if (b.dataset.a === 't') { box.classList.toggle('open'); return; }
         if (b.dataset.a === 'z') { setMode(mode() === 'off' ? 'auto' : 'off'); apply(); }
         else {
           if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
@@ -59,9 +66,9 @@
       document.body.appendChild(box);
     }
     box.style.display = 'flex';
-    box.children[0].textContent = mode() === 'off' ? '🔍 放大畫面' : '🔍 原本大小';
-    box.children[0].title = mode() === 'off' ? '照螢幕闊度自動放大' : '恢復原本的大小';
-    box.children[1].textContent = document.fullscreenElement ? '⛶ 離開全螢幕' : '⛶ 全螢幕';
+    box.children[1].textContent = mode() === 'off' ? '🔍 放大畫面' : '🔍 原本大小';
+    box.children[1].title = mode() === 'off' ? '照螢幕闊度自動放大' : '恢復原本的大小';
+    box.children[2].textContent = document.fullscreenElement ? '⛶ 離開全螢幕' : '⛶ 全螢幕';
   }
 
   var t = null;

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>厝內親情叫予著｜鈺見台語</title>
+<meta name="description" content="厝內親情叫予著：用家族樹拼圖、稱謂圖鑑佮聽音挑戰，學會 24 个台語親屬稱呼，發音取自教育部《臺灣台語常用詞辭典》。">
+<meta name="author" content="張鈺聆">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<!-- 網站介面、功能與教學整合設計／製作：張鈺聆　Copyright © 張鈺聆. All rights reserved.
+     人物插圖：張鈺聆以 AI 工具生成；台語詞、台羅拼音與音檔：教育部《臺灣台語常用詞辭典》（CC BY-ND 3.0 TW）。 -->
+<style>
+:root{
+  --forest:#254E47; --cream:#FAF8F2; --paper:#FFFDF8; --orange:#E88B4A; --yellow:#F4C65D; --teal:#55A99C;
+  --ink:#263B37; --muted:#6A7771; --line:#E4E5DD; --ok:#3E9A6B; --bad:#D0563B;
+  --dad:#F6EEDD; --mom:#E3EFEA; --shadow:0 2px 10px rgba(37,78,71,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--paper);border-bottom:2px solid var(--line);flex:none}
+.logo{font-weight:900;font-size:21px;letter-spacing:1px;color:var(--forest);white-space:nowrap;cursor:pointer}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
+.home-link{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav button{padding:8px 14px;border-radius:999px;background:#EEF1EA;font-weight:700;font-size:15px;color:var(--forest)}
+nav button.on{background:var(--forest);color:#fff}
+.view{display:none;flex:1;min-height:0}
+.view.on{display:flex}
+
+/* 首頁 */
+#home{overflow:auto;align-items:center;justify-content:center;padding:20px}
+.home-wrap{display:flex;gap:34px;align-items:center;max-width:1000px;flex-wrap:wrap;justify-content:center}
+.home-wrap img{width:min(330px,78vw);border-radius:28px;box-shadow:var(--shadow);background:#fff}
+.home-txt{max-width:480px}
+.home-txt h1{font-size:30px;color:var(--forest);margin:0 0 10px;letter-spacing:2px}
+.home-txt h1 span{color:var(--orange)}
+.home-txt p{line-height:1.9;margin:0 0 18px;color:#4d5c58}
+.big-btns{display:grid;gap:12px}
+.big-btns button{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:var(--paper);box-shadow:var(--shadow);text-align:left;border:2px solid transparent;transition:.15s}
+.big-btns button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.big-btns .ic{font-size:30px}
+.big-btns b{display:block;font-size:18px;color:var(--forest)}
+.big-btns span{font-size:13px;color:var(--muted)}
+
+/* 牌卡（全部用程式畫） */
+.kc{container-type:inline-size;width:100%;aspect-ratio:3/4;background:#fff;border-radius:9%/7%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.18);border:2px solid var(--g,#55A99C)}
+.kc .ph{flex:none;aspect-ratio:1/1;background:var(--cream);overflow:hidden;width:100%}
+.kc .ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.kc .nm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--g,#55A99C);color:#fff;line-height:1.1;padding:2%}
+.kc .nm b{font-size:16cqw;font-weight:900;letter-spacing:.5px;white-space:nowrap}
+.kc .nm i{font-style:normal;font-size:9.5cqw;opacity:.95;white-space:nowrap;font-family:Georgia,"Times New Roman",serif}
+.kc.g0{--g:#8A6A4B}.kc.g1{--g:#254E47}.kc.g2{--g:#E88B4A}.kc.g3{--g:#55A99C}
+
+/* 家族樹 */
+#tree{flex-direction:column}
+.toolbar{display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap;background:#F4F3EC;border-bottom:1px solid var(--line);flex:none}
+.seg{display:inline-flex;background:#E4E8E0;border-radius:999px;padding:3px}
+.seg button{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--forest)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tbtn{padding:7px 12px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:14px;font-weight:700}
+.tbtn.on{background:var(--teal);color:#fff}
+.tbtn.primary{background:var(--orange);color:#fff}
+.stat{margin-left:auto;display:flex;gap:12px;font-size:14px;font-weight:700;color:var(--forest)}
+.stat span b{font-size:17px;color:var(--orange)}
+.board-scroll{flex:1;overflow:auto;position:relative;background:var(--cream);overscroll-behavior:contain}
+.board{position:relative;aspect-ratio:1500/950;margin:0 auto}
+.board svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.slot{position:absolute;border-radius:8%;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(255,255,255,.75);border:2px dashed #C9CFC6}
+.slot .lbl{font-size:max(9px,calc(var(--sw) * .17));font-weight:700;color:#8B9690;text-align:center;line-height:1.15;pointer-events:none;padding:2px}
+.slot .kc{pointer-events:none}
+.slot.filled{border:none;background:none}
+.slot.has{touch-action:none}
+.slot.ghost .kc{opacity:.4}
+.board.targeting .slot:not(.locked){outline:3px dashed rgba(232,139,74,.6);outline-offset:-2px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{outline-color:rgba(232,139,74,.15)}}
+.slot.sel{outline:4px solid var(--orange)!important;outline-offset:2px;animation:none!important}
+.slot.locked .kc{box-shadow:0 0 0 3px rgba(62,154,107,.55)}
+.slot.ok::after,.slot.bad::after{position:absolute;top:-10%;right:-14%;width:40%;aspect-ratio:1;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:calc(var(--sw)*.24);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.slot.ok::after{content:"✓";background:var(--ok)}
+.slot.bad::after{content:"✗";background:var(--bad)}
+.slot.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.slot.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.15)}}
+.me{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--forest);color:#fff;font-weight:900;box-shadow:0 0 0 6px rgba(244,198,93,.55);pointer-events:none}
+.me b{font-size:calc(var(--sw)*.34)}.me small{font-size:calc(var(--sw)*.12);opacity:.85}
+.side{position:absolute;font-weight:800;color:rgba(37,78,71,.45);font-size:calc(var(--sw)*.2);pointer-events:none}
+
+.tray{flex:none;background:var(--paper);border-top:2px solid var(--line);padding:6px 10px 8px}
+.tray-head{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.tray-head b{color:var(--forest)}
+.tray-list{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:14px 6px 6px;min-height:124px;align-items:flex-end;scrollbar-width:thin}
+.tcard{flex:none;width:76px;padding:0;border-radius:9px;transition:transform .12s;touch-action:pan-x}
+.tcard .kc{pointer-events:none}
+.tcard.sel{transform:translateY(-8px);outline:4px solid var(--orange);outline-offset:2px}
+.tray-empty{color:var(--muted);font-size:15px;padding:30px 10px}
+.drag-ghost{position:fixed;width:80px;pointer-events:none;z-index:99;transform:translate(-50%,-60%) rotate(-4deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+/* 圖鑑 */
+#gallery{overflow:auto;flex-direction:column;padding:14px 16px 60px}
+.gal-intro{font-size:14px;color:var(--muted);margin:0 0 6px}
+.gen h2{font-size:18px;color:var(--forest);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.gen h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.fcard{perspective:900px;aspect-ratio:3/4;padding:0;cursor:pointer}
+.fcard .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .in{transform:rotateY(180deg)}
+.fcard .fr,.fcard .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px}
+.fcard .bk{transform:rotateY(180deg);background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;gap:8px;box-shadow:var(--shadow)}
+.bubble{background:#fff;border-radius:12px;padding:8px;font-size:14px;font-weight:700;color:var(--ink);text-align:center;line-height:1.35;width:100%}
+.bk .tl{font-size:13px;color:#fff;text-align:center;line-height:1.5}
+.bk .tl b{font-size:17px}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--yellow);font-size:18px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+/* 聽音挑戰 */
+#quiz{overflow:auto;justify-content:center;padding:18px 18px 60px}
+.qwrap{width:100%;max-width:760px}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.prog{flex:1;min-width:120px;height:12px;background:#E4E8E0;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.qprompt{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:20px;text-align:center;margin-bottom:16px}
+.qprompt .q{font-size:15px;color:var(--muted);margin-bottom:8px}
+.qprompt .mean{font-size:28px;font-weight:900;color:var(--forest)}
+.qprompt .sub{font-size:15px;color:var(--muted);margin-top:4px}
+.bigspk{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;background:var(--orange);color:#fff;font-size:20px;font-weight:900;box-shadow:0 3px 0 #B5652E}
+.bigspk:active{transform:translateY(2px);box-shadow:0 1px 0 #B5652E}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:560px){.opts{grid-template-columns:repeat(2,1fr);max-width:340px;margin:0 auto}}
+.opt{padding:0;border-radius:12px;position:relative;transition:transform .12s}
+.opt:hover{transform:translateY(-3px)}
+.opt.ok{outline:5px solid var(--ok);outline-offset:2px}
+.opt.bad{outline:5px solid var(--bad);outline-offset:2px;opacity:.75}
+.opt .kc.hide .nm b{display:none}
+.opt .tag{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.qfoot{display:flex;justify-content:center;margin-top:26px;min-height:50px}
+.result{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:28px;text-align:center}
+.result .score{font-size:56px;font-weight:900;color:var(--orange)}
+.stars{font-size:34px;letter-spacing:4px}
+
+.modal{position:fixed;inset:0;background:rgba(20,35,30,.5);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal.on{display:flex}
+.mbox{background:var(--paper);border-radius:22px;padding:26px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mbox h3{margin:0 0 6px;font-size:24px;color:var(--forest)}
+.mbox p{margin:6px 0;line-height:1.7}
+.mbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:150;opacity:0;transition:opacity .2s;pointer-events:none;font-size:15px;max-width:90vw;text-align:center}
+.toast.on{opacity:.94}
+.credit{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}
+.credit a{color:inherit}
+@media (max-width:700px){#trayTip{display:none}.home-txt h1{font-size:24px}.logo{font-size:17px}.logo small,.home-link{display:none}nav button{padding:7px 10px;font-size:14px}.stat{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo" onclick="go('home')">厝內親情叫予著<small>Tshù-lāi tshin-tsiânn kiò hōo tio̍h</small></div>
+  <a class="home-link" href="index.html">← 鈺見台語</a>
+  <nav>
+    <button data-v="tree" onclick="go('tree')">🌳 家族樹</button>
+    <button data-v="gallery" onclick="go('gallery')">🃏 稱謂圖鑑</button>
+    <button data-v="quiz" onclick="go('quiz')">👂 聽音挑戰</button>
+  </nav>
+</header>
+
+<section class="view on" id="home">
+  <div class="home-wrap">
+    <img src="kin/cover.webp" alt="阿公、阿媽、阿爸、阿母做伙的插畫">
+    <div class="home-txt">
+      <h1>厝內親情<span>叫予著</span></h1>
+      <p>過年過節，親情圍做伙，你攏叫會出來無？<br>從阿公、阿媽到表兄弟、叔伯兄弟，24 个台語稱呼，一个一个學起來！</p>
+      <div class="big-btns">
+        <button onclick="go('tree')"><span class="ic">🌳</span><div><b>家族樹</b><span>把 24 張稱謂牌卡放到家族樹正確的位置</span></div></button>
+        <button onclick="go('gallery')"><span class="ic">🃏</span><div><b>稱謂圖鑑</b><span>翻牌看華語意思，點喇叭聽台語發音</span></div></button>
+        <button onclick="go('quiz')"><span class="ic">👂</span><div><b>聽音挑戰</b><span>聽發音或看意思，選出正確的牌卡</span></div></button>
+      </div>
+      <div class="credit">台語詞、台羅拼音與發音取自教育部《<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">臺灣台語常用詞辭典</a>》（<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-ND 3.0 TW</a>）。</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="tree">
+  <div class="toolbar">
+    <div class="seg" id="modeSeg">
+      <button data-m="instant" class="on">練習模式</button>
+      <button data-m="free">挑戰模式</button>
+    </div>
+    <button class="tbtn on" id="hintBtn">💬 華語提示</button>
+    <button class="tbtn" id="ansBtn">👀 偷看解答</button>
+    <button class="tbtn primary" id="checkBtn" style="display:none">✅ 對答案</button>
+    <button class="tbtn" id="resetBtn">↺ 重來</button>
+    <button class="tbtn" id="zoomOut" aria-label="縮小">－</button>
+    <button class="tbtn" id="zoomIn" aria-label="放大">＋</button>
+    <div class="stat"><span>已放對 <b id="stOk">0</b>/24</span><span>失誤 <b id="stMiss">0</b></span><span>⏱ <b id="stTime">0:00</b></span></div>
+  </div>
+  <div class="board-scroll" id="boardScroll"><div class="board" id="board"></div></div>
+  <div class="tray">
+    <div class="tray-head"><b>🃏 牌卡</b><span id="trayTip">點一張牌卡（或往上拖曳），再點家族樹上的位置</span><span style="margin-left:auto">剩 <b id="trayCount">24</b> 張</span></div>
+    <div class="tray-list" id="tray"></div>
+  </div>
+</section>
+
+<section class="view" id="gallery"></section>
+<section class="view" id="quiz"><div class="qwrap" id="qwrap"></div></section>
+</div>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUIZ_LEN = 10, QUIZ_PASS = 8;
+
+/* ===== 稱謂資料（台語、拼音、發音：教育部《臺灣台語常用詞辭典》） ===== */
+// id, 台語漢字, 台羅, 華語意思, 短提示, 輩分(0祖 1父母 2平 3晚)
+const KINDS = [
+ ['akong','阿公','a-kong','祖父，爸爸的爸爸','爺爺',0],
+ ['ama','阿媽','a-má','祖母，爸爸的媽媽','奶奶',0],
+ ['guakong','外公','guā-kong','外祖父，媽媽的爸爸','外公',0],
+ ['guama','外媽','guā-má','外祖母，媽媽的媽媽','外婆',0],
+ ['apah','阿爸','a-pah','爸爸、父親','爸爸',1],
+ ['abu','阿母','a-bú','媽媽、母親','媽媽',1],
+ ['apeh','阿伯','a-peh','伯父，爸爸的哥哥','伯父',1],
+ ['am','阿姆','a-ḿ','伯母，伯父的太太','伯母',1],
+ ['atsik','阿叔','a-tsik','叔叔，爸爸的弟弟','叔叔',1],
+ ['atsim','阿嬸','a-tsím','嬸嬸，叔叔的太太','嬸嬸',1],
+ ['akoo','阿姑','a-koo','姑姑，爸爸的姊妹','姑姑',1],
+ ['aku','阿舅','a-kū','舅舅，媽媽的兄弟','舅舅',1],
+ ['akim','阿妗','a-kīm','舅媽，舅舅的太太','舅媽',1],
+ ['ai','阿姨','a-î','阿姨，媽媽的姊妹','阿姨',1],
+ ['ahiann','阿兄','a-hiann','哥哥','哥哥',2],
+ ['aso','阿嫂','a-só','嫂嫂，哥哥的太太','嫂嫂',2],
+ ['atsi','阿姊','a-tsí','姊姊','姊姊',2],
+ ['tsihu','姊夫','tsí-hu','姊夫，姊姊的先生','姊夫',2],
+ ['sioti','小弟','sió-tī','弟弟','弟弟',2],
+ ['siomue','小妹','sió-muē','妹妹','妹妹',2],
+ ['tpahiann','叔伯兄弟','tsik-peh-hiann-tī','堂兄弟：伯父、叔叔的兒子','堂兄弟',2],
+ ['piauhiann','表兄弟','piáu-hiann-tī','表兄弟：舅舅、阿姨、姑姑的兒子','表兄弟',2],
+ ['hausenn','後生','hāu-senn','兒子','兒子',3],
+ ['tsabookiann','查某囝','tsa-bóo-kiánn','女兒','女兒',3],
+].map(([id,hj,tl,zh,short,gen])=>({id,hj,tl,zh,short,gen}));
+const KIND = Object.fromEntries(KINDS.map(k=>[k.id,k]));
+const GENS = ['祖輩','父母輩','平輩（我這一輩）','晚輩'];
+
+/* ===== 家族樹盤面（自己設計的排法） ===== */
+const BW=1500, BH=950, SW=112, SH=150, R=[40,280,530,770];
+const POS = { // 中心 x, 列
+ akong:[350,0], ama:[470,0], guakong:[1025,0], guama:[1145,0],
+ apeh:[70,1], am:[190,1], atsik:[330,1], atsim:[450,1], akoo:[600,1], apah:[750,1], abu:[870,1], ai:[1010,1], aku:[1300,1], akim:[1420,1],
+ tpahiann:[130,2], aso:[420,2], ahiann:[540,2], atsi:[680,2], tsihu:[800,2], sioti:[1080,2], siomue:[1200,2], piauhiann:[1360,2],
+ hausenn:[880,3], tsabookiann:[1000,3],
+};
+const ME=[940,2];
+const SLOTS = KINDS.map(k=>({k:k.id, x:POS[k.id][0]-SW/2, y:R[POS[k.id][1]], w:SW, h:SH, cx:POS[k.id][0], row:POS[k.id][1]}));
+const COUPLES=[['akong','ama'],['guakong','guama'],['apeh','am'],['atsik','atsim'],['apah','abu'],['aku','akim'],['aso','ahiann'],['atsi','tsihu']];
+const FAMILIES=[ // [父母(一對或一人), 囝]
+ [['akong','ama'],['apeh','atsik','akoo','apah']],
+ [['guakong','guama'],['abu','ai','aku']],
+ [['apeh','am'],['tpahiann']],
+ [['aku','akim'],['piauhiann']],
+ [['apah','abu'],['ahiann','atsi','ME','sioti','siomue']],
+ [['ME'],['hausenn','tsabookiann']],
+];
+function cxOf(id){ return id==='ME'?ME[0]:POS[id][0]; }
+function rowOf(id){ return id==='ME'?ME[1]:POS[id][1]; }
+function boardSVG(){
+  let s=`<svg class="bg" viewBox="0 0 ${BW} ${BH}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+   <rect x="0" y="0" width="810" height="${BH}" fill="#F6EEDD"/><rect x="810" y="0" width="${BW-810}" height="${BH}" fill="#E3EFEA"/>
+   <g fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+  const coupleY=r=>R[r]+SH+16;
+  COUPLES.forEach(([a,b])=>{
+    const r=rowOf(a), y0=R[r]+SH, y1=coupleY(r);
+    s+=`<path d="M${cxOf(a)} ${y0} V${y1} H${cxOf(b)} V${y0}" stroke="#E88B4A" stroke-width="5"/>`;
+  });
+  FAMILIES.forEach(([par,kids])=>{
+    const r=rowOf(par[0]);
+    const px= par.length===2 ? (cxOf(par[0])+cxOf(par[1]))/2 : cxOf(par[0]);
+    const py= par.length===2 ? coupleY(r) : (par[0]==='ME'? R[r]+SH*0.5+SW*0.45 : R[r]+SH);
+    const kr=rowOf(kids[0]), barY=R[kr]-26;
+    const xs=kids.map(cxOf), lo=Math.min(px,...xs), hi=Math.max(px,...xs);
+    s+=`<path d="M${px} ${py} V${barY}" stroke="#55A99C" stroke-width="5"/><path d="M${lo} ${barY} H${hi}" stroke="#55A99C" stroke-width="5"/>`;
+    kids.forEach(k=>{ const ty = k==='ME' ? R[kr]+SH*0.5-SW*0.45 : R[kr]; s+=`<path d="M${cxOf(k)} ${barY} V${ty}" stroke="#55A99C" stroke-width="5"/>`; });
+  });
+  s+='</g></svg>';
+  return s;
+}
+
+function cardHTML(id,extra=''){
+  const k=KIND[id];
+  return `<div class="kc g${k.gen} ${extra}"><div class="ph"><img src="kin/img/${id}.webp" alt="" loading="lazy"></div><div class="nm"><b>${k.hj}</b><i>${k.tl}</i></div></div>`;
+}
+
+/* ===== 聲音 ===== */
+const player = new Audio();
+function playKind(id){ try{ player.pause(); player.src=`kin/audio/${id}.mp3`; player.currentTime=0; player.play().catch(()=>{});}catch(e){} }
+let actx;
+function beep(ok){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = ok?[660,880]:[220,180];
+    notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;
+      const t=actx.currentTime+i*.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.18:.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+      o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.18);});
+  }catch(e){}
+}
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+let toastT;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600);}
+function modal(html){document.getElementById('mbox').innerHTML=html;document.getElementById('modal').classList.add('on');}
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+function award(acts,det){ try{ if(window.YJPass) window.YJPass.award(acts,det); }catch(e){} }
+
+function go(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='tree') fitZoom(false);
+  if(v==='quiz' && !Q.started) quizMenu();
+}
+
+/* ======================= 家族樹 ======================= */
+const T = { mode:'instant', hint:true, ghost:false, slots:Array(SLOTS.length).fill(null), locked:Array(SLOTS.length).fill(false),
+  marks:Array(SLOTS.length).fill(''), tray:[], sel:null, miss:0, t0:0, timer:null, zoom:1, done:false };
+const boardEl=document.getElementById('board'), scrollEl=document.getElementById('boardScroll'), trayEl=document.getElementById('tray');
+
+function buildBoard(){
+  boardEl.innerHTML=boardSVG()+
+    `<div class="side" style="left:1%;top:1.2%">爸爸這爿</div><div class="side" style="right:1%;top:1.2%">媽媽這爿</div>`+
+    `<div class="me" style="left:${(ME[0]-SW*.45)/BW*100}%;top:${(R[2]+SH*.5-SW*.45)/BH*100}%;width:${SW*.9/BW*100}%;height:${SW*.9/BH*100}%"><b>我</b><small>guá</small></div>`;
+  SLOTS.forEach((s,i)=>{
+    const b=document.createElement('button'); b.className='slot'; b.dataset.i=i;
+    Object.assign(b.style,{left:s.x/BW*100+'%',top:s.y/BH*100+'%',width:s.w/BW*100+'%',height:s.h/BH*100+'%'});
+    b.addEventListener('click',()=>{ if(Date.now()<suppressUntil) return; tapSlot(i); });
+    b.addEventListener('pointerdown',e=>startPress(e,{from:i}));
+    boardEl.appendChild(b);
+  });
+}
+const slotEls=()=>[...boardEl.querySelectorAll('.slot')];
+function resetTree(){
+  T.slots.fill(null); T.locked.fill(false); T.marks.fill(''); T.tray=shuffle(KINDS.map(k=>k.id)); T.sel=null; T.miss=0; T.t0=0; T.done=false;
+  clearInterval(T.timer); T.timer=null; document.getElementById('stTime').textContent='0:00';
+  renderTree();
+}
+function startTimer(){ if(T.t0) return; T.t0=Date.now(); T.timer=setInterval(tick,1000); }
+function tick(){ const s=Math.floor((Date.now()-T.t0)/1000); document.getElementById('stTime').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`; }
+function correctCount(){ return T.slots.reduce((n,c,i)=>n+(c&&c===SLOTS[i].k?1:0),0); }
+
+function renderTree(){
+  slotEls().forEach((b,i)=>{
+    const c=T.slots[i], s=SLOTS[i];
+    b.className='slot'+(c?' filled':'')+(c&&!T.locked[i]?' has':'')+(T.locked[i]?' locked':'')+(T.marks[i]?' '+T.marks[i]:'')+(T.sel&&T.sel.from===i?' sel':'');
+    if(c) b.innerHTML=cardHTML(c);
+    else if(T.ghost){ b.classList.add('ghost'); b.innerHTML=cardHTML(s.k); }
+    else b.innerHTML = T.hint?`<span class="lbl">${KIND[s.k].short}</span>`:'';
+  });
+  boardEl.classList.toggle('targeting',!!T.sel);
+  trayEl.innerHTML = T.tray.length ? '' : '<div class="tray-empty">牌卡攏放上去矣！'+(T.mode==='free'?'按「✅ 對答案」看看結果。':'')+'</div>';
+  T.tray.forEach(c=>{
+    const b=document.createElement('button'); b.className='tcard'+(T.sel&&T.sel.card===c&&T.sel.from==='tray'?' sel':''); b.dataset.c=c;
+    b.innerHTML=cardHTML(c);
+    b.addEventListener('click',()=>{ if(Date.now()<suppressUntil) return; tapTray(c); });
+    b.addEventListener('pointerdown',e=>startPress(e,{from:'tray',card:c}));
+    trayEl.appendChild(b);
+  });
+  document.getElementById('trayCount').textContent=T.tray.length;
+  document.getElementById('stOk').textContent = T.mode==='instant'? T.locked.filter(Boolean).length : (T.marks.some(m=>m)?correctCount():'?');
+  document.getElementById('stMiss').textContent=T.miss;
+  document.getElementById('checkBtn').style.display = T.mode==='free'?'':'none';
+}
+function tapTray(c){
+  if(T.done) return;
+  if(T.sel && T.sel.from==='tray' && T.sel.card===c){ T.sel=null; }
+  else if(T.sel && T.sel.from!=='tray'){ returnToTray(T.sel.from); T.sel=null; }
+  else { T.sel={from:'tray',card:c}; playKind(c); }
+  renderTree();
+}
+function returnToTray(i){ const c=T.slots[i]; if(!c) return; T.slots[i]=null; T.marks[i]=''; T.tray.unshift(c); }
+function tapSlot(i){
+  if(T.done) return;
+  const sel=T.sel;
+  if(!sel){
+    if(T.slots[i]){
+      const k=T.slots[i]; playKind(k);
+      if(T.locked[i]) toast(`${KIND[k].hj}（${KIND[k].tl}）：${KIND[k].short}`);
+      else { T.sel={from:i,card:k}; renderTree(); }
+    } else toast('先選一張牌卡，再點這個位置');
+    return;
+  }
+  if(sel.from===i){ T.sel=null; renderTree(); return; }
+  if(T.locked[i]){ toast('這格已經答對囉！'); return; }
+  placeCard(sel,i);
+}
+function placeCard(sel,i){
+  const c=sel.card, el=slotEls()[i];
+  startTimer();
+  if(T.mode==='instant'){
+    if(c===SLOTS[i].k){
+      if(sel.from==='tray') T.tray=T.tray.filter(x=>x!==c); else T.slots[sel.from]=null;
+      T.slots[i]=c; T.locked[i]=true; T.sel=null; renderTree();
+      slotEls()[i].classList.add('pop'); beep(true); setTimeout(()=>playKind(c),250);
+      if(T.locked.every(Boolean)) finishTree();
+    } else {
+      T.miss++; T.sel=null; renderTree(); beep(false);
+      const e2=slotEls()[i]; e2.classList.remove('shake'); void e2.offsetWidth; e2.classList.add('shake');
+      toast('閣想看覓～這張毋是囥遮');
+    }
+    return;
+  }
+  const prev=T.slots[i];
+  if(sel.from==='tray'){ T.tray=T.tray.filter(x=>x!==c); if(prev) T.tray.unshift(prev); }
+  else { T.slots[sel.from]=prev; T.marks[sel.from]=''; }
+  T.slots[i]=c; T.marks[i]=''; T.sel=null; renderTree(); slotEls()[i].classList.add('pop');
+}
+function checkTree(){
+  let ok=0, filled=0;
+  T.slots.forEach((c,i)=>{ if(!c){T.marks[i]='';return;} filled++; const r=c===SLOTS[i].k; T.marks[i]=r?'ok':'bad'; if(r)ok++; });
+  const wrong=filled-ok; T.miss+=wrong;
+  renderTree(); beep(wrong===0);
+  if(ok===SLOTS.length) finishTree();
+  else toast(`放對 ${ok} 張，放錯 ${wrong} 張${T.tray.length?`，閣有 ${T.tray.length} 張無放`:''}`);
+}
+function finishTree(){
+  T.done=true; clearInterval(T.timer);
+  const s=Math.floor((Date.now()-(T.t0||Date.now()))/1000);
+  setTimeout(()=>{
+    modal(`<div style="font-size:52px">🎉</div><h3>家族樹完成！</h3>
+    <p>24 張親情稱謂攏放著矣<br>用時 <b>${s/60|0} 分 ${s%60} 秒</b>・失誤 <b>${T.miss}</b> 擺</p>
+    <div class="mbtns"><button class="tbtn" onclick="closeModal()">看我的家族樹</button><button class="tbtn primary" onclick="closeModal();resetTree()">閣玩一擺</button></div>`);
+    award('QA', `${s/60|0}分${s%60}秒・失誤${T.miss}`);
+  },600);
+}
+
+/* 拖曳 */
+let press=null, suppressUntil=0, ghostEl=null, autoScroll=null;
+function startPress(e,info){
+  if(T.done) return;
+  if(info.from!=='tray'){ const c=T.slots[info.from]; if(!c||T.locked[info.from]) return; info.card=c; }
+  press={...info,x:e.clientX,y:e.clientY,id:e.pointerId,drag:false};
+}
+window.addEventListener('pointermove',e=>{
+  if(!press||e.pointerId!==press.id) return;
+  const dx=e.clientX-press.x, dy=e.clientY-press.y;
+  if(!press.drag){
+    const far = press.from==='tray' ? (Math.abs(dy)>12 && Math.abs(dy)>Math.abs(dx)) : Math.hypot(dx,dy)>10;
+    if(!far) return;
+    press.drag=true; T.sel={from:press.from,card:press.card}; renderTree();
+    ghostEl=document.createElement('div'); ghostEl.className='drag-ghost'; ghostEl.innerHTML=cardHTML(press.card); document.body.appendChild(ghostEl);
+  }
+  e.preventDefault();
+  ghostEl.style.left=e.clientX+'px'; ghostEl.style.top=e.clientY+'px';
+  const r=scrollEl.getBoundingClientRect(), m=50; let vx=0,vy=0;
+  if(e.clientX<r.left+m)vx=-14; else if(e.clientX>r.right-m)vx=14;
+  if(e.clientY>r.top && e.clientY<r.top+m)vy=-14; else if(e.clientY<r.bottom && e.clientY>r.bottom-m)vy=14;
+  clearInterval(autoScroll); if(vx||vy) autoScroll=setInterval(()=>scrollEl.scrollBy(vx,vy),30);
+},{passive:false});
+function endPress(e,cancel){
+  if(!press||e.pointerId!==press.id) return;
+  clearInterval(autoScroll);
+  if(press.drag){
+    suppressUntil=Date.now()+400;
+    ghostEl&&ghostEl.remove(); ghostEl=null;
+    const el=cancel?null:document.elementFromPoint(e.clientX,e.clientY);
+    const slot=el&&el.closest('.slot'), inTray=el&&el.closest('.tray');
+    if(slot) tapSlot(+slot.dataset.i);
+    else if(inTray && press.from!=='tray'){ returnToTray(press.from); T.sel=null; renderTree(); }
+    else { T.sel=null; renderTree(); }
+  }
+  press=null;
+}
+window.addEventListener('pointerup',e=>endPress(e,false));
+window.addEventListener('pointercancel',e=>endPress(e,true));
+boardEl.addEventListener('touchmove',e=>{ if(press&&press.drag) e.preventDefault(); },{passive:false});
+trayEl.addEventListener('touchmove',e=>{ if(press&&press.drag) e.preventDefault(); },{passive:false});
+
+/* 縮放 */
+function applyZoom(){ boardEl.style.width=(T.zoom*100)+'%'; const sw=scrollEl.clientWidth*T.zoom*SW/BW; boardEl.style.setProperty('--sw',sw+'px'); }
+function fitZoom(force){
+  if(!force && T.zoomSet) return;
+  const w=scrollEl.clientWidth||window.innerWidth; const sw=w*SW/BW;
+  T.zoom=Math.max(1,Math.min(3,70/sw)); T.zoomSet=true; applyZoom();
+  requestAnimationFrame(()=>{ scrollEl.scrollLeft=(scrollEl.scrollWidth-scrollEl.clientWidth)*0.55; scrollEl.scrollTop=(scrollEl.scrollHeight-scrollEl.clientHeight)*0.3; });
+}
+function zoomBy(f){
+  const cx=(scrollEl.scrollLeft+scrollEl.clientWidth/2)/scrollEl.scrollWidth, cy=(scrollEl.scrollTop+scrollEl.clientHeight/2)/scrollEl.scrollHeight;
+  T.zoom=Math.max(1,Math.min(4,T.zoom*f)); applyZoom();
+  scrollEl.scrollLeft=cx*scrollEl.scrollWidth-scrollEl.clientWidth/2; scrollEl.scrollTop=cy*scrollEl.scrollHeight-scrollEl.clientHeight/2;
+}
+window.addEventListener('resize',applyZoom);
+document.getElementById('zoomIn').onclick=()=>zoomBy(1.25);
+document.getElementById('zoomOut').onclick=()=>zoomBy(0.8);
+document.getElementById('hintBtn').onclick=e=>{T.hint=!T.hint;e.currentTarget.classList.toggle('on',T.hint);renderTree();};
+document.getElementById('ansBtn').onclick=e=>{T.ghost=!T.ghost;e.currentTarget.classList.toggle('on',T.ghost);renderTree();};
+document.getElementById('checkBtn').onclick=checkTree;
+document.getElementById('resetBtn').onclick=()=>{
+  modal(`<h3>欲重來無？</h3><p>盤面上的牌卡會全部收倒轉來。</p><div class="mbtns"><button class="tbtn" onclick="closeModal()">取消</button><button class="tbtn primary" onclick="closeModal();resetTree()">重來</button></div>`);
+};
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.m===T.mode) return;
+  T.mode=b.dataset.m; document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  resetTree();
+  toast(T.mode==='instant'?'練習模式：放毋著會隨提醒':'挑戰模式：全部放好才按「對答案」');
+});
+
+/* ======================= 稱謂圖鑑 ======================= */
+function buildGallery(){
+  const g=document.getElementById('gallery');
+  let h='<p class="gal-intro">點牌卡翻面看華語意思，點 🔊 聽台語發音。</p>';
+  GENS.forEach((name,gi)=>{
+    h+=`<div class="gen"><h2>${name}</h2><div class="grid">`;
+    KINDS.filter(k=>k.gen===gi).forEach(k=>{
+      h+=`<div class="fcard" data-k="${k.id}" role="button" tabindex="0"><div class="in">
+        <div class="fr">${cardHTML(k.id)}</div>
+        <div class="bk"><div class="bubble">${k.zh}</div>
+          <div class="tl"><b>${k.hj}</b><br>${k.tl}</div>
+          <button class="spk" data-k="${k.id}" aria-label="播放發音">🔊</button></div>
+      </div></div>`;
+    });
+    h+='</div></div>';
+  });
+  g.innerHTML=h;
+  g.addEventListener('click',e=>{
+    const sp=e.target.closest('.spk'); if(sp){ e.stopPropagation(); playKind(sp.dataset.k); return; }
+    const c=e.target.closest('.fcard'); if(!c) return;
+    c.classList.toggle('flip'); if(c.classList.contains('flip')) playKind(c.dataset.k);
+  });
+}
+
+/* ======================= 聽音挑戰 ======================= */
+const Q={started:false,type:'listen',list:[],i:0,score:0,answered:false,opts:[]};
+function quizMenu(){
+  Q.started=false;
+  document.getElementById('qwrap').innerHTML=`
+   <div class="result"><div style="font-size:46px">👂</div><h2 style="margin:6px 0 4px;color:var(--forest)">聽音挑戰</h2>
+   <p style="color:var(--muted);margin:0 0 18px">一輪 ${QUIZ_LEN} 題，答對 ${QUIZ_PASS} 題以上就有通關碼！</p>
+   <div class="big-btns" style="max-width:420px;margin:0 auto">
+     <button onclick="startQuiz('listen')"><span class="ic">🔊</span><div><b>聽發音揀牌卡</b><span>聽台語發音，選出正確的稱謂</span></div></button>
+     <button onclick="startQuiz('meaning')"><span class="ic">💬</span><div><b>看意思揀拼音</b><span>看華語意思，選出正確的台羅拼音（無顯示漢字）</span></div></button>
+   </div></div>`;
+}
+function startQuiz(type){ Q.started=true; Q.type=type; Q.i=0; Q.score=0; Q.list=shuffle(KINDS).slice(0,QUIZ_LEN); showQ(); }
+function showQ(){
+  const k=Q.list[Q.i]; Q.answered=false;
+  let pool=shuffle(KINDS.filter(x=>x.id!==k.id&&x.gen===k.gen));
+  if(pool.length<3) pool=pool.concat(shuffle(KINDS.filter(x=>x.id!==k.id&&x.gen!==k.gen)));
+  Q.opts=shuffle([k,...pool.slice(0,3)]);
+  const prompt = Q.type==='listen'
+    ? `<div class="q">第 ${Q.i+1} 題：聽看覓，這是啥人？</div><button class="bigspk" onclick="playKind('${k.id}')">🔊 閣聽一擺</button>`
+    : `<div class="q">第 ${Q.i+1} 題：台語按怎講？選出正確的拼音</div><div class="mean">${k.short}</div><div class="sub">${k.zh}</div>`;
+  document.getElementById('qwrap').innerHTML=`
+    <div class="qhead"><button class="tbtn" onclick="quizMenu()">← 換題型</button><div class="prog"><i style="width:${Q.i/QUIZ_LEN*100}%"></i></div><b>⭐ ${Q.score}</b></div>
+    <div class="qprompt">${prompt}</div>
+    <div class="opts">${Q.opts.map((o,j)=>`<button class="opt" data-j="${j}">${cardHTML(o.id, Q.type==='meaning'?'hide':'')}</button>`).join('')}</div>
+    <div class="qfoot" id="qfoot"></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+  if(Q.type==='listen') setTimeout(()=>playKind(k.id),250);
+}
+function answer(j){
+  if(Q.answered) return; Q.answered=true;
+  const k=Q.list[Q.i], pick=Q.opts[j], ok=pick.id===k.id, btns=document.querySelectorAll('.opt');
+  btns.forEach((b,x)=>{ const o=Q.opts[x];
+    const tag=Q.type==='meaning'?o.hj:o.short;
+    if(o.id===k.id){ b.classList.add('ok'); b.insertAdjacentHTML('beforeend',`<span class="tag">${tag}</span>`); }
+    else if(x===j){ b.classList.add('bad'); b.insertAdjacentHTML('beforeend',`<span class="tag">${tag}</span>`); }
+  });
+  if(ok){ Q.score++; beep(true); } else beep(false);
+  setTimeout(()=>playKind(k.id), 300);
+  const last=Q.i===QUIZ_LEN-1;
+  document.getElementById('qfoot').innerHTML=`<button class="bigspk" onclick="${last?'endQuiz()':'Q.i++;showQ()'}">${last?'看結果 🏁':'下一題 ➜'}</button>`;
+}
+function endQuiz(){
+  const s=Q.score, pass=s>=QUIZ_PASS, stars=s>=10?3:s>=QUIZ_PASS?2:s>=5?1:0;
+  document.getElementById('qwrap').innerHTML=`<div class="result">
+    <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div class="score">${s} / ${QUIZ_LEN}</div>
+    <p>${pass?'誠厲害！親情攏叫甲著著！':'閣加油！去「稱謂圖鑑」聽看覓才閣來挑戰。'}</p>
+    <div class="mbtns"><button class="tbtn" onclick="quizMenu()">換題型</button><button class="tbtn primary" onclick="startQuiz('${Q.type}')">閣挑戰一擺</button></div></div>`;
+  if(pass) award(s===QUIZ_LEN?[['QB',`${s}/${QUIZ_LEN}`],['QZ',`${s}/${QUIZ_LEN}`]]:'QB', `${s}/${QUIZ_LEN}`);
+}
+
+/* init */
+buildBoard(); resetTree(); buildGallery();
+document.getElementById('modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+</script>
+</body>
+</html>

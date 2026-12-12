@@ -47,13 +47,12 @@ nav button.on{background:var(--forest);color:#fff}
 .big-btns span{font-size:13px;color:var(--muted)}
 
 /* 牌卡（全部用程式畫） */
-.kc{container-type:inline-size;width:100%;aspect-ratio:3/4;background:#fff;border-radius:9%/7%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.18);border:2px solid var(--g,#55A99C)}
+.kc{container-type:inline-size;width:100%;aspect-ratio:3/4;background:#fff;border-radius:9%/7%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(37,78,71,.16);border:1.5px solid #E2DED2}
 .kc .ph{flex:none;aspect-ratio:1/1;background:var(--cream);overflow:hidden;width:100%}
 .kc .ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.kc .nm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--g,#55A99C);color:#fff;line-height:1.1;padding:2%}
+.kc .nm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--forest);line-height:1.15;padding:2%;border-top:1px solid #EEEBE2}
 .kc .nm b{font-size:16cqw;font-weight:900;letter-spacing:.5px;white-space:nowrap}
-.kc .nm i{font-style:normal;font-size:9.5cqw;opacity:.95;white-space:nowrap;font-family:Georgia,"Times New Roman",serif}
-.kc.g0{--g:#8A6A4B}.kc.g1{--g:#254E47}.kc.g2{--g:#E88B4A}.kc.g3{--g:#55A99C}
+.kc .nm i{font-style:normal;font-size:9.5cqw;color:#8A6A4B;white-space:nowrap;font-family:Georgia,"Times New Roman",serif}
 
 /* 家族樹 */
 #tree{flex-direction:column}
@@ -66,11 +65,11 @@ nav button.on{background:var(--forest);color:#fff}
 .tbtn.primary{background:var(--orange);color:#fff}
 .stat{margin-left:auto;display:flex;gap:12px;font-size:14px;font-weight:700;color:var(--forest)}
 .stat span b{font-size:17px;color:var(--orange)}
-.board-scroll{flex:1;overflow:auto;position:relative;background:var(--cream);overscroll-behavior:contain}
+.board-scroll{flex:1;overflow:auto;position:relative;background:#FBF9F3;overscroll-behavior:contain}
 .board{position:relative;aspect-ratio:1500/950;margin:0 auto}
 .board svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.slot{position:absolute;border-radius:8%;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(255,255,255,.75);border:2px dashed #C9CFC6}
-.slot .lbl{font-size:max(9px,calc(var(--sw) * .17));font-weight:700;color:#8B9690;text-align:center;line-height:1.15;pointer-events:none;padding:2px}
+.slot{position:absolute;border-radius:8%;display:flex;align-items:center;justify-content:center;padding:0;background:#fff;border:1.5px dashed #D3D6CC}
+.slot .lbl{font-size:max(9px,calc(var(--sw) * .17));font-weight:700;color:#A3ABA5;text-align:center;line-height:1.15;pointer-events:none;padding:2px}
 .slot .kc{pointer-events:none}
 .slot.filled{border:none;background:none}
 .slot.has{touch-action:none}
@@ -86,9 +85,9 @@ nav button.on{background:var(--forest);color:#fff}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .slot.pop{animation:pop .45s}
 @keyframes pop{40%{transform:scale(1.15)}}
-.me{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--forest);color:#fff;font-weight:900;box-shadow:0 0 0 6px rgba(244,198,93,.55);pointer-events:none}
+.me{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--forest);color:#fff;font-weight:900;box-shadow:0 0 0 5px #F4E3B5;pointer-events:none}
 .me b{font-size:calc(var(--sw)*.34)}.me small{font-size:calc(var(--sw)*.12);opacity:.85}
-.side{position:absolute;font-weight:800;color:rgba(37,78,71,.45);font-size:calc(var(--sw)*.2);pointer-events:none}
+.side{position:absolute;font-weight:700;color:#B4AE9C;letter-spacing:2px;font-size:calc(var(--sw)*.2);pointer-events:none}
 
 .tray{flex:none;background:var(--paper);border-top:2px solid var(--line);padding:6px 10px 8px}
 .tray-head{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
@@ -110,7 +109,7 @@ nav button.on{background:var(--forest);color:#fff}
 .fcard .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fcard.flip .in{transform:rotateY(180deg)}
 .fcard .fr,.fcard .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px}
-.fcard .bk{transform:rotateY(180deg);background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;gap:8px;box-shadow:var(--shadow)}
+.fcard .bk{transform:rotateY(180deg);background:var(--forest);border-radius:9%/7%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px;gap:8px;box-shadow:var(--shadow)}
 .bubble{background:#fff;border-radius:12px;padding:8px;font-size:14px;font-weight:700;color:var(--ink);text-align:center;line-height:1.35;width:100%}
 .bk .tl{font-size:13px;color:#fff;text-align:center;line-height:1.5}
 .bk .tl b{font-size:17px}
@@ -267,12 +266,12 @@ function cxOf(id){ return id==='ME'?ME[0]:POS[id][0]; }
 function rowOf(id){ return id==='ME'?ME[1]:POS[id][1]; }
 function boardSVG(){
   let s=`<svg class="bg" viewBox="0 0 ${BW} ${BH}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-   <rect x="0" y="0" width="810" height="${BH}" fill="#F6EEDD"/><rect x="810" y="0" width="${BW-810}" height="${BH}" fill="#E3EFEA"/>
+   <rect x="0" y="0" width="${BW}" height="${BH}" fill="#FBF9F3"/><line x1="810" y1="10" x2="810" y2="250" stroke="#E6E1D3" stroke-width="2" stroke-dasharray="6 8"/>
    <g fill="none" stroke-linecap="round" stroke-linejoin="round">`;
   const coupleY=r=>R[r]+SH+16;
   COUPLES.forEach(([a,b])=>{
     const r=rowOf(a), y0=R[r]+SH, y1=coupleY(r);
-    s+=`<path d="M${cxOf(a)} ${y0} V${y1} H${cxOf(b)} V${y0}" stroke="#E88B4A" stroke-width="5"/>`;
+    s+=`<path d="M${cxOf(a)} ${y0} V${y1} H${cxOf(b)} V${y0}" stroke="#E3B48F" stroke-width="3"/>`;
   });
   FAMILIES.forEach(([par,kids])=>{
     const r=rowOf(par[0]);
@@ -280,8 +279,8 @@ function boardSVG(){
     const py= par.length===2 ? coupleY(r) : (par[0]==='ME'? R[r]+SH*0.5+SW*0.45 : R[r]+SH);
     const kr=rowOf(kids[0]), barY=R[kr]-26;
     const xs=kids.map(cxOf), lo=Math.min(px,...xs), hi=Math.max(px,...xs);
-    s+=`<path d="M${px} ${py} V${barY}" stroke="#55A99C" stroke-width="5"/><path d="M${lo} ${barY} H${hi}" stroke="#55A99C" stroke-width="5"/>`;
-    kids.forEach(k=>{ const ty = k==='ME' ? R[kr]+SH*0.5-SW*0.45 : R[kr]; s+=`<path d="M${cxOf(k)} ${barY} V${ty}" stroke="#55A99C" stroke-width="5"/>`; });
+    s+=`<path d="M${px} ${py} V${barY}" stroke="#B9CEC6" stroke-width="3"/><path d="M${lo} ${barY} H${hi}" stroke="#B9CEC6" stroke-width="3"/>`;
+    kids.forEach(k=>{ const ty = k==='ME' ? R[kr]+SH*0.5-SW*0.45 : R[kr]; s+=`<path d="M${cxOf(k)} ${barY} V${ty}" stroke="#B9CEC6" stroke-width="3"/>`; });
   });
   s+='</g></svg>';
   return s;

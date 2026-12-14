@@ -306,8 +306,9 @@ function startGame(){
 
 /* ================= 車站 ================= */
 function taskDone(sid){return !!G.stamps[sid]}
+let spokenAt=null;
 function stationView(){
-  const s=ST[G.at];playList([stSrc(s.id)]);
+  const s=ST[G.at];if(spokenAt!==G.at){spokenAt=G.at;playList([stSrc(s.id)])}
   const prev=STATIONS[s.i-1],next=STATIONS[s.i+1],done=taskDone(s.id);
   const commsHere=G.comms.filter(c=>c.st&&c.st.includes(s.id)&&!c.done);
   view(`<div class="scene"><img class="bg" src="train/img/platform.webp" alt="${s.zh}站月台">

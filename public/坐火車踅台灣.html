@@ -16,8 +16,9 @@
 html,body{margin:0;min-height:100%}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px}
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
-.tl{font-family:Georgia,"Times New Roman",serif;color:#8A6A4B}
+.tl{font-family:"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;color:#8A6A4B}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--forest);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header .home-btn{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;white-space:nowrap}header .home-btn:hover{background:rgba(255,255,255,.15)}
 header .logo{font-weight:900;font-size:19px;letter-spacing:1px;cursor:pointer;white-space:nowrap}
 header .logo small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:0}
 header .stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -152,7 +153,7 @@ h2{font-size:21px}
 .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .board-name{position:absolute;left:48.3%;top:32%;width:13.7%;height:17.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--forest);line-height:1.05}
 .board-name b{font-size:4.2cqw;font-weight:900;letter-spacing:.5cqw}
-.board-name i{font-style:normal;font-size:1.5cqw;font-family:Georgia,serif;color:#8A6A4B}
+.board-name i{font-style:normal;font-size:1.5cqw;font-family:"Segoe UI","Noto Sans",Arial,sans-serif;color:#8A6A4B}
 .scene .spk-on{position:absolute;right:2%;bottom:6%}
 .cabin{position:relative;width:100%;aspect-ratio:3/1;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#9BD0E6}
 .cabin .scn{position:absolute;inset:0 0 30% 0;background:url(train/img/scenery.webp) repeat-x 0 60%/auto 100%;animation:pan2 linear infinite;animation-duration:26s;animation-play-state:paused}
@@ -177,6 +178,7 @@ footer a{color:inherit}
 </head>
 <body>
 <header>
+  <a class="home-btn" href="index.html" title="回鈺見台語首頁">← 首頁</a>
   <div class="logo" onclick="goHome()">坐火車踅台灣<small>Tsē hué-tshia se̍h Tâi-uân</small></div>
   <div class="stats" id="hstats"></div>
 </header>
@@ -285,7 +287,7 @@ function goHome(){
   if(G.started&&G.at)return stationView();
   setup={from:setup.from,level:setup.level||G.level,mode:setup.mode||G.mode};
   view(`<div class="hero"><img src="train/img/cover.webp" alt="" onerror="this.remove()"><div class="ttl"><h1>坐火車<span>踅台灣</span></h1><div class="muted">台語鐵道探索之旅・西部幹線 10 站</div></div></div>
-  <div class="proto">🧪 這是可玩原型：圖片用圖示佔位、自錄語音先用文字顯示；站名佮名產已經是教育部辭典的真人發音。</div>
+  <div class="proto">🧪 試玩版：旁白語音錄製中，暫時用文字顯示；站名佮名產是教育部辭典的真人發音。</div>
   <div class="card"><h2>① 你欲對佗一站出發？</h2><div class="grid g5">${STATIONS.map(s=>`<button class="stbtn${setup.from===s.id?' on':''}" onclick="setup.from='${s.id}';goHome()">${s.zh}<small class="tl">${s.tl}</small></button>`).join('')}</div></div>
   <div class="card"><h2>② 揀難度</h2><div class="grid g2">${Object.entries(LEVELS).map(([k,v])=>`<button class="opt${setup.level===k?' on':''}" onclick="setup.level='${k}';goHome()"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
    <p class="muted">難度隨時會當佇護照內底切換。</p></div>

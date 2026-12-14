@@ -984,7 +984,7 @@ function miniWorld(c){const k=c.theme,th=T[k],st=ts(c,k),nx=nextInfo(c,k);
  <div class="bar"><i style="width:${nx.pct}%"></i></div>
  <p class="small" style="margin:8px 0 0">${nx.done?SI('trophy')+' 12 項內容全部解鎖！':`下一個：<b>${preview(k,nx.m)}</b><br><span class="muted">還差 ${EN(th)} ${nx.left}（約全班 ${(nx.left/Math.max(1,c.students.length)).toFixed(1)} 次任務）</span>`}</p></div>`}
 /* ================= 通關碼打卡（鈺見台語活動） ================= */
-const PASS_ACTS={TL:'🎵 台羅練功房',TA:'🎧 聽聲辨拼音 Lv.3',TB:'🎧 聽聲辨拼音 Lv.6',TS:'🎧 聽聲辨拼音 Lv.9',DK:'🧩 台語組句任務',HY:'🕵️ 形音義挑戰',TZ:'⭐ 台語挑戰區',TM:'🎵 台羅練功房・20 個',TN:'🎵 台羅練功房・30 個',DL:'🧩 台語組句任務・10 句',HZ:'🕵️ 形音義挑戰・90%',KX:'🔎 課文解碼站・100%',SE:'🎼 台語聲調大挑戰・第一關',LH:'🥋 聽聲練功坊・90%',PL:'🧱 排句仔・進階',ZA:'⭐ 台語挑戰區・完成 1 个',ZB:'⭐ 台語挑戰區・完成 3 个',ZC:'⭐ 台語挑戰區・完成 6 个',ZD:'🚀 台語挑戰區・進階',ZE:'🔥 台語挑戰區・BOSS',KW:'🔎 課文解碼站',SD:'🎼 台語聲調大挑戰・第二關',LG:'🥋 聽聲練功坊',PK:'🧱 排句仔・入門',HK:'💬 生活會話館',HM:'💬 生活會話館・全對',SY:'📜 俗語寶庫・猜意思',SZ:'📜 俗語寶庫・全對',CA:'🌱 詞彙寶盒・初級',CB:'🌿 詞彙寶盒・中級',CC:'🌳 詞彙寶盒・高級',CZ:'📦 詞彙寶盒・全對',JA:'🧩 句型工作坊・闖關',JZ:'🧩 句型工作坊・全對',GA:'🎧 外來詞猜猜看・闖關',GZ:'🎧 外來詞猜猜看・全對',QA:'🌳 厝內親情叫予著・家族樹',QB:'👂 厝內親情叫予著・聽音挑戰',QZ:'🌳 厝內親情叫予著・全對',EA:'💞 心情鬥陣行・看面色',EZ:'💞 心情鬥陣行・全對',EB:'🚦 心情鬥陣行・情緒調節師',EC:'💬 心情鬥陣行・溝通高手',ED:'🤔 心情鬥陣行・智慧選擇家'};
+const PASS_ACTS={TL:'🎵 台羅練功房',TA:'🎧 聽聲辨拼音 Lv.3',TB:'🎧 聽聲辨拼音 Lv.6',TS:'🎧 聽聲辨拼音 Lv.9',DK:'🧩 台語組句任務',HY:'🕵️ 形音義挑戰',TZ:'⭐ 台語挑戰區',TM:'🎵 台羅練功房・20 個',TN:'🎵 台羅練功房・30 個',DL:'🧩 台語組句任務・10 句',HZ:'🕵️ 形音義挑戰・90%',KX:'🔎 課文解碼站・100%',SE:'🎼 台語聲調大挑戰・第一關',LH:'🥋 聽聲練功坊・90%',PL:'🧱 排句仔・進階',ZA:'⭐ 台語挑戰區・完成 1 个',ZB:'⭐ 台語挑戰區・完成 3 个',ZC:'⭐ 台語挑戰區・完成 6 个',ZD:'🚀 台語挑戰區・進階',ZE:'🔥 台語挑戰區・BOSS',KW:'🔎 課文解碼站',SD:'🎼 台語聲調大挑戰・第二關',LG:'🥋 聽聲練功坊',PK:'🧱 排句仔・入門',HK:'💬 生活會話館',HM:'💬 生活會話館・全對',SY:'📜 俗語寶庫・猜意思',SZ:'📜 俗語寶庫・全對',CA:'🌱 詞彙寶盒・初級',CB:'🌿 詞彙寶盒・中級',CC:'🌳 詞彙寶盒・高級',CZ:'📦 詞彙寶盒・全對',JA:'🧩 句型工作坊・闖關',JZ:'🧩 句型工作坊・全對',GA:'🎧 外來詞猜猜看・闖關',GZ:'🎧 外來詞猜猜看・全對',RA:'🚂 坐火車踅台灣・初級旅人',RB:'🚂 坐火車踅台灣・進階旅人',RZ:'🚂 坐火車踅台灣・鐵道達人',QA:'🌳 厝內親情叫予著・家族樹',QB:'👂 厝內親情叫予著・聽音挑戰',QZ:'🌳 厝內親情叫予著・全對',EA:'💞 心情鬥陣行・看面色',EZ:'💞 心情鬥陣行・全對',EB:'🚦 心情鬥陣行・情緒調節師',EC:'💬 心情鬥陣行・溝通高手',ED:'🤔 心情鬥陣行・智慧選擇家'};
 const PABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 function pFnv(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
 function pChk(act,seat2,day){let h=pFnv(act+'|'+seat2+'|'+day+'|yjtg-pass-v1'),s='';for(let i=0;i<4;i++){s+=PABC[h%32];h=Math.floor(h/32)}return s}
@@ -994,8 +994,8 @@ function passTask(c,act){let t=c.tasks.find(x=>x.pass===act);if(!t){t={id:uid(),
 function passEntry(){modal(`<h2>🎫 通關碼打卡</h2><p class="small muted" style="line-height:1.7;margin:4px 0 10px">學生完成鈺見台語的活動會得著通關碼（例：<b>TS07-K3M2</b>）。<br>一擺會使貼濟濟組，用空格抑換行隔開；嘛會使對表單回覆試算表<b>規片複製貼過來</b>（系統干焦抓通關碼）。<br>⚠️ 試算表愛先用「班級」篩選，干焦貼這班的資料。七工內的通關碼攏有效，仝一組碼袂當重複使用。<br>系統會自動建立對應的任務（教師管理內底會使改星星數）。</p><textarea id="pcIn" rows="6" style="width:100%;box-sizing:border-box;font-size:18px;font-family:Consolas,'Courier New',monospace;padding:10px;border-radius:12px;border:2px solid #cfd8d5" placeholder="TS07-K3M2&#10;HY12-8PQA"></textarea>`,passApply,'送出打卡');setTimeout(()=>{const x=$('#pcIn');x&&x.focus()},60)}
 function passProcess(c,toks){
  c.passUsed=c.passUsed||{};const cut=pYmd(new Date(Date.now()-14*864e5));Object.keys(c.passUsed).forEach(k=>{if(c.passUsed[k]<cut)delete c.passUsed[k]});
- const ok={},bad=[],dup=[],noSeat=[],seen=new Set();
- toks.forEach(tok=>{const m=tok.match(/^([A-Z]{2})(\d{2})-?([2-9A-HJ-NP-Z]{4})$/);if(!m||!PASS_ACTS[m[1]]){bad.push(tok);return}
+ const ok={},bad=[],dup=[],noSeat=[],unk=[],seen=new Set();
+ toks.forEach(tok=>{const m=tok.match(/^([A-Z]{2})(\d{2})-?([2-9A-HJ-NP-Z]{4})$/);if(!m){bad.push(tok);return}if(!PASS_ACTS[m[1]]){unk.push(tok);return}
   const code=m[1]+m[2]+'-'+m[3],day=passVerify(m[1],m[2],m[3]);if(!day){bad.push(tok);return}
   if(c.passUsed[code]||seen.has(code)){dup.push(code);return}
   const st=c.students.find(x=>Number(x.seat)===parseInt(m[2],10));if(!st){noSeat.push(code);return}
@@ -1004,13 +1004,14 @@ function passProcess(c,toks){
  Object.entries(ok).forEach(([act,list])=>{const t=passTask(c,act);let rest=list.slice();
   while(rest.length){const ids=new Set(),next=[];rest.forEach(x=>ids.has(x.id)?next.push(x):ids.add(x.id));sel.task=t.id;sel.seats=new Set(ids);doCheck();rest=next}
   list.forEach(x=>{c.passUsed[x.code]=x.day;done.push({...x,task:t})});lines.push(`<li>${esc(t.name)}：${list.map(x=>x.seat).sort((a,b)=>a-b).join('、')} 號（${list.length} 組）</li>`)});
- save();render();return{done,lines,bad,dup,noSeat}}
+ save();render();return{done,lines,bad,dup,noSeat,unk}}
 function passApply(){const c=cls(),raw=(($('#pcIn')||{}).value||'').toUpperCase();let toks=raw.match(/[A-Z]{2}\d{2}-?[2-9A-HJ-NP-Z]{4}(?![0-9A-Z])/g)||[];if(!toks.length)toks=raw.split(/[\s,，、;；]+/).filter(Boolean);if(!toks.length)return;
  const r=passProcess(c,toks),okN=r.done.length;
  let h=`<h2>🎫 通關碼打卡結果</h2><p style="margin:6px 0">✅ 成功 <b>${okN}</b> 組</p>`+(r.lines.length?`<ul style="margin:4px 0 10px;line-height:1.8">${r.lines.join('')}</ul>`:'');
  if(r.dup.length)h+=`<p class="small" style="margin:6px 0">♻️ 已經用過：${r.dup.map(esc).join('、')}</p>`;
  if(r.noSeat.length)h+=`<p class="small" style="margin:6px 0">🪑 這班無這个座號：${r.noSeat.map(esc).join('、')}</p>`;
  if(r.bad.length)h+=`<p class="small" style="margin:6px 0;color:#b0453a">❌ 通關碼毋著抑超過七工：${r.bad.map(esc).join('、')}</p>`;
+ if(r.unk.length)h+=`<p class="small" style="margin:6px 0;color:#b0453a">🆕 這版班級養成樂園袂認得這个活動代號（請更新網頁檔案）：${r.unk.map(esc).join('、')}</p>`;
  setTimeout(()=>modal(h,null,'好'),okN?400:0)}
 /* ---------- 學生自助打卡（全螢幕） ---------- */
 let kioskHist=[];

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坐火車踅台灣｜鈺見台語</title>
+<meta name="description" content="坐火車踅台灣：台語鐵道探索之旅。聽台語列車廣播決定佇佗一站落車，買各地名產、集車站印章，學會台灣地名佮名產的台語講法。">
+<meta name="author" content="張鈺聆">
+<meta name="robots" content="noindex"><!-- 原型階段暫不收錄，正式上線時移除 -->
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<!-- 網站介面、功能與教學整合設計／製作：張鈺聆　Copyright © 張鈺聆. All rights reserved.
+     站名、名產台語與音檔：教育部《臺灣台語常用詞辭典》（CC BY-ND 3.0 TW），原檔播放、未改作。 -->
+<style>
+:root{--forest:#254E47;--cream:#FAF8F2;--orange:#E88B4A;--gold:#F4C65D;--teal:#55A99C;--ink:#263B37;--muted:#6A7771;--line:#E4E1D6;--ok:#3E9A6B;--bad:#D0563B;--paper:#FFFDF8;--shadow:0 2px 10px rgba(37,78,71,.13)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+.tl{font-family:"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;color:#8A6A4B}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--forest);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header .home-btn{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;white-space:nowrap}header .home-btn:hover{background:rgba(255,255,255,.15)}
+header .logo{font-weight:900;font-size:19px;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+header .logo small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:0}
+header .stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill b{color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+.card{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+h1,h2,h3{margin:0 0 10px;color:var(--forest)}
+h2{font-size:21px}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14);font-weight:800;min-height:48px}
+.btn.primary{background:var(--orange);color:#fff;box-shadow:0 3px 0 #B5652E}
+.btn.green{background:var(--forest);color:#fff;box-shadow:0 3px 0 #163530}
+.btn.ghost{background:#EEF1EA;box-shadow:none;color:var(--forest)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:640px){.g5{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;background:#EEF1EA;color:var(--forest);font-size:13px;font-weight:700}
+.tag.warn{background:#FCEBD9;color:#A8551E}
+.spk{width:44px;height:44px;border-radius:50%;background:var(--gold);font-size:20px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2);flex:none}
+.rec{background:#fff;border:2px dashed #E3C9A9;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700}
+.rec small{display:block;font-weight:500;color:#A8551E;font-size:12px}
+
+/* 首頁 */
+.hero{position:relative;border-radius:24px;overflow:hidden;min-height:230px;background:linear-gradient(160deg,#BFE3DA,#F7E7C6 70%);display:flex;align-items:flex-end;padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ttl{position:relative;background:rgba(255,253,248,.92);border-radius:18px;padding:14px 18px}
+.hero h1{font-size:30px;margin:0}
+.hero h1 span{color:var(--orange)}
+.stbtn{padding:12px 6px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:800;text-align:center}
+.stbtn.on{background:var(--forest);color:#fff}
+.stbtn small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.opt{padding:12px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);text-align:left;border:2px solid transparent}
+.opt.on{border-color:var(--orange);background:#FFF6EC}
+.opt b{display:block;color:var(--forest)}
+.opt span{font-size:13px;color:var(--muted)}
+
+/* 車站 */
+.station{text-align:center;padding:26px 16px;background:linear-gradient(180deg,#DDEFEA,#FAF8F2);position:relative;overflow:hidden}
+.station .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.sign{position:relative;display:inline-block;background:#fff;border:5px solid var(--forest);border-radius:14px;padding:10px 30px 12px;box-shadow:0 4px 0 rgba(37,78,71,.25)}
+.sign .zh{font-size:44px;font-weight:900;letter-spacing:8px;color:var(--forest);line-height:1.1}
+.sign .tl{font-size:20px}
+.sign .nb{display:flex;justify-content:space-between;gap:30px;font-size:13px;color:var(--muted);border-top:2px solid var(--line);margin-top:6px;padding-top:4px}
+.hub{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.hubbtn{padding:16px 10px;border-radius:18px;background:#fff;box-shadow:var(--shadow);font-weight:800;color:var(--forest);display:flex;flex-direction:column;align-items:center;gap:4px}
+.hubbtn .ic{font-size:30px}
+.hubbtn small{font-weight:500;color:var(--muted);font-size:12px}
+.task{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#F4F3EC;margin-top:8px}
+.task.done{background:#E3F2EA}
+
+/* 車票 */
+.ticket{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:#FDF3DC;border:2px solid #E7CF94;max-width:460px;margin:10px auto}
+.ticket .l{flex:1;padding:12px 16px}
+.ticket .r{width:90px;border-left:2px dashed #D9BB73;display:flex;align-items:center;justify-content:center;font-weight:900;color:#A8551E;font-size:20px}
+.ticket .route{font-size:24px;font-weight:900;color:var(--forest)}
+.ticket .route i{font-style:normal;color:var(--orange);margin:0 8px}
+
+/* 車廂 */
+.carriage{position:relative;border-radius:22px;overflow:hidden;background:#3B5E57;padding:18px;box-shadow:var(--shadow)}
+.window{position:relative;height:230px;border-radius:22px;overflow:hidden;background:linear-gradient(#8ECFE3 0%,#CBE9EC 55%,#F6EBD2 100%);
+  box-shadow:inset 0 0 0 10px #C9A878,inset 0 0 0 13px #8C6A44,inset 0 10px 24px rgba(0,0,0,.25)}
+.window .sun{position:absolute;right:14%;top:16%;width:54px;height:54px;border-radius:50%;background:radial-gradient(#FFF6D6,#F7D98A 60%,rgba(247,217,138,0) 72%)}
+.layer{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat-x;animation:pan linear infinite;animation-play-state:paused}
+.moving .layer{animation-play-state:running}
+@keyframes pan{from{background-position-x:0}to{background-position-x:calc(var(--w) * -1)}}
+.l-cloud{top:6%;height:60px;--w:700px;background-size:700px 60px;animation-duration:70s}
+.l-mtn{height:150px;bottom:62px;--w:900px;background-size:900px 150px;animation-duration:48s}
+.l-hill{height:110px;bottom:46px;--w:700px;background-size:700px 110px;animation-duration:22s}
+.l-town{height:58px;bottom:44px;--w:1000px;background-size:1000px 58px;animation-duration:11s}
+.l-field{height:56px;--w:240px;background-size:240px 56px;animation-duration:3.2s}
+.l-pole{top:0;height:100%;--w:460px;background-size:460px 230px;animation-duration:1.9s}
+.glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 36%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 60%,rgba(255,255,255,.12) 64%,rgba(255,255,255,0) 70%);border-radius:22px}
+.curtain{position:absolute;top:0;bottom:0;width:9%;pointer-events:none;background:repeating-linear-gradient(90deg,#E88B4A 0 8px,#D97A3A 8px 14px);opacity:.92}
+.curtain.l{left:0;border-radius:0 0 60% 0}.curtain.r{right:0;border-radius:0 0 0 60%}
+.sill{height:14px;margin:0 6px;background:linear-gradient(#B8946A,#8C6A44);border-radius:0 0 8px 8px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.cabin-info{display:flex;justify-content:space-between;color:#fff;font-weight:700;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.bcast{background:var(--paper);border-radius:18px;padding:16px;margin-top:14px;text-align:center}
+.bcast .now{font-size:34px;font-weight:900;color:var(--forest);letter-spacing:4px}
+.reveal{font-size:15px;margin-top:6px}
+.decide{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.decide .btn{min-width:150px;font-size:19px}
+
+/* 商店 */
+.shopbar{display:flex;gap:14px;align-items:center}
+.keeper{width:76px;height:76px;border-radius:50%;background:#F2E3CC;display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;flex:none}
+.keeper img{width:100%;height:100%;object-fit:cover}
+.goods{padding-bottom:6px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.good{background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:10px;text-align:center}
+.pic{position:relative;aspect-ratio:1;border-radius:12px;background:#F4EFE3;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.good .nm{font-weight:800;margin-top:6px;min-height:24px}
+.good .price{color:#A8551E;font-weight:800;font-size:14px}
+.qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.qty button{width:38px;height:38px;border-radius:50%;background:#EEF1EA;font-size:22px;font-weight:900;color:var(--forest)}
+.qty b{min-width:22px;font-size:20px}
+.cart{position:sticky;bottom:10px;background:var(--forest);color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cart .sum{font-size:18px;font-weight:800}
+.cart .btn{margin-left:auto}
+
+/* 護照 */
+.stamps{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));justify-items:center}
+.stamp{width:100%;max-width:112px;aspect-ratio:1;border-radius:50%;border:3px dashed #D7D2C3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B8B2A0;font-weight:800;font-size:14px;text-align:center;line-height:1.2}
+.stamp.got{border:4px double var(--bad);color:var(--bad);transform:rotate(-8deg);background:rgba(208,86,59,.05)}
+.stamp small{font-size:10px;font-weight:600}
+.fcard{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:8px;text-align:center;font-size:14px}
+.fcard .pic{font-size:40px}
+.fcard.no .pic{filter:grayscale(1) opacity(.35)}
+.badge{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:#F4F3EC}
+.badge .ic{font-size:30px}
+.badge.no{opacity:.45;filter:grayscale(1)}
+.comm{padding:14px;border-radius:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);margin-top:10px}
+.comm.active{border:2px solid var(--orange)}
+.map{display:flex;flex-direction:column;gap:2px;max-width:300px;margin:0 auto}
+.map div{display:flex;align-items:center;gap:10px;padding:4px 8px;border-left:6px solid var(--teal)}
+.map div.cur{background:#FFF0DC;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(20,35,30,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.on{display:flex}
+.mbox{background:var(--paper);border-radius:22px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mbox h3{font-size:23px}
+.mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:150;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:.95}
+.proto{font-size:12px;color:#A8551E;background:#FCEBD9;border-radius:10px;padding:6px 10px;margin-bottom:12px}
+
+/* ===== 正式插圖版場景 ===== */
+.scene{position:relative;width:100%;aspect-ratio:3/1;border-radius:20px;overflow:hidden;container-type:inline-size;box-shadow:var(--shadow);background:#EAD9B8}
+.scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board-name{position:absolute;left:48.3%;top:32%;width:13.7%;height:17.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--forest);line-height:1.05}
+.board-name b{font-size:4.2cqw;font-weight:900;letter-spacing:.5cqw}
+.board-name i{font-style:normal;font-size:1.5cqw;font-family:"Segoe UI","Noto Sans",Arial,sans-serif;color:#8A6A4B}
+.scene .spk-on{position:absolute;right:2%;bottom:6%}
+.cabin{position:relative;width:100%;aspect-ratio:3/1;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#9BD0E6}
+.cabin .scn{position:absolute;inset:0 0 30% 0;background:url(train/img/scenery.webp) repeat-x 0 60%/auto 100%;animation:pan2 linear infinite;animation-duration:26s;animation-play-state:paused}
+.cabin .pl{position:absolute;inset:0 0 30% 0;background-repeat:repeat-x;background-size:auto 100%;animation:pan2 linear infinite;animation-duration:2.2s;animation-play-state:paused;opacity:.85}
+.cabin.moving .scn,.cabin.moving .pl{animation-play-state:running}
+@keyframes pan2{from{background-position-x:0}to{background-position-x:calc(var(--w) * -1)}}
+.cabin>img{position:absolute;inset:0;width:100%;height:100%}
+.shopbanner{position:relative;width:100%;aspect-ratio:3/1;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.shopbanner img.bg{width:100%;height:100%;object-fit:cover;display:block}
+.shopbanner .kp{position:absolute;left:3%;bottom:4%;width:22%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);background:#FAF8F2}
+.shopbanner .kp img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.shopbanner .title{position:absolute;right:3%;top:6%;background:rgba(255,253,248,.92);border-radius:14px;padding:6px 14px;font-weight:900;color:var(--forest);font-size:20px}
+.ico{width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain}
+.hubbtn .ic img{width:64px;height:64px;object-fit:contain}
+.spk img{width:84%;height:84%;object-fit:contain}
+.spk{background:#FFF6DC!important;border:2px solid var(--gold)}
+.task>.ti{width:40px;height:40px;object-fit:contain;flex:none}
+.badge .ic img{width:58px;height:58px;object-fit:contain}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:20px 12px 40px;line-height:1.7}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="index.html" title="回鈺見台語首頁">← 首頁</a>
+  <div class="logo" onclick="goHome()">坐火車踅台灣<small>Tsē hué-tshia se̍h Tâi-uân</small></div>
+  <div class="stats" id="hstats"></div>
+</header>
+<main id="app"></main>
+<footer>站名、名產的台語、台羅佮發音取自教育部《<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">臺灣台語常用詞辭典</a>》（<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-ND 3.0 TW</a>），原檔播放、未改作。<br>「環島探索號」為遊戲虛構列車，路線依地理順序設計，不代表真實時刻與票價；價格為遊戲幣。</footer>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 資料（新增路線只要加資料） ================= */
+const STATIONS=[
+ {id:'keelung',zh:'基隆',tl:'Ke-lâng',task:'夜市點餐',who:'旅伴阿明',lines:['C01'],need:{tiannpinnso:1}},
+ {id:'taipei',zh:'臺北',tl:'Tâi-pak',task:'幫家人買伴手',who:'阿母',lines:['C02'],need:{tebi:1}},
+ {id:'taoyuan',zh:'桃園',tl:'Thô-hn̂g',task:'聽懂購買數量',who:'阿爸',lines:['C03'],need:{taukuann:2}},
+ {id:'hsinchu',zh:'新竹',tl:'Sin-tik',task:'選想食的料理',who:'阿媽',lines:['C04','C05'],need:{bihun:2,konguan:1}},
+ {id:'taichung',zh:'臺中',tl:'Tâi-tiong',task:'幫朋友揀禮物',who:'好朋友',lines:['C06'],need:{ooa:2}},
+ {id:'changhua',zh:'彰化',tl:'Tsiang-huà',task:'聽懂價錢',who:'旅伴阿明',lines:['C07','C08'],need:{bahuan:2,oa:1}},
+ {id:'chiayi',zh:'嘉義',tl:'Ka-gī',task:'餐廳點餐',who:'旅伴阿明',lines:['C09'],need:{kebahpng:1}},
+ {id:'tainan',zh:'臺南',tl:'Tâi-lâm',task:'美食採買清單',who:'阿公',lines:['C10','C11','C12'],need:{uannkue:2,satbakhi:1,tannami:1}},
+ {id:'kaohsiung',zh:'高雄',tl:'Ko-hiông',task:'辨認海產',who:'阿姑',lines:['C13'],need:{oohitsi:1}},
+ {id:'pingtung',zh:'屏東',tl:'Pîn-tong',task:'水果攤採買',who:'阿姨',lines:['C14','C15'],need:{lianbu:3,suainna:2}},
+];
+// 名產：漢字、台羅、量詞、價格（遊戲幣）、車站、產地、佔位圖示、音檔（null＝辭典未收，待自錄）
+const FOODS=[
+ {id:'tiannpinnso',zh:'鼎邊趖',tl:'tiánn-pinn-sô',u:'碗',p:35,st:'keelung',from:'基隆廟口',e:'🍲',n:1},
+ {id:'tebi',zh:'茶米',tl:'tê-bí',u:'包',p:40,st:'taipei',from:'大稻埕茶葉貿易',e:'🍵',n:2},
+ {id:'taukuann',zh:'豆乾',tl:'tāu-kuann',u:'包',p:25,st:'taoyuan',from:'大溪',e:'🍢',n:3},
+ {id:'bihun',zh:'米粉',tl:'bí-hún',u:'包',p:30,st:'hsinchu',from:'新竹',e:'🍝',n:4},
+ {id:'konguan',zh:'貢丸',tl:'kòng-uân',u:'包',p:40,st:'hsinchu',from:'新竹',e:'🍡',n:5},
+ {id:'ooa',zh:'芋仔',tl:'ōo-á',u:'粒',p:25,st:'taichung',from:'大甲',e:'🍠',n:6},
+ {id:'bahuan',zh:'肉圓',tl:'bah-uân',u:'粒',p:20,st:'changhua',from:'彰化',e:'🥟',n:7},
+ {id:'oa',zh:'蚵仔',tl:'ô-á',u:'斤',p:50,st:'changhua',from:'王功',e:'🐚',n:8},
+ {id:'kebahpng',zh:'雞肉飯',tl:'（辭典未收，自錄）',u:'碗',p:30,st:'chiayi',from:'嘉義',e:'🍚',n:9,noAudio:1},
+ {id:'uannkue',zh:'碗粿',tl:'uánn-kué',u:'碗',p:25,st:'tainan',from:'府城',e:'🍮',n:10},
+ {id:'satbakhi',zh:'虱目魚',tl:'sat-ba̍k-hî',u:'尾',p:60,st:'tainan',from:'臺南',e:'🐟',n:11},
+ {id:'tannami',zh:'擔仔麵',tl:'tànn-á-mī',u:'碗',p:35,st:'tainan',from:'府城',e:'🍜',n:12},
+ {id:'oohitsi',zh:'烏魚子',tl:'oo-hî-tsí',u:'盒',p:80,st:'kaohsiung',from:'高雄沿海',e:'🍣',n:13},
+ {id:'lianbu',zh:'蓮霧',tl:'lián-bū',u:'粒',p:10,st:'pingtung',from:'屏東',e:'🍎',n:14},
+ {id:'suainna',zh:'檨仔',tl:'suāinn-á',u:'粒',p:15,st:'pingtung',from:'枋山',e:'🥭',n:15},
+];
+// 自錄語音（原型先以文字顯示；錄好放 train/rec/編號.mp3 即自動播放）
+const REC={
+ A01:'各位旅客請注意，下一站——',A02:'到站矣，欲落車的旅客請準備。',A03:'啊，坐過站矣！',A04:'火車欲開矣！',A05:'你欲去佗一站？',
+ B01:'來喔！欲買啥物？',B02:'多謝，閣來喔！',B03:'你欲買偌濟？',B04:'你敢知影這偌濟錢？',B05:'攏總偌濟錢？',B06:'你閣看覓咧！',
+ C01:'我欲一碗鼎邊趖。',C02:'共我買一包茶米。',C03:'共我買兩包豆乾。',C04:'共我買兩包米粉。',C05:'我欲一包貢丸。',C06:'共我買兩粒芋仔。',
+ C07:'我欲兩粒肉圓。',C08:'共我買一斤蚵仔。',C09:'我欲一碗雞肉飯。',C10:'我欲兩碗碗粿。',C11:'共我買一尾虱目魚。',C12:'我欲一碗擔仔麵。',
+ C13:'共我買一盒烏魚子。',C14:'共我買三粒蓮霧。',C15:'共我買兩粒檨仔。',
+ D01:'著矣！',D02:'閣試一擺。',D03:'足厲害！',E01:'雞肉飯'
+};
+const BADGES=[
+ {id:'b1',ic:'badge1',n:'鐵道新手',d:'首次正確聽廣播落車'},
+ {id:'b2',ic:'badge2',n:'台語順風耳',d:'無文字提示，正確辨認 10 个無仝的站名'},
+ {id:'b3',ic:'badge3',n:'名產收藏家',d:'蒐集全部 15 種名產'},
+ {id:'b4',ic:'badge4',n:'旅行達人',d:'完成 5 擺旅行委託'},
+ {id:'b5',ic:'badge5',n:'西部鐵道王',d:'集滿 10 站印章'},
+];
+const PASS=[{n:3,code:'RA',name:'初級旅人'},{n:6,code:'RB',name:'進階旅人'},{n:10,code:'RZ',name:'鐵道達人'}];
+const LEVELS={easy:{n:'初級',d:'顯示站名、台羅，播放音檔'},mid:{n:'中級',d:'只聽廣播，可看路線圖（推薦）'},hard:{n:'高級',d:'純台語廣播，無任何提示'}};
+const FARE=10, START_MONEY=300, TASK_REWARD=60, REVIEW_REWARD=10, SAVE_VER=1, LS='yj-train-v1';
+const ST=Object.fromEntries(STATIONS.map((s,i)=>[s.id,{...s,i}]));
+const FD=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+
+/* ================= 進度 ================= */
+let G;
+function fresh(){return{ver:SAVE_VER,started:false,at:null,money:START_MONEY,level:'mid',mode:'challenge',traveler:String(Math.floor(Math.random()*900)+100),
+  stamps:{},foods:{},stationBuy:{},comms:[],offers:[],commDone:0,okDistinct:{},okGetOff:0,streak:0,badges:{},pass:{},log:[]}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.ver===SAVE_VER){G={...fresh(),...s};return}}catch(e){}G=fresh()}
+function save(){try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}}
+load();
+
+/* ================= 共用 ================= */
+const IC=(n,c='ico')=>`<img class="${c}" src="train/ui/${n}.webp" alt="">`;
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2000)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function award(code,det){try{if(window.YJPass)window.YJPass.award(code,det)}catch(e){}}
+
+/* 聲音：依序播放，各檔獨立、不剪接 */
+const player=new Audio();let playToken=0;
+function playList(list){const tok=++playToken;let i=0;
+  const next=()=>{if(tok!==playToken||i>=list.length)return;const it=list[i++];
+    if(it.gap){setTimeout(next,it.gap);return}
+    player.src=it.src;player.onended=()=>setTimeout(next,120);player.onerror=()=>setTimeout(next,it.fallback||300);
+    player.play().catch(()=>setTimeout(next,it.fallback||300))};next()}
+const stSrc=id=>({src:`train/audio/st-${id}.mp3`});
+const fdSrc=id=>FD[id].noAudio?{src:'train/rec/E01.mp3',fallback:500}:{src:`train/audio/f-${id}.mp3`};
+const recSrc=c=>({src:`train/rec/${c}.mp3`,fallback:900});
+function playFood(id){playList([fdSrc(id)])}
+function recBox(codes,label){return `<div class="rec">${label?`<small>${label}</small>`:''}${codes.map(c=>esc(REC[c])).join(' ')}<small>（原型：錄音待補，暫以文字顯示）</small></div>`}
+
+function header(){
+  $('#hstats').innerHTML=G.started?`<span class="pill">${IC('coin')} 旅行金 <b>${G.money}</b></span><span class="pill">${IC('stamp')} 印章 <b>${Object.keys(G.stamps).length}</b>/10</span><span class="pill">${IC('basket')} 名產 <b>${Object.keys(G.foods).length}</b>/15</span>`:'';
+}
+function picHTML(f,big){return `<div class="pic">${f.e}<img src="train/img/food-${String(f.n).padStart(2,'0')}.webp" alt="" onerror="this.remove()"></div>`}
+function view(h){$('#app').innerHTML=h;header();window.scrollTo(0,0)}
+function addLog(t){G.log.unshift({t,time:Date.now()});G.log=G.log.slice(0,60)}
+
+/* ================= 首頁／出發 ================= */
+let setup={from:null,level:null,mode:null};
+function goHome(){
+  if(G.started&&G.at)return stationView();
+  setup={from:setup.from,level:setup.level||G.level,mode:setup.mode||G.mode};
+  view(`<div class="hero"><img src="train/img/cover.webp" alt="" onerror="this.remove()"><div class="ttl"><h1>坐火車<span>踅台灣</span></h1><div class="muted">台語鐵道探索之旅・西部幹線 10 站</div></div></div>
+  <div class="proto">🧪 試玩版：旁白語音錄製中，暫時用文字顯示；站名佮名產是教育部辭典的真人發音。</div>
+  <div class="card"><h2>① 你欲對佗一站出發？</h2><div class="grid g5">${STATIONS.map(s=>`<button class="stbtn${setup.from===s.id?' on':''}" onclick="setup.from='${s.id}';goHome()">${s.zh}<small class="tl">${s.tl}</small></button>`).join('')}</div></div>
+  <div class="card"><h2>② 揀難度</h2><div class="grid g2">${Object.entries(LEVELS).map(([k,v])=>`<button class="opt${setup.level===k?' on':''}" onclick="setup.level='${k}';goHome()"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
+   <p class="muted">難度隨時會當佇護照內底切換。</p></div>
+  <div class="card"><h2>③ 揀模式</h2><div class="grid g2">
+   <button class="opt${setup.mode==='free'?' on':''}" onclick="setup.mode='free';goHome()"><b>自由探索</b><span>列車逐站攏停，慢慢𨑨迌</span></button>
+   <button class="opt${setup.mode==='challenge'?' on':''}" onclick="setup.mode='challenge';goHome()"><b>任務挑戰</b><span>部分班次有站無停，一定愛聽懂廣播才知影到佗位</span></button></div></div>
+  <div class="row" style="justify-content:center"><button class="btn primary" style="font-size:20px;min-width:220px" ${setup.from?'':'disabled'} onclick="startGame()">🎒 揹行李出發！</button></div>`);
+}
+function startGame(){
+  G.started=true;G.at=setup.from;G.level=setup.level||'mid';G.mode=setup.mode||'challenge';
+  addLog(`對${ST[G.at].zh}出發`);refreshOffers();save();
+  modal(`<div style="font-size:46px">🎒</div><h3>旅程開始！</h3><p>你佇 <b>${ST[G.at].zh}站</b>。<br>先去<b>名產店</b>完成本站任務，閣去<b>委託板</b>接委託，買車票去下一站吧！</p><p class="muted">旅行金 ${START_MONEY} 元・聽毋著廣播袂扣錢</p><div class="mbtns"><button class="btn primary" onclick="closeModal();stationView()">好！</button></div>`);
+}
+
+/* ================= 車站 ================= */
+function taskDone(sid){return !!G.stamps[sid]}
+function stationView(){
+  const s=ST[G.at];playList([stSrc(s.id)]);
+  const prev=STATIONS[s.i-1],next=STATIONS[s.i+1],done=taskDone(s.id);
+  const commsHere=G.comms.filter(c=>c.st&&c.st.includes(s.id)&&!c.done);
+  view(`<div class="scene"><img class="bg" src="train/img/platform.webp" alt="${s.zh}站月台">
+   <div class="board-name"><b>${s.zh}</b><i>${s.tl}</i></div>
+   <button class="spk spk-on" onclick="playList([stSrc('${s.id}')])" aria-label="聽站名">${IC('speaker','')}</button></div>
+  <div class="row" style="justify-content:space-between;margin:8px 4px 14px;color:var(--muted);font-weight:700"><span>${prev?'◀ '+prev.zh:''}</span><span>${next?next.zh+' ▶':''}</span></div>
+  <div class="card"><h3>${IC('pin')} 本站任務：${s.task}</h3>
+   <div class="task${done?' done':''}">${IC(done?'done':'basket','ti')}<div><b>${s.who}託你買：</b>${s.lines.map(c=>esc(REC[c])).join(' ')}<div class="muted">${done?'已經完成，印章已入手！':'買齊就會當蓋本站印章'}</div></div></div>
+   ${commsHere.length?`<div class="task">${IC('board','ti')}<div><b>委託進行中：</b>${commsHere.map(c=>esc(c.title)).join('、')}</div></div>`:''}</div>
+  <div class="grid hub">
+   <button class="hubbtn" onclick="shopView()"><span class="ic">${IC('shop')}</span>名產店<small>聽頭家講、買名產</small></button>
+   <button class="hubbtn" onclick="ticketView()"><span class="ic">${IC('ticket')}</span>買車票<small>一站 ${FARE} 元</small></button>
+   <button class="hubbtn" onclick="commView()"><span class="ic">${IC('board')}</span>委託板<small>進行中 ${G.comms.filter(c=>!c.done).length}/2</small></button>
+   <button class="hubbtn" onclick="passportView()"><span class="ic">${IC('passport')}</span>旅行護照<small>印章、圖鑑、徽章</small></button>
+   <button class="hubbtn" onclick="reviewStart()"><span class="ic">${IC('review')}</span>複習賺旅費<small>答對一題 +${REVIEW_REWARD} 元</small></button>
+  </div>`);
+}
+
+/* ================= 買車票 ================= */
+let dest=null;
+function ticketView(){
+  const s=ST[G.at];dest=null;
+  view(`<div class="card"><h2>${IC('ticket')} 買車票</h2>${recBox(['A05'],'售票員')}
+   <p class="muted">選目的地（一站 ${FARE} 元）。南下、北上攏會使。</p>
+   <div class="grid g5">${STATIONS.map(t=>t.id===s.id?`<div class="stbtn" style="opacity:.4">${t.zh}<small>你佇遮</small></div>`:
+     `<button class="stbtn" id="tk-${t.id}" onclick="chooseDest('${t.id}')">${t.zh}<small>${Math.abs(t.i-s.i)*FARE} 元</small></button>`).join('')}</div>
+   <div id="tkbox"></div>
+   <div class="row" style="margin-top:14px"><button class="btn ghost" onclick="stationView()">← 轉去車站</button></div></div>`);
+}
+function chooseDest(id){
+  dest=id;document.querySelectorAll('.stbtn').forEach(b=>b.classList.toggle('on',b.id==='tk-'+id));
+  const s=ST[G.at],t=ST[id],cost=Math.abs(t.i-s.i)*FARE,dir=t.i>s.i?'南下':'北上';
+  $('#tkbox').innerHTML=`<div class="ticket"><div class="l"><div class="muted">環島探索號・${dir}</div><div class="route">${s.zh}<i>→</i>${t.zh}</div><div class="muted">${G.mode==='challenge'?'任務挑戰：這班車可能有站無停':'自由探索：逐站停'}</div></div><div class="r">${cost}元</div></div>
+   <div class="row" style="justify-content:center">${G.money>=cost?`<button class="btn primary" onclick="buyTicket()">買票上車</button>`:`<span class="tag warn">旅行金無夠，先去「複習賺旅費」</span>`}</div>`;
+}
+function buyTicket(){
+  const s=ST[G.at],t=ST[dest],cost=Math.abs(t.i-s.i)*FARE;if(G.money<cost)return;
+  G.money-=cost;save();startRide(G.at,dest,false);
+}
+
+/* ================= 搭車：聽廣播落車 ================= */
+let R=null;
+function startRide(from,to,rescue){
+  const a=ST[from].i,b=ST[to].i,dir=b>a?1:-1;
+  const path=[];for(let i=a+dir;dir>0?i<STATIONS.length:i>=0;i+=dir)path.push(STATIONS[i].id);
+  // 任務挑戰：中途站隨機有站無停（目的地一定停，無停的站無廣播）
+  const skip=new Set();
+  if(G.mode==='challenge'&&!rescue){const mid=path.slice(0,path.indexOf(to));if(mid.length>=2&&Math.random()<.7)skip.add(pick(mid));if(mid.length>=5&&Math.random()<.5)skip.add(pick(mid))}
+  R={from,to,path,skip,k:0,rescue,miss:false,passedDest:false};
+  rideView();setTimeout(()=>{playList([recSrc('A04')]);rideNext()},300);
+}
+function rideView(state){
+  const s=R.path[R.k];
+  view(`<div class="carriage"><div class="cabin-info"><span>🚆 環島探索號・${ST[R.to].i>ST[R.from].i?'南下':'北上'}</span><span>你的車票：${ST[R.from].zh} → ${ST[R.to].zh}</span><span>💰 ${G.money}</span></div>
+   <div class="cabin window${state==='moving'?' moving':''}"><div class="scn"></div><div class="pl l-pole"></div><img src="train/img/carriage.webp" alt="車廂內"></div>
+   <div class="bcast" id="bcast">${state==='moving'?`<div class="muted">🚆 列車行駛中……</div>`:''}</div></div>
+   ${G.level!=='hard'?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" onclick="showMap()">${IC('map')} 看路線圖</button></div>`:''}`);
+}
+function setLoopW(){const c=document.querySelector('.cabin');if(!c)return;const h=c.clientHeight*.7;c.querySelector('.scn').style.setProperty('--w',(h*6)+'px');c.querySelector('.pl').style.setProperty('--w',(h*2)+'px')}
+function rideNext(){
+  if(R.k>=R.path.length){ // 到終點站
+    return arrive(R.path[R.path.length-1],'terminal')}
+  const sid=R.path[R.k];rideView('moving');setLoopW();
+  // 有站無停：列車靜靜通過，延長行駛時間，無廣播
+  let t=2600;let k=R.k;while(R.skip.has(R.path[k])){t+=2600;k++}
+  R.k=k;setTimeout(announce,t);
+}
+function announce(){
+  const sid=R.path[R.k],s=ST[sid];
+  const showName=G.level==='easy';
+  $('#bcast').innerHTML=`${recBox(['A01'],'📢 列車廣播')}
+   <div class="now">${showName?s.zh:'？'}</div>${showName?`<div class="tl">${s.tl}</div>`:''}
+   <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost" onclick="playBroadcast()">${IC('speaker')} 閣聽一擺</button></div>
+   <div class="decide"><button class="btn primary" onclick="decide(true)">🚪 欲落車</button><button class="btn green" onclick="decide(false)">🪑 繼續坐</button></div>`;
+  document.querySelector('.window').classList.remove('moving');
+  playBroadcast();
+}
+function playBroadcast(){playList([recSrc('A01'),{gap:500},stSrc(R.path[R.k])])}
+function reveal(sid,msg){return `<div class="reveal">這站是 <b style="font-size:22px">${ST[sid].zh}</b> <span class="tl">${ST[sid].tl}</span>${msg?'<br>'+msg:''}</div>`}
+function decide(off){
+  const sid=R.path[R.k],isDest=sid===R.to,noHint=G.level!=='easy';
+  if(off){
+    if(isDest){ // 正確落車
+      G.okGetOff++;if(noHint)G.okDistinct[sid]=1;
+      if(!R.miss)G.streak++;else G.streak=0;
+      return arrive(sid,'ok');
+    }
+    R.miss=true;G.streak=0;
+    $('#bcast').innerHTML=`${reveal(sid,'<span class="tag warn">毋是你買票的目的地</span>')}
+     <div class="decide"><button class="btn green" onclick="R.k++;rideNext()">🚆 閣坐起去</button><button class="btn ghost" onclick="arrive('${sid}','early')">就佇遮落車</button></div>`;
+    playList([stSrc(sid)]);return;
+  }
+  // 繼續坐
+  if(isDest){ // 坐過站
+    R.miss=true;G.streak=0;R.k++;
+    if(R.k>=R.path.length)return arrive(sid,'terminal');
+    const over=R.path[R.k];
+    rideView('moving');setLoopW();setTimeout(()=>{
+      $('#bcast').innerHTML=`${recBox(['A03'])}${reveal(over,`${ST[R.to].zh}已經過矣，這站是 ${ST[over].zh}。`)}
+       <div class="decide"><button class="btn primary" onclick="startRide('${over}','${R.to}',true)">🔄 免費坐倒轉去${ST[R.to].zh}</button><button class="btn ghost" onclick="arrive('${over}','early')">就佇遮落車</button></div>`;
+      document.querySelector('.window').classList.remove('moving');playList([recSrc('A03'),{gap:400},stSrc(over)]);
+    },2600);return;
+  }
+  // 非目的地繼續坐：判斷正確
+  $('#bcast').innerHTML=reveal(sid,'✅ 毋是目的地，繼續坐！');playList([stSrc(sid)]);
+  setTimeout(()=>{R.k++;rideNext()},1800);
+}
+function arrive(sid,how){
+  G.at=sid;addLog(`到${ST[sid].zh}站`);
+  if(how==='ok'){playList([recSrc('D01')])}
+  checkBadges();
+  // 鐵道順風耳委託
+  G.comms.forEach(c=>{if(!c.done&&c.type==='ear'&&how==='ok'&&!R.miss){c.prog=(c.prog||0)+1;if(c.prog>=3)finishComm(c)}else if(!c.done&&c.type==='ear'&&(R.miss||how!=='ok'))c.prog=0});
+  save();
+  const msg={ok:`<div style="font-size:46px">🎉</div><h3>正確落車！</h3><p>你聽懂廣播矣，到 <b>${ST[sid].zh}站</b>。</p>`,
+   early:`<div style="font-size:46px">🚉</div><h3>佇${ST[sid].zh}站落車</h3><p>無要緊，閣買票就好，嘛會使佇遮𨑨迌。</p>`,
+   terminal:`<div style="font-size:46px">🏁</div><h3>終點站到矣</h3><p>${ST[sid].zh}站，全部旅客請落車。${sid!==R.to?'<br>你的目的地已經過矣，閣買票轉去就好（坐過站袂扣錢，遮的車票免費補發）。':''}</p>`}[how];
+  if(how==='terminal'&&sid!==R.to){G.money+=Math.abs(ST[R.to].i-ST[sid].i)*FARE;save()}
+  modal(msg+`<div class="mbtns"><button class="btn primary" onclick="closeModal();stationView()">出站</button></div>`);
+}
+function showMap(){
+  modal(`<h3>${IC('map')} 西部幹線路線圖</h3><p class="muted">行駛中無標示列車位置</p><div class="map">${STATIONS.map(s=>`<div>${s.zh} <span class="tl">${G.level==='easy'?s.tl:''}</span></div>`).join('')}</div><div class="mbtns"><button class="btn" onclick="closeModal()">關</button></div>`);
+}
+
+/* ================= 名產店（共用商店） ================= */
+let cart={},shelf=[];
+function needsHere(){ // 本站任務尚欠＋委託尚欠
+  const s=ST[G.at],need={};
+  if(!taskDone(s.id)){const got=G.stationBuy[s.id]||{};for(const[k,q]of Object.entries(s.need))if((got[k]||0)<q)need[k]={task:q-(got[k]||0),comm:0}}
+  G.comms.filter(c=>!c.done&&c.items).forEach(c=>{for(const[k,q]of Object.entries(c.items)){const rem=q-(c.got[k]||0);if(rem>0&&FD[k].st===G.at){need[k]=need[k]||{task:0,comm:0};need[k].comm+=rem}}});
+  return need;
+}
+function shopView(){
+  const s=ST[G.at];cart={};
+  const own=FOODS.filter(f=>f.st===s.id);
+  const others=shuffle(FOODS.filter(f=>f.st!==s.id)).slice(0,6-own.length);
+  shelf=shuffle([...own,...others]);
+  const comms=G.comms.filter(c=>!c.done&&c.items&&Object.keys(c.items).some(k=>FD[k].st===s.id));
+  view(`<div class="shopbanner"><img class="bg" src="train/img/shop.webp" alt=""><div class="kp"><img src="train/img/shopkeeper-${s.i%2?'f':'m'}.webp" alt="頭家"></div><div class="title">${s.zh}名產店</div></div>
+  <div class="card">${recBox(['B01'],'頭家')}
+   ${taskDone(s.id)?'<p class="tag">本站任務已完成</p>':`<div class="task">${IC('board','ti')}<div><b>${s.who}託你：</b>${recBox(s.lines)}<button class="btn ghost" onclick="playList(${JSON.stringify(s.lines.flatMap((c,i)=>i?[{gap:600},recSrc(c)]:[recSrc(c)])).replace(/"/g,"'")})">${IC('speaker')} 聽委託</button></div></div>`}
+   ${comms.map(c=>`<div class="task">${IC('board','ti')}<div><b>委託：${esc(c.title)}</b><div class="muted">${esc(c.text)}${c.budget?`・委託採買金 ${c.budget} 元`:''}</div></div></div>`).join('')}
+   <p class="muted">${G.level==='easy'?'點 '+IC('speaker')+' 聽名產名稱。':'店內無寫名，點 '+IC('speaker')+' 聽頭家講，揀出委託的名產。'}（價格為遊戲幣）</p>
+   <div class="grid goods">${shelf.map(f=>`<div class="good">${picHTML(f)}
+     <div class="nm">${G.level==='easy'?`${f.zh} <span class="tl" style="font-size:12px">${f.tl}</span>`:'<span class="muted">？</span>'}</div>
+     <div class="row" style="justify-content:center;gap:6px"><button class="spk" style="width:38px;height:38px;font-size:16px" onclick="playFood('${f.id}')">${IC('speaker','')}</button><span class="price">${f.p} 元／${f.u}</span></div>
+     <div class="qty"><button onclick="setQ('${f.id}',-1)">－</button><b id="q-${f.id}">0</b><button onclick="setQ('${f.id}',1)">＋</button></div></div>`).join('')}</div>
+   <div class="cart"><span>🧺</span><span class="sum" id="sum">0 元</span><span class="muted" style="color:#cfe" id="wal">旅行金 ${G.money}</span><button class="btn primary" onclick="checkout()">結帳</button></div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="stationView()">← 轉去車站</button></div></div>`);
+}
+function clearCart(){Object.keys(cart).forEach(k=>{cart[k]=0;const e=document.getElementById('q-'+k);if(e)e.textContent=0});const m=document.getElementById('sum');if(m)m.textContent='0 元'}
+function setQ(id,d){cart[id]=Math.max(0,Math.min(9,(cart[id]||0)+d));$('#q-'+id).textContent=cart[id];
+  const sum=Object.entries(cart).reduce((a,[k,q])=>a+FD[k].p*q,0);$('#sum').textContent=sum+' 元'}
+function checkout(){
+  const items=Object.entries(cart).filter(([k,q])=>q>0);
+  if(!items.length)return toast('先揀名產佮數量');
+  const s=ST[G.at],need=needsHere();
+  let taskCost=0,ok=[],wrong=[];const commAlloc=[];
+  for(const[k,q]of items){
+    const n=need[k]||{task:0,comm:0};
+    if(q>n.task+n.comm){wrong.push([k,q]);continue}
+    ok.push([k,q]);const t=Math.min(q,n.task);taskCost+=t*FD[k].p;if(q-t>0)commAlloc.push([k,q-t]);
+  }
+  if(wrong.length){ // 買毋著：全部退貨，無收錢
+    playList([recSrc('B06')]);clearCart();
+    return modal(`<div style="font-size:42px">🤔</div><h3>頭家：「你閣看覓咧！」</h3>${recBox(['B06'])}<p>有物件毋是委託欲愛的，抑是數量無對。<br><b>已經全部退貨，旅行金無扣。</b></p><p class="muted">閣聽一擺委託，閣揀看覓。</p><div class="mbtns"><button class="btn primary" onclick="closeModal()">好</button></div>`);
+  }
+  // 委託採買金檢查（不得超支）
+  for(const c of G.comms.filter(c=>!c.done&&c.items)){
+    let spend=0;for(const[k,q]of commAlloc)if(c.items[k])spend+=Math.min(q,c.items[k]-(c.got[k]||0))*FD[k].p;
+    if(spend&&c.spent+spend>c.budget){playList([recSrc('B06')]);clearCart();return modal(`<h3>超過委託預算矣</h3><p>「${esc(c.title)}」的採買金賰 ${c.budget-c.spent} 元，這擺會用 ${spend} 元。<br>已經退貨，請調整數量。</p><div class="mbtns"><button class="btn primary" onclick="closeModal()">好</button></div>`)}
+  }
+  if(taskCost>G.money)return modal(`<h3>旅行金無夠</h3><p>本站任務愛 ${taskCost} 元，你賰 ${G.money} 元。<br>先去「複習賺旅費」，免煩惱！</p><div class="mbtns"><button class="btn primary" onclick="closeModal()">好</button></div>`);
+  // 成交
+  G.money-=taskCost;
+  const sb=G.stationBuy[s.id]=G.stationBuy[s.id]||{};
+  for(const[k,q]of ok){const n=need[k];const t=Math.min(q,n.task);sb[k]=(sb[k]||0)+t;G.foods[k]=G.foods[k]||Date.now()}
+  for(const[k,q0]of commAlloc){let q=q0;for(const c of G.comms.filter(c=>!c.done&&c.items&&c.items[k])){const rem=c.items[k]-(c.got[k]||0);const use=Math.min(rem,q);if(use>0){c.got[k]=(c.got[k]||0)+use;c.spent+=use*FD[k].p;q-=use}}}
+  let html=`<div style="font-size:42px">🛍️</div><h3>頭家：「多謝，閣來喔！」</h3>${recBox(['B02'])}<p>買著：${ok.map(([k,q])=>`${FD[k].zh} ${q} ${FD[k].u}`).join('、')}</p>`;
+  let stamped=false;
+  if(!taskDone(s.id)&&Object.entries(s.need).every(([k,q])=>(sb[k]||0)>=q)){
+    G.stamps[s.id]=Date.now();G.money+=TASK_REWARD+taskCost;stamped=true;addLog(`${s.zh}站任務完成，蓋印章`);
+    html+=`<p style="font-size:20px">🔴 <b>${s.zh}站印章入手！</b><br>${s.who}還你錢閣加 ${TASK_REWARD} 元旅行金</p>`;
+  }
+  G.comms.filter(c=>!c.done&&c.items).forEach(c=>{if(Object.entries(c.items).every(([k,q])=>(c.got[k]||0)>=q))html+=finishComm(c,true)});
+  playList([recSrc('B02'),{gap:300},recSrc(stamped?'D03':'D01')]);
+  checkBadges();checkPass();save();
+  modal(html+`<div class="mbtns"><button class="btn primary" onclick="closeModal();stationView()">好</button></div>`);
+}
+
+/* ================= 旅行委託 ================= */
+function genComm(){
+  const types=['food','gift','ear','fruit'];const ty=pick(types);
+  if(ty==='food'){const ss=shuffle(STATIONS.filter(s=>s.id!==G.at)).slice(0,2);const items={};ss.forEach(s=>{items[pick(FOODS.filter(f=>f.st===s.id)).id]=1});
+    const cost=Object.entries(items).reduce((a,[k,q])=>a+FD[k].p*q,0);
+    return{id:Date.now()+Math.random(),type:ty,title:'美食特派員',text:`去${ss.map(s=>s.zh).join('、')}，買${Object.keys(items).map(k=>'一'+FD[k].u+FD[k].zh).join('、')}`,items,budget:cost+20,reward:100,st:ss.map(s=>s.id)}}
+  if(ty==='gift'){const f=pick(FOODS);const q=f.p<=25?2:1;const cost=f.p*q;
+    return{id:Date.now()+Math.random(),type:ty,title:'阿媽的伴手禮',text:`阿媽欲愛${q===2?'兩':'一'}${f.u}${f.zh}（去${ST[f.st].zh}買）`,items:{[f.id]:q},budget:cost+10,reward:80,st:[f.st]}}
+  if(ty==='ear')return{id:Date.now()+Math.random(),type:ty,title:'鐵道順風耳',text:'連紲三擺聽懂廣播，正確佇目的地落車',reward:120,prog:0};
+  const a=2+(Math.random()*3|0),b=1+(Math.random()*2|0),items={lianbu:a,suainna:b},cost=a*10+b*15;
+  return{id:Date.now()+Math.random(),type:'fruit',title:'水果小達人',text:`去屏東水果攤買蓮霧 ${a} 粒、檨仔 ${b} 粒`,items,budget:cost+10,reward:80,st:['pingtung']};
+}
+function refreshOffers(){G.offers=[genComm(),genComm(),genComm()]}
+function commView(){
+  const act=G.comms.filter(c=>!c.done);
+  view(`<div class="card"><h2>${IC('board')} 委託板</h2><p class="muted">同時上濟接 2 件。委託採買金佮你的旅行金分開算，買物件袂使超過預算。</p>
+   <h3>進行中（${act.length}/2）</h3>${act.length?act.map(c=>commCard(c,'active')).join(''):'<p class="muted">猶未接委託。</p>'}
+   <h3 style="margin-top:16px">會當接的委託</h3>${G.offers.map((c,i)=>commCard(c,'offer',i)).join('')}
+   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="refreshOffers();save();commView()">🔄 換一批</button><button class="btn ghost" onclick="stationView()">← 轉去車站</button></div></div>`);
+}
+function commCard(c,kind,i){
+  const prog=c.items?Object.entries(c.items).map(([k,q])=>`${FD[k].zh} ${(c.got&&c.got[k])||0}/${q}`).join('・'):`連紲 ${c.prog||0}/3`;
+  return `<div class="comm${kind==='active'?' active':''}"><b>${esc(c.title)}</b> <span class="tag">獎勵 ${c.reward} 元</span>${c.budget?` <span class="tag">採買金 ${c.budget} 元</span>`:''}
+   <div>${esc(c.text)}</div>${kind==='active'?`<div class="muted">進度：${prog}${c.budget?`・已用 ${c.spent} 元`:''}</div><button class="btn ghost" style="margin-top:6px;min-height:36px;padding:6px 12px" onclick="dropComm(${c.id})">放棄</button>`:
+   `<button class="btn primary" style="margin-top:8px;min-height:40px" ${G.comms.filter(x=>!x.done).length>=2?'disabled':''} onclick="takeComm(${i})">接委託</button>`}</div>`;
+}
+function takeComm(i){const c=G.offers[i];c.got={};c.spent=0;c.done=false;G.comms.push(c);G.offers[i]=genComm();save();toast('接著委託：'+c.title);commView()}
+function dropComm(id){G.comms=G.comms.filter(c=>c.id!==id);save();commView()}
+function finishComm(c,ret){c.done=true;G.commDone++;G.money+=c.reward;addLog(`完成委託「${c.title}」`);checkBadges();save();
+  const h=`<p style="font-size:18px">📜 委託「${esc(c.title)}」完成！<b>+${c.reward}</b> 元</p>`;if(ret)return h;toast(`委託「${c.title}」完成！+${c.reward} 元`)}
+
+/* ================= 複習賺旅費 ================= */
+let RV=null;
+function reviewStart(){RV={i:0,ok:0};reviewQ()}
+function reviewQ(){
+  if(RV.i>=5){addLog(`複習答對 ${RV.ok} 題`);save();return modal(`<h3>複習完成</h3><p>答對 ${RV.ok}/5，賺著 <b>${RV.ok*REVIEW_REWARD}</b> 元</p><div class="mbtns"><button class="btn" onclick="closeModal();reviewStart()">閣一輪</button><button class="btn primary" onclick="closeModal();stationView()">轉去車站</button></div>`)}
+  const isSt=Math.random()<.5;
+  const pool=isSt?STATIONS.map(s=>({id:s.id,zh:s.zh,src:stSrc(s.id)})):FOODS.filter(f=>!f.noAudio).map(f=>({id:f.id,zh:f.zh,src:fdSrc(f.id)}));
+  const ans=pick(pool),opts=shuffle([ans,...shuffle(pool.filter(x=>x.id!==ans.id)).slice(0,3)]);RV.cur={ans,opts};
+  view(`<div class="card" style="text-align:center"><h2>${IC('review')} 複習賺旅費 ${RV.i+1}/5</h2><p>聽看覓，這是佗一个${isSt?'站名':'名產'}？</p>
+   <button class="btn primary" onclick="playList([RV.cur.ans.src])">${IC('speaker')} 聽</button>
+   <div class="grid g2" style="margin-top:14px">${opts.map((o,j)=>`<button class="opt" style="text-align:center;font-size:22px" onclick="reviewA(${j},this)"><b>${o.zh}</b></button>`).join('')}</div>
+   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" onclick="stationView()">結束</button></div></div>`);
+  setTimeout(()=>playList([ans.src]),250);
+}
+function reviewA(j,el){if(RV.done)return;RV.done=true;const ok=RV.cur.opts[j].id===RV.cur.ans.id;
+  if(ok){RV.ok++;G.money+=REVIEW_REWARD;save();header()}el.style.borderColor=ok?'var(--ok)':'var(--bad)';
+  toast(ok?`著矣！+${REVIEW_REWARD} 元`:`正確答案：${RV.cur.ans.zh}`);setTimeout(()=>{RV.done=false;RV.i++;reviewQ()},1100)}
+
+/* ================= 徽章、通關碼 ================= */
+function checkBadges(){
+  const n={b1:G.okGetOff>=1,b2:Object.keys(G.okDistinct).length>=10,b3:Object.keys(G.foods).length>=15,b4:G.commDone>=5,b5:Object.keys(G.stamps).length>=10};
+  BADGES.forEach(b=>{if(n[b.id]&&!G.badges[b.id]){G.badges[b.id]=Date.now();toast(`🏅 得著徽章：${b.n}！`)}});
+}
+function checkPass(){
+  const k=Object.keys(G.stamps).length;
+  PASS.forEach(p=>{if(k>=p.n&&!G.pass[p.code]){G.pass[p.code]=Date.now();award(p.code,`${k} 站印章`);setTimeout(()=>toast(`🎫 ${p.name}通關碼：${p.code}（每階段只發一擺）`),2200)}});
+}
+
+/* ================= 護照 ================= */
+function passportView(){
+  view(`<div class="card"><h2>${IC('passport')} 台語旅行護照</h2><div class="muted">旅人編號 ${G.traveler}・完成委託 ${G.commDone} 擺・正確落車 ${G.okGetOff} 擺</div></div>
+  <div class="card"><h3>${IC('stamp')} 車站集章 ${Object.keys(G.stamps).length}/10</h3><div class="grid stamps">${STATIONS.map(s=>{const t=G.stamps[s.id];return `<div class="stamp${t?' got':''}">${s.zh}<small>${t?new Date(t).toLocaleDateString('zh-TW'):s.task}</small></div>`}).join('')}</div></div>
+  <div class="card"><h3>${IC('basket')} 名產圖鑑 ${Object.keys(G.foods).length}/15</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${FOODS.map(f=>{const t=G.foods[f.id];return `<div class="fcard${t?'':' no'}">${picHTML(f)}<b>${t?f.zh:'？？？'}</b><div class="tl" style="font-size:12px">${t?f.tl:''}</div><div class="muted" style="font-size:12px">${t?'產地：'+f.from:ST[f.st].zh+'站'}</div>${t&&!f.noAudio?`<button class="spk" style="width:34px;height:34px;font-size:14px" onclick="playFood('${f.id}')">${IC('speaker','')}</button>`:''}</div>`}).join('')}</div></div>
+  <div class="card"><h3>🏅 成就徽章</h3><div class="grid g2">${BADGES.map(b=>`<div class="badge${G.badges[b.id]?'':' no'}"><span class="ic">${IC(b.ic)}</span><div><b>${b.n}</b><div class="muted">${b.d}</div></div></div>`).join('')}</div>
+   <p class="muted">台語順風耳進度：${Object.keys(G.okDistinct).length}/10（初級有字幕，袂算）</p></div>
+  <div class="card"><h3>${IC('ticket')} 班級養成樂園通關碼</h3>${PASS.map(p=>`<div class="task${G.pass[p.code]?' done':''}">${G.pass[p.code]?IC('done','ti'):'<span style="font-size:24px">🔒</span>'}<div><b>${p.name}</b>（集 ${p.n} 站）${G.pass[p.code]?` 通關碼 <b>${p.code}</b>`:''}</div></div>`).join('')}</div>
+  <div class="card"><h3>⚙️ 設定</h3><div class="row">${Object.entries(LEVELS).map(([k,v])=>`<button class="btn ${G.level===k?'green':'ghost'}" onclick="G.level='${k}';save();passportView()">${v.n}</button>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn ${G.mode==='free'?'green':'ghost'}" onclick="G.mode='free';save();passportView()">自由探索</button><button class="btn ${G.mode==='challenge'?'green':'ghost'}" onclick="G.mode='challenge';save();passportView()">任務挑戰</button></div>
+   <div class="row" style="margin-top:14px"><button class="btn ghost" onclick="exportSave()">⬇️ 匯出存檔</button><label class="btn ghost">⬆️ 匯入存檔<input type="file" accept=".json" hidden onchange="importSave(this)"></label><button class="btn ghost" style="color:var(--bad)" onclick="resetAll()">🗑️ 重新開始</button></div>
+   <p class="muted">存檔只囥佇這台電腦／平板的瀏覽器。換機器前請先匯出。</p></div>
+  <div class="row"><button class="btn ghost" onclick="stationView()">← 轉去車站</button></div>`);
+}
+function exportSave(){const b=new Blob([JSON.stringify(G)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`坐火車踅台灣-存檔-${G.traveler}.json`;a.click()}
+function importSave(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(s.ver!==SAVE_VER)throw 0;G={...fresh(),...s};save();toast('存檔已匯入');passportView()}catch(e){toast('這个檔案袂當匯入')}};r.readAsText(f)}
+function resetAll(){modal(`<h3>欲重新開始無？</h3><p>印章、名產、徽章、旅行金攏會清掉（已經領過的通關碼袂閣發）。</p><div class="mbtns"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="const p=G.pass;G=fresh();G.pass=p;save();closeModal();setup={};goHome()">重新開始</button></div>`)}
+
+
+/* ===== 窗外風景（SVG，左右可無縫接續） ===== */
+(function(){
+ const u=v=>`url("data:image/svg+xml,${encodeURIComponent(v)}")`;
+ const S=(w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${b}</svg>`;
+ const cloud=(x,y,k)=>`<g fill="#fff" opacity=".9" transform="translate(${x} ${y}) scale(${k})"><ellipse cx="30" cy="22" rx="30" ry="14"/><ellipse cx="55" cy="16" rx="24" ry="14"/><ellipse cx="78" cy="24" rx="22" ry="11"/></g>`;
+ const tree=(x,y,r,c)=>`<rect x="${x-2}" y="${y}" width="4" height="${r}" fill="#7A5A3C"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const house=(x,w,h,roof)=>`<rect x="${x}" y="${58-h}" width="${w}" height="${h}" fill="#F6EFE0"/><path d="M${x-4} ${58-h} L${x+w/2} ${58-h-14} L${x+w+4} ${58-h} Z" fill="${roof}"/><rect x="${x+w*.2}" y="${58-h+6}" width="${w*.22}" height="${h*.3}" fill="#9CC3C9"/><rect x="${x+w*.6}" y="${58-h+6}" width="${w*.22}" height="${h*.3}" fill="#9CC3C9"/>`;
+ const L={
+  'l-cloud':S(700,60,cloud(40,8,1)+cloud(330,18,.8)+cloud(540,4,1.1)),
+  'l-mtn':S(900,150,`<path d="M0 150 L0 92 Q80 30 170 74 Q240 26 330 62 Q420 18 520 66 Q610 38 700 78 Q800 34 900 92 L900 150Z" fill="#9FC4B6"/><path d="M0 150 L0 112 Q120 70 230 104 Q360 66 470 100 Q600 72 720 106 Q820 84 900 112 L900 150Z" fill="#86B3A1"/>`),
+  'l-hill':S(700,110,`<path d="M0 110 L0 62 Q110 22 230 56 Q350 30 470 58 Q590 26 700 62 L700 110Z" fill="#6E9F82"/>`+[60,120,300,350,520,610].map((x,i)=>tree(x,52+(i%2)*6,9+(i%3)*2,'#5E8E70')).join('')),
+  'l-town':S(1000,58,house(40,46,26,'#D9774A')+tree(110,34,10,'#4F8564')+house(260,60,30,'#B9583A')+house(330,38,22,'#D9774A')+tree(470,30,12,'#4F8564')+tree(492,36,9,'#5E8E70')+house(640,52,28,'#C9653F')+tree(760,32,11,'#4F8564')+house(860,44,24,'#D9774A')),
+  'l-field':S(240,56,`<rect width="240" height="56" fill="#B9D77E"/><rect y="0" width="240" height="6" fill="#9CC46A"/>`+Array.from({length:4},(_,r)=>Array.from({length:12},(_,c)=>`<path d="M${c*20+(r%2)*10+4} ${14+r*11} l3 -6 l3 6" stroke="#7FAF55" stroke-width="2" fill="none"/>`).join('')).join('')),
+  'l-pole':S(460,230,`<path d="M0 46 Q230 70 460 46" stroke="#4B4038" stroke-width="1.6" fill="none"/><path d="M0 60 Q230 84 460 60" stroke="#4B4038" stroke-width="1.6" fill="none"/><rect x="440" y="34" width="9" height="196" fill="#6B5644"/><rect x="426" y="42" width="37" height="5" rx="2" fill="#6B5644"/>`)
+ };
+ const css=Object.entries(L).map(([k,v])=>`.${k}{background-image:${u(v)}}`).join('\n');
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+})();
+
+goHome();
+</script>
+</body>
+</html>

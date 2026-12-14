@@ -15,6 +15,21 @@
       '<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener" style="color:inherit">臺灣台語常用詞辭典</a>》（' +
       '<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener" style="color:inherit">CC BY-ND 3.0 TW</a>）。';
     document.body.appendChild(d);
+    fit(); setInterval(fit, 1200); window.addEventListener('resize', fit);
+  }
+  // 有些頁面主內容高度固定（100vh）但內容溢出，說明文字會疊在內容中間：
+  // 量出前面內容實際的底部，把說明推到內容下方。
+  function fit() {
+    var d = document.getElementById('yjNotice'); if (!d) return;
+    var bottom = 0;
+    for (var e = document.body.firstElementChild; e && e !== d; e = e.nextElementSibling) {
+      var cs = getComputedStyle(e);
+      if (cs.position === 'fixed' || cs.position === 'absolute' || cs.display === 'none') continue;
+      bottom = Math.max(bottom, e.offsetTop + Math.max(e.offsetHeight, e.scrollHeight));
+    }
+    d.style.marginTop = '0px';
+    var gap = bottom - d.offsetTop;
+    d.style.marginTop = (Math.max(0, gap) + 18) + 'px';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();

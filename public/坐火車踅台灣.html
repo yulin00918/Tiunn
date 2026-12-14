@@ -270,9 +270,11 @@ function playList(list){const tok=++playToken;let i=0;
     player.play().catch(()=>setTimeout(next,it.fallback||300))};next()}
 const stSrc=id=>({src:`train/audio/st-${id}.mp3`});
 const fdSrc=id=>FD[id].noAudio?{src:'train/rec/E01.mp3',fallback:500}:{src:`train/audio/f-${id}.mp3`};
-const recSrc=c=>({src:`train/rec/${c}.mp3`,fallback:900});
+let shopG='m';
+const recSrc=c=>({src:`train/rec/${c}${c[0]==='B'&&shopG==='f'?'f':''}.mp3`,fallback:900});
 function playFood(id){playList([fdSrc(id)])}
-function recBox(codes,label){return `<div class="rec">${label?`<small>${label}</small>`:''}${codes.map(c=>esc(REC[c])).join(' ')}<small>（原型：錄音待補，暫以文字顯示）</small></div>`}
+function recPlay(codes){playList(codes.flatMap((c,i)=>i?[{gap:500},recSrc(c)]:[recSrc(c)]))}
+function recBox(codes,label){return `<div class="rec">${label?`<small>${label}</small>`:''}${codes.map(c=>esc(REC[c])).join(' ')} <button class="spk" style="width:32px;height:32px;vertical-align:middle" onclick="recPlay(${JSON.stringify(codes).replace(/"/g,"'")})" aria-label="閣聽一擺">${IC('speaker','')}</button></div>`}
 
 function header(){
   $('#hstats').innerHTML=G.started?`<span class="pill">${IC('coin')} 旅行金 <b>${G.money}</b></span><span class="pill">${IC('stamp')} 印章 <b>${Object.keys(G.stamps).length}</b>/10</span><span class="pill">${IC('basket')} 名產 <b>${Object.keys(G.foods).length}</b>/15</span>`:'';
@@ -287,7 +289,7 @@ function goHome(){
   if(G.started&&G.at)return stationView();
   setup={from:setup.from,level:setup.level||G.level,mode:setup.mode||G.mode};
   view(`<div class="hero"><img src="train/img/cover.webp" alt="" onerror="this.remove()"><div class="ttl"><h1>坐火車<span>踅台灣</span></h1><div class="muted">台語鐵道探索之旅・西部幹線 10 站</div></div></div>
-  <div class="proto">🧪 試玩版：旁白語音錄製中，暫時用文字顯示；站名佮名產是教育部辭典的真人發音。</div>
+  <div class="proto">🧪 試玩版：歡迎試玩，有問題請共老師講。站名佮名產是教育部辭典的真人發音。</div>
   <div class="card"><h2>① 你欲對佗一站出發？</h2><div class="grid g5">${STATIONS.map(s=>`<button class="stbtn${setup.from===s.id?' on':''}" onclick="setup.from='${s.id}';goHome()">${s.zh}<small class="tl">${s.tl}</small></button>`).join('')}</div></div>
   <div class="card"><h2>② 揀難度</h2><div class="grid g2">${Object.entries(LEVELS).map(([k,v])=>`<button class="opt${setup.level===k?' on':''}" onclick="setup.level='${k}';goHome()"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
    <p class="muted">難度隨時會當佇護照內底切換。</p></div>
@@ -444,6 +446,7 @@ function shopView(){
   const others=shuffle(FOODS.filter(f=>f.st!==s.id)).slice(0,6-own.length);
   shelf=shuffle([...own,...others]);
   const comms=G.comms.filter(c=>!c.done&&c.items&&Object.keys(c.items).some(k=>FD[k].st===s.id));
+  shopG=s.i%2?'f':'m';setTimeout(()=>playList([recSrc('B01')]),350);
   view(`<div class="shopbanner"><img class="bg" src="train/img/shop.webp" alt=""><div class="kp"><img src="train/img/shopkeeper-${s.i%2?'f':'m'}.webp" alt="頭家"></div><div class="title">${s.zh}名產店</div></div>
   <div class="card">${recBox(['B01'],'頭家')}
    ${taskDone(s.id)?'<p class="tag">本站任務已完成</p>':`<div class="task">${IC('board','ti')}<div><b>${s.who}託你：</b>${recBox(s.lines)}<button class="btn ghost" onclick="playList(${JSON.stringify(s.lines.flatMap((c,i)=>i?[{gap:600},recSrc(c)]:[recSrc(c)])).replace(/"/g,"'")})">${IC('speaker')} 聽委託</button></div></div>`}
@@ -542,8 +545,8 @@ function reviewQ(){
   setTimeout(()=>playList([ans.src]),250);
 }
 function reviewA(j,el){if(RV.done)return;RV.done=true;const ok=RV.cur.opts[j].id===RV.cur.ans.id;
-  if(ok){RV.ok++;G.money+=REVIEW_REWARD;save();header()}el.style.borderColor=ok?'var(--ok)':'var(--bad)';
-  toast(ok?`著矣！+${REVIEW_REWARD} 元`:`正確答案：${RV.cur.ans.zh}`);setTimeout(()=>{RV.done=false;RV.i++;reviewQ()},1100)}
+  if(ok){RV.ok++;G.money+=REVIEW_REWARD;save();header()}playList([recSrc(ok?'D01':'D02')]);el.style.borderColor=ok?'var(--ok)':'var(--bad)';
+  toast(ok?`著矣！+${REVIEW_REWARD} 元`:`正確答案：${RV.cur.ans.zh}`);setTimeout(()=>{RV.done=false;RV.i++;reviewQ()},1500)}
 
 /* ================= 徽章、通關碼 ================= */
 function checkBadges(){

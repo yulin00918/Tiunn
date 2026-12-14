@@ -1,1 +1,44 @@
-﻿{ "$schema": "node_modules/wrangler/config-schema.json", "name": "tiunn", "main": "./worker.js", "compatibility_date": "2026-08-07", "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true } }
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tiunn",
+  "main": "./worker.js",
+  "compatibility_date": "2026-08-07",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/adv/*",
+      "!/assets/*",
+      "!/audio/*",
+      "!/fonts/*",
+      "!/images/*",
+      "!/img/*",
+      "!/kin/*",
+      "!/train/*",
+      "!/worksheets/*",
+      "!/_dudok-pack/audio/*",
+      "!/生活語境/assets/*",
+      "!/生活語境/data/*",
+      "!/author-credit.js",
+      "!/bigscreen.js",
+      "!/emoji3d.js",
+      "!/extend-link.js",
+      "!/hoatai-data.js",
+      "!/hoatai-engine.js",
+      "!/lookup-data.js",
+      "!/pass-code.js",
+      "!/pick-questions.json",
+      "!/pinyin-chart.js",
+      "!/pk-data.js",
+      "!/site-notice.js",
+      "!/support.js",
+      "!/taigi-vocab-data.js",
+      "!/taigi-vocab-lessons.js",
+      "!/today-line.js",
+      "!/robots.txt",
+      "!/sitemap.xml",
+      "!/favicon.ico"
+    ]
+  }
+}
